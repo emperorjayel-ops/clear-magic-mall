@@ -1,0 +1,7 @@
+GSAP (GreenSock Animation Platform) — gsap.min.js v3
+GSAP is free to use at no charge in commercial and non-commercial
+projects under the GSAP Standard License (it is not an OSI
+open-source license; the code is provided free by GreenSock).
+Standard license terms: https://gsap.com/standard-license/
+The full GSAP source package, including its README, is also kept
+with the Excalibur Line game project in this workspace.
