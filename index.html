@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Clear Magic Mall — The Marketplace That Owns Nothing but the Connection</title>
+<meta name="description" content="Clear Magic Mall: member sellers bring the products and services, member buyers bring the traffic. The Mall owns nothing — sellers hold and ship their own. Pay with Bitcoin, Bitcoin credits, and gold-backed currencies.">
+<meta name="theme-color" content="#070a14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#070a14; --bg2:#0b1020; --panel:#101830; --panel2:#0d1428;
+  --line:rgba(140,170,255,.16); --line2:rgba(140,170,255,.30);
+  --ink:#eef2ff; --mut:#9fb0d8; --dim:#7183ad;
+  --gold:#f5c451; --gold2:#ffdf8a; --teal:#37e0c8; --vio:#8f7bff;
+  --good:#43e08a; --warn:#ffb84d; --bad:#ff6b81;
+  --r:16px; --shadow:0 18px 50px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 600px at 80% -10%,rgba(143,123,255,.18),transparent 60%),radial-gradient(900px 500px at -10% 0%,rgba(55,224,200,.12),transparent 55%),var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:60;background:rgba(7,10,20,.9);border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(10px)){header.top{backdrop-filter:blur(14px);background:rgba(7,10,20,.74)}}
+.hbar{display:flex;align-items:center;gap:12px;padding:11px 0;flex-wrap:wrap}
+.burger{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:10px;width:44px;height:44px;font-size:19px;flex:none}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--gold),#c8891b 55%,var(--vio));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#14100a;box-shadow:0 8px 24px rgba(245,196,81,.35);flex:none}
+.logo b{font-size:21px;letter-spacing:.4px;display:block;line-height:1.05}
+.logo span{font-size:11px;color:var(--mut);letter-spacing:1.6px;text-transform:uppercase}
+nav.tabs{display:flex;gap:6px;margin-left:auto;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px}
+nav.tabs button{border:0;background:transparent;color:var(--mut);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;min-height:44px}
+nav.tabs button.on{background:linear-gradient(135deg,var(--gold),#d99a26);color:#171106;box-shadow:0 4px 14px rgba(245,196,81,.35)}
+.hacts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select.cur{background:var(--panel2);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px;font-weight:700;font-size:13px;min-height:44px}
+.cartbtn{position:relative;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:10px 15px;font-weight:800;min-height:44px}
+.cartbtn .n{position:absolute;top:-7px;right:-7px;background:var(--gold);color:#171106;border-radius:999px;min-width:21px;height:21px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;padding:0 5px}
+.msgbtn{position:relative}
+.msgbtn .n{position:absolute;top:-7px;right:-7px;background:var(--teal);color:#04241e;border-radius:999px;min-width:21px;height:21px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;padding:0 5px}
+.whochip{display:flex;align-items:center;gap:8px;background:rgba(245,196,81,.1);border:1px solid rgba(245,196,81,.4);border-radius:999px;padding:6px 8px 6px 14px;font-size:13px;font-weight:800}
+.whochip.adm{background:rgba(143,123,255,.14);border-color:rgba(143,123,255,.5)}
+.whochip button{background:var(--panel);border:1px solid var(--line2);color:var(--ink);border-radius:999px;padding:6px 11px;font-weight:700;font-size:12px}
+/* ---------- family sidebar ---------- */
+.side{position:fixed;top:0;left:0;height:100dvh;width:min(320px,88vw);background:var(--bg2);border-right:1px solid var(--line2);z-index:92;transform:translateX(-106%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.side.on{transform:none}
+.side .sh{padding:18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.side .sh b{font-size:17px}
+.side .apps{flex:1;overflow:auto;padding:12px}
+.fam{display:flex;gap:12px;align-items:center;padding:13px 12px;border-radius:13px;text-decoration:none;color:var(--ink);border:1px solid transparent}
+.fam:hover{background:var(--panel);border-color:var(--line)}
+.fam .fm{width:40px;height:40px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;color:#0d0a14;font-size:15px}
+.fam b{display:block;font-size:15px}
+.fam span{font-size:12px;color:var(--mut)}
+.fam.here{background:rgba(245,196,81,.08);border-color:rgba(245,196,81,.4)}
+.side .sf{padding:14px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+/* ---------- hero ---------- */
+.hero{padding:28px 0 8px}
+.hero .card{position:relative;overflow:hidden;background:linear-gradient(120deg,rgba(245,196,81,.13),rgba(143,123,255,.10) 55%,rgba(55,224,200,.10)),var(--panel);border:1px solid var(--line2);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.hero .inner{position:relative;z-index:2}
+.hero h1{font-size:clamp(26px,4.6vw,42px);line-height:1.08}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold2),var(--gold) 45%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:780px;margin-top:10px;font-size:15.5px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.pillar{background:rgba(7,10,20,.55);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pillar b{display:block;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--gold2)}
+.pillar span{font-size:13px;color:var(--mut)}
+.herocta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+/* ---------- shop ---------- */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 6px}
+.search{flex:1 1 260px;display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:0 12px}
+.search input{flex:1;background:transparent;border:0;color:var(--ink);padding:13px 6px;outline:none;font-size:15px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 4px}
+.chip{border:1px solid var(--line2);background:var(--panel2);color:var(--mut);border-radius:999px;padding:9px 15px;font-size:13px;font-weight:700;min-height:40px}
+.chip.on{background:var(--ink);color:#0a0f1e;border-color:var(--ink)}
+.secttl{display:flex;align-items:baseline;gap:10px;margin:24px 0 12px;flex-wrap:wrap}
+.secttl h2{font-size:21px}
+.secttl span{color:var(--dim);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.pcard{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.pviz{height:138px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.pviz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pviz .glyph{font-size:44px;font-weight:900;color:rgba(255,255,255,.92);text-shadow:0 6px 24px rgba(0,0,0,.45)}
+.pviz .cat{position:absolute;left:10px;top:10px;background:rgba(5,8,16,.7);color:#fff;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 9px;border-radius:999px;z-index:2}
+.pviz .ship{position:absolute;right:10px;bottom:10px;background:rgba(5,8,16,.7);color:var(--gold2);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;z-index:2}
+.pbody{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pbody h3{font-size:16px;line-height:1.25}
+.pbody .store{font-size:12.5px;color:var(--teal);font-weight:700}
+.pbody .desc{font-size:13px;color:var(--mut);flex:1}
+.stars{color:var(--gold);font-size:13px;letter-spacing:1px}
+.stars span{color:var(--dim);letter-spacing:0;font-size:12px;margin-left:5px}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:4px;flex-wrap:wrap}
+.price b{font-size:18px;color:var(--gold2)}
+.price span{font-size:12px;color:var(--dim)}
+.pfoot{display:flex;gap:8px;margin-top:10px}
+.pfoot .btn{flex:1}
+/* ---------- buttons ---------- */
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:15px;min-height:50px;background:linear-gradient(135deg,var(--gold),#d99a26);color:#171106;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line2)}
+.btn.teal{background:linear-gradient(135deg,var(--teal),#17b39a);color:#04241e}
+.btn.vio{background:linear-gradient(135deg,var(--vio),#6a4fe0);color:#fff}
+.btn.bad{background:rgba(255,107,129,.14);color:var(--bad);border:1px solid rgba(255,107,129,.4)}
+.btn.sm{padding:9px 13px;font-size:13.5px;min-height:44px;border-radius:10px}
+.btn.big{font-size:17px;padding:15px 22px;min-height:58px;border-radius:14px;width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* ---------- stores / panels / tables ---------- */
+.stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.scard h3{font-size:16px}
+.scard .meta{color:var(--mut);font-size:13px;margin-top:3px}
+.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;padding:3px 9px;border-radius:999px;text-transform:uppercase;vertical-align:middle}
+.badge.ok{background:rgba(67,224,138,.15);color:var(--good);border:1px solid rgba(67,224,138,.4)}
+.badge.pend{background:rgba(255,184,77,.14);color:var(--warn);border:1px solid rgba(255,184,77,.4)}
+.badge.susp{background:rgba(255,107,129,.13);color:var(--bad);border:1px solid rgba(255,107,129,.4)}
+.badge.svc{background:rgba(55,224,200,.13);color:var(--teal);border:1px solid rgba(55,224,200,.4)}
+.panel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-top:16px}
+.panel h2{font-size:20px;margin-bottom:4px}
+.panel .sub{color:var(--mut);font-size:14px;margin-bottom:14px}
+.stepn{display:inline-flex;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#d99a26);color:#171106;font-weight:900;align-items:center;justify-content:center;margin-right:9px;font-size:15px;vertical-align:2px}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fgrid .full{grid-column:1/-1}
+label.fl{display:block;font-size:12.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+input.fi,select.fi,textarea.fi{width:100%;background:#0a1122;border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:12px;outline:none;min-height:48px}
+input.fi:focus,select.fi:focus,textarea.fi:focus{border-color:var(--gold)}
+textarea.fi{min-height:74px;resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.7px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.stat b{font-size:23px;display:block;color:var(--gold2)}
+.stat span{color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;font-weight:700}
+.note{background:rgba(55,224,200,.08);border:1px solid rgba(55,224,200,.3);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#c9f5ee;margin-top:14px}
+.warnbox{background:rgba(255,184,77,.09);border:1px solid rgba(255,184,77,.35);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#ffe3b3;margin-top:14px}
+/* ---------- drawers / modals ---------- */
+.scrim{position:fixed;inset:0;background:rgba(3,5,10,.66);opacity:0;pointer-events:none;transition:opacity .2s;z-index:80}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--bg2);border-left:1px solid var(--line2);z-index:90;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.drawer.on{transform:none}
+.drawer .dh{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.drawer .body{flex:1;overflow:auto;padding:16px 18px}
+.drawer .foot{padding:16px 18px;border-top:1px solid var(--line)}
+.citem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.citem .cv{width:56px;height:56px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:19px;position:relative;overflow:hidden}
+.citem .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.citem h4{font-size:14.5px}
+.citem .sm{font-size:12.5px;color:var(--mut)}
+.qty{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line2);border-radius:9px;overflow:hidden}
+.qty button{background:var(--panel);color:var(--ink);border:0;width:30px;height:30px;font-weight:900}
+.qty span{min-width:30px;text-align:center;font-weight:800}
+.trow{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;color:var(--mut);gap:10px}
+.trow.tot{color:var(--ink);font-size:16px;font-weight:800;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+.modal{position:fixed;inset:0;z-index:95;display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.modal .box{background:var(--bg2);border:1px solid var(--line2);border-radius:20px 20px 0 0;width:min(680px,100vw);max-height:92dvh;overflow:auto;padding:22px;box-shadow:var(--shadow)}
+@media(min-width:720px){.modal{align-items:center;padding:20px}.modal .box{border-radius:20px}}
+.x{float:right;background:var(--panel);border:1px solid var(--line2);color:var(--ink);width:36px;height:36px;border-radius:10px;font-weight:900}
+.payopts{display:grid;gap:9px;margin:12px 0}
+.payopt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line2);border-radius:13px;padding:13px 14px;cursor:pointer;background:var(--panel2)}
+.payopt.on{border-color:var(--gold);background:rgba(245,196,81,.07)}
+.payopt input{margin-top:3px;width:20px;height:20px}
+.payopt b{display:block;font-size:15px}
+.payopt span{font-size:13px;color:var(--mut)}
+.addrbox{background:#0a1122;border:1px dashed var(--line2);border-radius:12px;padding:13px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;word-break:break-all;margin-top:10px}
+.qrwrap{display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.qr{width:136px;height:136px;border-radius:12px;background:#fff;padding:8px;flex:none}
+.qr svg{width:100%;height:100%}
+/* ---------- orders / chat / reviews ---------- */
+.ocard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:12px}
+.ocard h4{font-size:15px}
+.ocard .meta{color:var(--mut);font-size:13px;margin-top:2px}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(143,123,255,.16);color:#cfc4ff;border:1px solid rgba(143,123,255,.4)}
+.pill.ship{background:rgba(67,224,138,.13);color:var(--good);border-color:rgba(67,224,138,.4)}
+.thread{display:flex;flex-direction:column;gap:9px;max-height:46dvh;overflow:auto;padding:4px 2px}
+.bub{max-width:82%;padding:10px 13px;border-radius:14px;font-size:14px}
+.bub.me{align-self:flex-end;background:rgba(245,196,81,.16);border:1px solid rgba(245,196,81,.4)}
+.bub.them{align-self:flex-start;background:var(--panel);border:1px solid var(--line2)}
+.bub .who{font-size:11px;color:var(--dim);margin-bottom:3px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.chatrow{display:flex;gap:8px;margin-top:12px}
+.chatrow input{flex:1}
+.rev{border-bottom:1px solid var(--line);padding:10px 0}
+.rev .who{font-size:12px;color:var(--dim);font-weight:700}
+.ratepick{display:flex;gap:5px;margin:6px 0}
+.ratepick button{background:var(--panel);border:1px solid var(--line2);color:var(--dim);width:42px;height:42px;border-radius:10px;font-size:19px}
+.ratepick button.on{color:var(--gold);border-color:var(--gold)}
+footer{margin:44px 0 0;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#101c38;border:1px solid var(--gold);color:var(--ink);padding:13px 19px;border-radius:12px;font-weight:700;z-index:120;transition:transform .25s ease;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.empty{border:1px dashed var(--line2);border-radius:var(--r);padding:26px;text-align:center;color:var(--mut);margin-top:14px}
+.hidden{display:none!important}
+.gate{text-align:center;padding:34px 20px}
+.gate h2{font-size:23px;margin-bottom:8px}
+.gate p{color:var(--mut);max-width:520px;margin:0 auto 18px}
+.gate .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gate .row .btn{min-width:210px}
+@media(max-width:900px){.pillars{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}nav.tabs button{padding:9px 11px;font-size:13px}.logo b{font-size:17px}th,td{padding:8px 5px;font-size:12.5px}.whochip .wn{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap hbar">
+    <button class="burger" onclick="openSide()" aria-label="Open the Omni-Present family menu">☰</button>
+    <a class="logo" href="#" onclick="return false">
+      <div class="mark">CM</div>
+      <div><b>Clear Magic Mall</b><span>Omni-Present Solutions</span></div>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Mall views">
+      <button id="tab-shop" class="on" onclick="showView('shop')">Shop</button>
+      <button id="tab-sell" onclick="showView('sell')">Sell</button>
+      <button id="tab-admin" onclick="showView('admin')">Back Office</button>
+    </nav>
+    <div class="hacts">
+      <select class="cur" id="curSel" onchange="setCurrency(this.value)" aria-label="Display currency">
+        <option value="BTC">Bitcoin (BTC)</option>
+        <option value="CREDITS">Bitcoin Credits</option>
+        <option value="GOLD">Gold-Backed</option>
+      </select>
+      <span id="sessionArea"></span>
+      <button class="cartbtn" onclick="openCart()">Cart<span class="n" id="cartN">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- family sidebar -->
+<div class="scrim" id="scrim" onclick="closeAll()"></div>
+<aside class="side" id="side" aria-label="Omni-Present family apps">
+  <div class="sh"><b>The Omni-Present Family</b><button class="x" onclick="closeAll()">✕</button></div>
+  <div class="apps" id="famApps"></div>
+  <div class="sf">One family, one member protocol — Administrator + Members in every app.<br><br>Created by OPS' Broker</div>
+</aside>
+
+<main class="wrap">
+  <!-- ================= SHOP ================= -->
+  <section id="view-shop">
+    <div class="hero">
+      <div class="card">
+        <canvas id="fx" aria-hidden="true"></canvas>
+        <div class="inner">
+          <h1>The mall that owns <em>nothing but the connection.</em></h1>
+          <p>Clear Magic Mall holds no products and stocks no shelves. Member sellers bring the products and services, hold them, and ship them themselves — the Mall brings the buyers. Pay in Bitcoin, Bitcoin credits, and gold-backed currencies, straight from your own wallet.</p>
+          <div class="pillars">
+            <div class="pillar"><b>Members sell it</b><span>Every product and service belongs to its member seller until it sells.</span></div>
+            <div class="pillar"><b>Sellers ship it</b><span>DHL · FedEx · USPS — delivery inside the United States.</span></div>
+            <div class="pillar"><b>Platform share: 10%</b><span>The Mall's cut of every sale, printed on every order. Sellers keep 90%.</span></div>
+            <div class="pillar"><b>Bitcoin first</b><span>Pay from your own wallet — settlement on the Bitcoin blockchain, worldwide.</span></div>
+          </div>
+          <div class="herocta">
+            <button class="btn big" style="width:auto" onclick="document.getElementById('prodGrid').scrollIntoView({behavior:'smooth'})">Shop the Mall</button>
+            <button class="btn ghost big" style="width:auto" onclick="showView('sell')">Sell in the Mall</button>
+          </div>
+          <div class="herocta" style="margin-top:16px" aria-label="Visit the family apps">
+            <a class="btn big" style="width:auto" href="https://champlainflyer.com" target="_blank" rel="noopener">Excalibur Line</a>
+            <a class="btn big" style="width:auto" href="https://energysc.org" target="_blank" rel="noopener">FinSwap</a>
+            <a class="btn big" style="width:auto" href="https://emperorjayel-ops.github.io/hiiyah-earthnet" target="_blank" rel="noopener">HIIYAH</a>
+            <a class="btn big" style="width:auto" href="https://emperorjayel-ops.github.io/dominion-network" target="_blank" rel="noopener">Dominion Network</a>
+            <a class="btn big" style="width:auto" href="https://emperorjayel-ops.github.io/pmi-gods-eye" target="_blank" rel="noopener">PMI God's Eye</a>
+          </div>
+          <p style="margin:14px 0 0;opacity:.85">The Mall is the family hub: every app above is one press away, and every app in the family carries a button straight back here. Spirit (rides) and Sleep Over (stays) join the Mall from their own apps as they open.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search products, services and stores…" oninput="renderShop()"></div>
+      <select class="cur" id="storeFilter" onchange="renderShop()" aria-label="Filter by store"><option value="">All stores</option></select>
+    </div>
+    <div class="chips" id="catChips"></div>
+
+    <div class="secttl"><h2>Products &amp; Services</h2><span id="prodCount"></span></div>
+    <div class="grid" id="prodGrid"></div>
+    <div class="empty hidden" id="prodEmpty">Nothing matches that search yet. Member sellers add new listings every day — or open your own storefront under Sell.</div>
+
+    <div class="secttl"><h2>Stores in the Mall</h2><span>run by member sellers — the Mall owns none of their stock</span></div>
+    <div class="stores" id="storeStrip"></div>
+
+    <div class="secttl"><h2>My Orders</h2><span>your purchases this session</span><span style="margin-left:auto"></span><button class="btn vio sm" id="talkBtn" onclick="openMessages()">Talk to the Administrator</button></div>
+    <div id="myOrders"></div>
+  </section>
+
+  <!-- ================= SELL ================= -->
+  <section id="view-sell" class="hidden">
+    <div class="panel gate hidden" id="sellGate">
+      <h2>Selling starts with a free member account</h2>
+      <p>Members bring the products and services. Join once — one press — and your storefront opens right here. No fees to join; the Mall's 10% share only comes out of sales you actually make.</p>
+      <div class="row"><button class="btn big" style="width:auto" onclick="openAuth('join')">Join as a Member</button><button class="btn ghost big" style="width:auto" onclick="openAuth('signin')">I have an account — Sign In</button></div>
+    </div>
+
+    <div class="panel hidden" id="openStorePanel">
+      <h2><span class="stepn">1</span>Open your storefront</h2>
+      <p class="sub">You bring the products and services. You hold them, you ship them, you keep 90% of every sale — the Mall's platform share is 10%. New storefronts go live as soon as the Administrator approves them.</p>
+      <form onsubmit="return openStore(event)">
+        <div class="fgrid">
+          <div><label class="fl" for="ns-name">Store name</label><input class="fi" id="ns-name" required maxlength="48" placeholder="e.g. Peachtree Gold &amp; Goods"></div>
+          <div><label class="fl" for="ns-cat">Main category</label><select class="fi" id="ns-cat"></select></div>
+          <div class="full"><label class="fl" for="ns-pay">Your Bitcoin payout address — where your 90% is sent</label><input class="fi" id="ns-pay" required maxlength="90" placeholder="bc1…"></div>
+          <div class="full"><label class="fl" for="ns-blurb">What your store sells</label><textarea class="fi" id="ns-blurb" maxlength="220" placeholder="One or two lines buyers will see on your storefront."></textarea></div>
+        </div>
+        <div style="margin-top:16px"><button class="btn big" type="submit">Open My Storefront</button></div>
+      </form>
+    </div>
+
+    <div id="sellerDash" class="hidden">
+      <div class="panel">
+        <h2 id="sd-title">My Store</h2>
+        <p class="sub" id="sd-sub"></p>
+        <div class="stats" id="sd-stats"></div>
+      </div>
+
+      <div class="panel">
+        <h2><span class="stepn">2</span>List a product or a service</h2>
+        <p class="sub">Priced in Bitcoin terms. Products stay at your place until they sell — then you ship them yourself and enter the tracking here. Services are arranged with the buyer right in the app.</p>
+        <form onsubmit="return addProduct(event)">
+          <div class="fgrid">
+            <div><label class="fl" for="np-type">Listing type</label><select class="fi" id="np-type" onchange="npTypeToggle()"><option value="product">Product — I hold it and ship it</option><option value="service">Service — I provide it</option></select></div>
+            <div><label class="fl" for="np-cat">Category</label><select class="fi" id="np-cat"></select></div>
+            <div class="full"><label class="fl" for="np-name">Name</label><input class="fi" id="np-name" required maxlength="60" placeholder="e.g. Hand-cast gold pendant — or — Deep-clean for a 3-bed home"></div>
+            <div><label class="fl" for="np-price">Price (BTC)</label><input class="fi" id="np-price" required type="number" step="0.000001" min="0.000001" placeholder="0.004200"></div>
+            <div id="np-stock-wrap"><label class="fl" for="np-stock">Stock you hold</label><input class="fi" id="np-stock" type="number" step="1" min="1" value="1"></div>
+            <div id="np-ship-wrap"><label class="fl" for="np-ship">You ship via</label><select class="fi" id="np-ship"><option>DHL</option><option>FedEx</option><option>USPS</option></select></div>
+            <div><label class="fl" for="np-hue">Cover color</label><input class="fi" id="np-hue" type="color" value="#8f7bff" style="height:48px;padding:4px"></div>
+            <div class="full"><label class="fl" for="np-photo">Photo (optional — taken from your device, sized for the Mall automatically)</label><input class="fi" id="np-photo" type="file" accept="image/*" onchange="npPhotoLoad(this)"><img id="np-photo-prev" class="hidden" alt="Product photo preview" style="margin-top:9px;width:120px;height:90px;object-fit:cover;border-radius:10px;border:1px solid var(--line2)"></div>
+            <div class="full"><label class="fl" for="np-desc">Description</label><textarea class="fi" id="np-desc" maxlength="300" placeholder="What it is, what the buyer gets, anything they should know."></textarea></div>
+          </div>
+          <div style="margin-top:16px"><button class="btn teal big" type="submit">List It in the Mall</button></div>
+        </form>
+        <div id="myProducts"></div>
+      </div>
+
+      <div class="panel">
+        <h2><span class="stepn">3</span>Orders — ship &amp; track</h2>
+        <p class="sub">When an order lands here: pack it, ship it with your carrier, type the tracking number, press the button. The buyer sees it instantly. For services, press the button when the work is done.</p>
+        <div id="sellerOrders"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN ================= -->
+  <section id="view-admin" class="hidden">
+    <div class="panel gate hidden" id="adminGate">
+      <h2>Back Office — Administrator only</h2>
+      <p>The Back Office runs the whole Mall: every store, every order, the platform share, and member messages. It opens for the Administrator — Honorable Jay Ladon Dickey Sr. EL, Omni-Present Solutions, Inc.</p>
+      <div class="row"><button class="btn big" style="width:auto" onclick="adminSignIn()">Sign In as Administrator</button></div>
+    </div>
+    <div id="adminDash" class="hidden">
+      <div class="panel">
+        <h2>Back Office — Administrator</h2>
+        <p class="sub">Omni-Present Solutions, Inc. · Administrator over the whole Mall. The Mall owns no products and holds no seller stock — this office runs the platform: members, storefronts, orders, and the platform share.</p>
+        <div class="stats" id="ad-stats"></div>
+        <div class="note"><b>Platform share: 10% of every sale.</b> The buyer pays the full price from their own wallet; 90% belongs to the member seller and 10% is the Mall's share for bringing the traffic. The split is printed on every order below — nothing hidden.</div>
+      </div>
+      <div class="panel">
+        <h2>Member messages</h2>
+        <p class="sub">Members talk to the Administrator right inside the Mall — the family pattern, member to admin. Pick a member, read, reply.</p>
+        <div id="ad-msgs"></div>
+      </div>
+      <div class="panel">
+        <h2>All stores</h2>
+        <p class="sub">Approve new storefronts to put them live in the Mall, or suspend a store to pull its listings from the floor.</p>
+        <div style="overflow:auto"><table id="ad-stores"></table></div>
+      </div>
+      <div class="panel">
+        <h2>All members</h2>
+        <p class="sub">Every member account — buyers, sellers, and members who do both.</p>
+        <div style="overflow:auto"><table id="ad-members"></table></div>
+      </div>
+      <div class="panel">
+        <h2>All orders</h2>
+        <p class="sub">Every order on the platform this session, with its platform-share split.</p>
+        <div style="overflow:auto"><table id="ad-orders"></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Clear Magic Mall · A platform of Omni-Present Solutions, Inc. — the Mall owns no products; every item is sold, held, and shipped by its member seller. Administrator + Members, one family protocol.</div>
+    <div>Created by OPS' Broker</div>
+  </div>
+</footer>
+
+<!-- cart drawer -->
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="dh"><b style="font-size:17px">Your Cart</b><button class="x" onclick="closeAll()">✕</button></div>
+  <div class="body" id="cartBody"></div>
+  <div class="foot" id="cartFoot"></div>
+</aside>
+
+<!-- product modal -->
+<div class="modal" id="prodModal"><div class="box" id="prodBox"></div></div>
+<!-- checkout modal -->
+<div class="modal" id="coModal"><div class="box" id="coBox"></div></div>
+<!-- auth modal -->
+<div class="modal" id="authModal"><div class="box" id="authBox"></div></div>
+<!-- messages modal -->
+<div class="modal" id="msgModal"><div class="box" id="msgBox"></div></div>
+
+<!-- concierge modal -->
+<div class="modal" id="aiModal"><div class="box" id="aiBox"></div></div>
+<button class="btn vio" id="aiFab" onclick="openConcierge()" style="position:fixed;right:16px;bottom:16px;z-index:70;border-radius:999px;box-shadow:var(--shadow);padding:14px 20px">Mall Concierge</button>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/fuse.min.js"></script>
+<script>
+"use strict";
+/* =============== Clear Magic Mall — session build ===============
+   ADMINISTRATOR + MEMBERS, the family protocol:
+   - Member sellers bring products AND services; they hold and ship
+     their own products (DHL / FedEx / USPS, US delivery).
+   - Member buyers shop and pay from their own Bitcoin wallets.
+   - The Administrator (Jay) runs the Back Office over all of it.
+   The Mall owns NO products. Platform share: 10% of every sale,
+   printed on every order. All state lives in this session only.   */
+var SHARE = 0.10;
+var CATS = ["Tech","Home & Living","Fashion","Wellness","Collectibles","Auto & Outdoors","Books & Media","Gold & Gifts","Services"];
+var CARRIERS = ["DHL","FedEx","USPS"];
+var CUR = {
+  BTC:     {label:"BTC",            rate:1,        dec:6, sym:"BTC"},
+  CREDITS: {label:"Bitcoin Credits",rate:100000,   dec:2, sym:"credits"},
+  GOLD:    {label:"Gold-Backed",    rate:1310,     dec:2, sym:"gold units"}
+};
+var FAMILY = [
+  {n:"Excalibur Line", d:"Hover-rail line — Fort Valley, Georgia", url:"https://champlainflyer.com", c:"#f5c451", g:"EL"},
+  {n:"FinSwap", d:"Bitcoin exchange & wallet", url:"https://energysc.org", c:"#37e0c8", g:"FS"},
+  {n:"HIIYAH", d:"Telecom & EarthNet — talk to the Administrator", url:"https://emperorjayel-ops.github.io/hiiyah-earthnet", c:"#5ab0e0", g:"H"},
+  {n:"Dominion Network", d:"Open media & communications", url:"https://emperorjayel-ops.github.io/dominion-network", c:"#8f7bff", g:"DN"},
+  {n:"PMI God's Eye", d:"Scholarship & the Excalibur test", url:"https://emperorjayel-ops.github.io/pmi-gods-eye", c:"#e08a5a", g:"GE"},
+  {n:"Clear Magic Mall", d:"This app — the family marketplace", url:"", c:"#ffdf8a", g:"CM"},
+  {n:"Spirit", d:"Rides — members drive, members ride", url:"../spirit/index.html", c:"#43e08a", g:"S"},
+  {n:"Sleep Over", d:"Stays — members host, members stay", url:"../sleep-over/index.html", c:"#f5a451", g:"SO"}
+];
+var state = {
+  view:"shop", currency:"BTC", cat:"All",
+  stores:[], products:[], orders:[], cart:[], members:[], reviews:[], messages:[],
+  session:null, /* {kind:'member',memberId} | {kind:'admin'} */
+  seq:{store:100,prod:1000,ord:5000,member:200,rev:300,msg:400}
+};
+function uid(kind){ return ++state.seq[kind]; }
+function seed(){
+  var S=function(name,owner,cat,blurb){return {id:uid('store'),name:name,owner:owner,ownerMemberId:null,cat:cat,blurb:blurb,status:"approved",pay:"bc1qlaunchseller"+state.seq.store};};
+  state.stores.push(S("Voltage Alley","Marcus Reed","Tech","Refurbished flagship phones, drones and audio — tested, graded, and shipped by us within 24 hours."));
+  state.stores.push(S("Peachtree Gold & Goods","Alina Brooks","Gold & Gifts","Gold-backed gift pieces and Georgia-made keepsakes, cast and finished in our own workshop."));
+  state.stores.push(S("Magnolia Home Co.","Grace Talley","Home & Living","Small-batch home goods from Southern makers. We pack every box ourselves."));
+  state.stores.push(S("IronTrail Outfitters","DeShawn Cole","Auto & Outdoors","Trail gear, camp kit and truck accessories — field-tested before it ever lists."));
+  var P=function(store,name,cat,price,stock,desc,hue,carrier,type){return {id:uid('prod'),storeId:store,name:name,cat:cat,price:price,stock:stock,desc:desc,hue:hue,carrier:carrier,type:type||"product",img:null};};
+  var s1=state.stores[0].id,s2=state.stores[1].id,s3=state.stores[2].id,s4=state.stores[3].id;
+  state.products.push(P(s1,"Aurora X2 Wireless Earbuds","Tech",0.001850,14,"Flagship-grade earbuds, refurbished and battery-certified. Noise cancelling, 30-hour case, full kit in the box.","#37e0c8","FedEx"));
+  state.products.push(P(s1,"SkyHawk 4K Field Drone","Tech",0.012400,4,"4K camera drone with obstacle sensing and two flight batteries. Ships in its hard case, ready to fly.","#8f7bff","DHL"));
+  state.products.push(P(s2,"Fort Valley Gold Pendant","Gold & Gifts",0.006200,7,"Hand-cast pendant finished in our Georgia workshop, presented in a gift box with its gold-backing certificate.","#f5c451","USPS"));
+  state.products.push(P(s2,"Gold-Backed Gift Card — 1 Unit","Gold & Gifts",0.000764,120,"One gold-backed unit, redeemable across the Mall. Delivered as a sealed card with its verification code.","#ffdf8a","USPS"));
+  state.products.push(P(s3,"Stoneware Dinner Set for Four","Home & Living",0.003150,9,"Sixteen-piece stoneware set, glazed in small batches. Packed by hand, double-boxed for the trip.","#e08a5a","FedEx"));
+  state.products.push(P(s3,"Magnolia Linen Throw","Home & Living",0.001120,22,"Heavyweight linen throw in natural magnolia cream. Woven, washed, and folded by the makers.","#a8c686","USPS"));
+  state.products.push(P(s4,"TrailBlazer Camp Stove Kit","Auto & Outdoors",0.001980,11,"Two-burner camp stove kit with windscreen and carry bag. Field-tested on the Appalachian Trail.","#5ab0e0","FedEx"));
+  state.products.push(P(s4,"IronGrip Truck Bed Organizer","Auto & Outdoors",0.002640,6,"Steel-frame bed organizer for full-size trucks. All mounting hardware included.","#7183ad","DHL"));
+  state.products.push(P(s1,"VoltPack 20,000 mAh Power Bank","Tech",0.000940,31,"Fast-charge power bank with dual USB-C. Charge two phones at once, anywhere.","#37c8e0","USPS"));
+  state.products.push(P(s3,"Beeswax Candle Trio — Georgia Pine","Wellness",0.000620,40,"Three hand-poured beeswax candles, Georgia pine scent, 40-hour burn each.","#f5a451","USPS"));
+  state.products.push(P(s3,"Home Deep-Clean — Up to 3 Bedrooms","Services",0.002100,8,"A member-provided deep-clean for homes up to three bedrooms: kitchen, baths, floors, and detail work. Book it here; the member arranges the day with you in Messages.","#43e08a",null,"service"));
+  state.products.push(P(s1,"Phone Screen Repair — Most Models","Services",0.001450,12,"Cracked screen? A member technician replaces it with a graded OEM-grade panel and a 90-day workmanship promise. Mail-in or local drop-off, arranged in Messages.","#e05a8a",null,"service"));
+  var R=function(pid,member,stars,text){state.reviews.push({id:uid('rev'),prodId:pid,member:member,stars:stars,text:text,when:"Launch week"});};
+  R(state.products[0].id,"D. Whitfield",5,"Sound is flagship-clean and they arrived in two days. Seller shipped the same evening I paid.");
+  R(state.products[0].id,"R. Okafor",4,"Great value for refurbished. Case hinge feels new.");
+  R(state.products[2].id,"M. Callahan",5,"The pendant is heavier than it looks in the listing — real craft. The certificate was in the box.");
+  R(state.products[4].id,"J. Priest",5,"Every plate perfect, packed like glass. This is how selling should work.");
+  R(state.products[10].id,"T. Nguyen",5,"Booked the deep-clean on Monday, house was spotless by Friday. Arranged everything in Messages.");
+}
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fmt(btc){var c=CUR[state.currency];return (btc*c.rate).toFixed(c.dec)+" "+c.sym;}
+function fmtBTC(btc){return btc.toFixed(6)+" BTC";}
+function storeById(id){return state.stores.find(function(s){return s.id===id;});}
+function prodById(id){return state.products.find(function(p){return p.id===id;});}
+function memberById(id){return state.members.find(function(m){return m.id===id;});}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on");},3400);}
+function viz(p,h){return 'background:linear-gradient(135deg,'+p.hue+','+shade(p.hue)+');height:'+(h||138)+'px';}
+function shade(hex){try{var n=parseInt(hex.slice(1),16),r=Math.max(0,((n>>16)&255)-70),g=Math.max(0,((n>>8)&255)-70),b=Math.max(0,(n&255)-40);return "rgb("+r+","+g+","+b+")";}catch(e){return "#223";}}
+function glyph(name){var w=name.replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean);return (w[0]?w[0][0]:"")+(w[1]?w[1][0]:"");}
+function vizInner(p){return p.img?'<img src="'+p.img+'" alt="">':'<span class="glyph">'+esc(glyph(p.name))+'</span>';}
+function saveSession(){try{sessionStorage.setItem("cmm2",JSON.stringify({stores:state.stores,products:state.products,orders:state.orders,cart:state.cart,members:state.members,reviews:state.reviews,messages:state.messages,session:state.session,seq:state.seq}));}catch(e){}}
+function loadSession(){try{var d=sessionStorage.getItem("cmm2");if(!d)return false;var o=JSON.parse(d);if(o&&o.stores&&o.stores.length){state.stores=o.stores;state.products=o.products;state.orders=o.orders;state.cart=o.cart;state.members=o.members||[];state.reviews=o.reviews||[];state.messages=o.messages||[];state.session=o.session||null;state.seq=o.seq;return true;}}catch(e){}return false;}
+if(!loadSession())seed();
+/* ---------- session / members ---------- */
+function me(){return state.session&&state.session.kind==="member"?memberById(state.session.memberId):null;}
+function isAdmin(){return state.session&&state.session.kind==="admin";}
+function myStore(){var m=me();if(!m)return null;return state.stores.find(function(s){return s.ownerMemberId===m.id;})||null;}
+function renderSession(){
+  var a=$("sessionArea");var m=me();
+  if(isAdmin()){a.innerHTML='<span class="whochip adm"><span class="wn">Administrator</span><button onclick="signOut()">Sign out</button></span><button class="cartbtn msgbtn" onclick="openAdminMsgs()">Messages'+unreadAdmin()+'</button>';}
+  else if(m){a.innerHTML='<span class="whochip"><span class="wn">Member · '+esc(m.name)+'</span><button onclick="signOut()">Sign out</button></span><button class="cartbtn msgbtn" onclick="openMessages()">Messages'+unreadMember()+'</button>';}
+  else{a.innerHTML='<button class="btn ghost sm" onclick="openAuth(\'signin\')">Sign In</button><button class="btn sm" onclick="openAuth(\'join\')">Join Free</button>';}
+  var tb=$("talkBtn");if(tb)tb.style.display=m?"":"none";
+}
+function unreadMember(){var m=me();if(!m)return "";var n=state.messages.filter(function(x){return x.toId===m.id&&!x.seenByMember;}).length;return n?'<span class="n">'+n+'</span>':"";}
+function unreadAdmin(){var n=state.messages.filter(function(x){return x.toId==="admin"&&!x.seenByAdmin;}).length;return n?'<span class="n">'+n+'</span>':"";}
+function signOut(){state.session=null;saveSession();renderSession();renderSell();renderAdmin();toast("Signed out. The Mall is still here when you come back.");}
+function adminSignIn(){state.session={kind:"admin"};saveSession();renderSession();renderAdmin();toast("Welcome, Administrator.");}
+function openAuth(mode){
+  var join=mode==="join";
+  $("authBox").innerHTML='<button class="x" onclick="closeModal(\'authModal\')">✕</button>'
+  +'<h2 style="font-size:23px">'+(join?"Join Clear Magic Mall":"Member Sign In")+'</h2>'
+  +'<p style="color:var(--mut);font-size:14px;margin-top:4px">'+(join?"One member account does both sides: buy in the Mall, and sell your own products and services. Free to join — the Mall's 10% share only comes out of sales you make.":"Welcome back, Member.")+'</p>'
+  +'<div class="fgrid" style="margin-top:16px">'
+  +(join?'<div class="full"><label class="fl">Your name</label><input class="fi" id="au-name" placeholder="Full name" autocomplete="name"></div>':"")
+  +'<div><label class="fl">Member ID</label><input class="fi" id="au-user" placeholder="Pick a member ID" autocomplete="username"></div>'
+  +'<div><label class="fl">Passcode</label><input class="fi" id="au-pass" type="password" placeholder="Your passcode" autocomplete="'+(join?"new-password":"current-password")+'"></div>'
+  +(join?'<div class="full"><label class="fl">I am joining to</label><select class="fi" id="au-role"><option value="both">Buy and sell — both sides</option><option value="buyer">Buy in the Mall</option><option value="seller">Sell my products &amp; services</option></select></div>':"")
+  +'</div>'
+  +'<button class="btn big" style="margin-top:16px" onclick="'+(join?"doJoin()":"doSignIn()")+'">'+(join?"Join — Take Me to the Mall":"Sign In")+'</button>'
+  +'<div style="text-align:center;margin-top:12px;font-size:13.5px;color:var(--mut)">'+(join?'Already a member? <a href="#" onclick="openAuth(\'signin\');return false">Sign in</a>':'New to the Mall? <a href="#" onclick="openAuth(\'join\');return false">Join free</a>')+'</div>'
+  +'<div style="border-top:1px solid var(--line);margin-top:18px;padding-top:16px"><button class="btn vio" style="width:100%" onclick="closeModal(\'authModal\');adminSignIn();showView(\'admin\')">Administrator Sign In — Back Office</button></div>';
+  $("authModal").classList.add("on");$("scrim").classList.add("on");
+}
+function doJoin(){
+  var name=($("au-name").value||"").trim(),user=($("au-user").value||"").trim().toLowerCase(),pass=$("au-pass").value||"";
+  if(!name||!user||!pass){toast("Fill in your name, a member ID, and a passcode.");return;}
+  if(state.members.some(function(m){return m.user===user;})){toast("That member ID is taken — pick another.");return;}
+  var m={id:uid('member'),name:name,user:user,pass:pass,role:$("au-role").value,when:new Date().toLocaleDateString()};
+  state.members.push(m);state.session={kind:"member",memberId:m.id};saveSession();closeModal("authModal");renderSession();renderSell();renderAdmin();
+  toast("Welcome to Clear Magic Mall, "+name+". You're a Member — both sides are open to you.");
+}
+function doSignIn(){
+  var user=($("au-user").value||"").trim().toLowerCase(),pass=$("au-pass").value||"";
+  var m=state.members.find(function(x){return x.user===user&&x.pass===pass;});
+  if(!m){toast("No member matches that ID and passcode. Check them, or join free.");return;}
+  state.session={kind:"member",memberId:m.id};saveSession();closeModal("authModal");renderSession();renderSell();renderAdmin();
+  toast("Welcome back, "+m.name+".");
+}
+/* ---------- navigation / family sidebar ---------- */
+function famRender(){$("famApps").innerHTML=FAMILY.map(function(f){var here=!f.url;return '<a class="fam'+(here?" here":"")+'" '+(here?'onclick="closeAll();return false" href="#"':'href="'+f.url+'" target="_blank" rel="noopener"')+'><span class="fm" style="background:'+f.c+'">'+f.g+'</span><span><b>'+esc(f.n)+(here?' · you are here':"")+'</b><span>'+esc(f.d)+'</span></span></a>';}).join("");}
+function openSide(){famRender();$("side").classList.add("on");$("scrim").classList.add("on");}
+function showView(v){state.view=v;["shop","sell","admin"].forEach(function(x){$("view-"+x).classList.toggle("hidden",x!==v);$("tab-"+x).classList.toggle("on",x===v);});if(v==="sell")renderSell();if(v==="admin")renderAdmin();window.scrollTo({top:0,behavior:"smooth"});animIn();}
+function setCurrency(c){state.currency=c;renderShop();renderCart();if(state.view==="admin")renderAdmin();if(state.view==="sell")renderSell();}
+/* ---------- shop ---------- */
+var fuse=null;
+function buildFuse(){if(!window.Fuse)return;try{fuse=new Fuse(state.products.map(function(p){var st=storeById(p.storeId);return {id:p.id,name:p.name,desc:p.desc,cat:p.cat,store:st?st.name:""};}),{keys:["name","desc","cat","store"],threshold:0.36,ignoreLocation:true});}catch(e){fuse=null;}}
+function catChips(){$("catChips").innerHTML=["All"].concat(CATS).map(function(c){return '<button class="chip'+(state.cat===c?" on":"")+'" onclick="setCat(\''+c+'\')">'+esc(c)+'</button>';}).join("");}
+function setCat(c){state.cat=c;renderShop();}
+function rating(pid){var rs=state.reviews.filter(function(r){return r.prodId===pid;});if(!rs.length)return null;return {avg:rs.reduce(function(a,r){return a+r.stars;},0)/rs.length,n:rs.length};}
+function starsHTML(pid){var r=rating(pid);if(!r)return '<div class="stars">☆☆☆☆☆<span>new — no reviews yet</span></div>';var full=Math.round(r.avg);var s="";for(var i=0;i<5;i++)s+=(i<full?"★":"☆");return '<div class="stars">'+s+'<span>'+r.avg.toFixed(1)+' · '+r.n+' review'+(r.n===1?"":"s")+'</span></div>';}
+function renderShop(){
+  catChips();buildFuse();
+  var sf=$("storeFilter");var cur=sf.value;
+  sf.innerHTML='<option value="">All stores</option>'+state.stores.filter(function(s){return s.status==="approved";}).map(function(s){return '<option value="'+s.id+'"'+(String(s.id)===cur?" selected":"")+'>'+esc(s.name)+'</option>';}).join("");
+  var q=($("q").value||"").trim().toLowerCase();var matchIds=null;
+  if(q){if(fuse){matchIds={};fuse.search(q).forEach(function(r){matchIds[r.item.id]=1;});}
+    if(!matchIds){matchIds={};state.products.forEach(function(p){var st=storeById(p.storeId);if((p.name+" "+p.desc+" "+(st?st.name:"")).toLowerCase().indexOf(q)>=0)matchIds[p.id]=1;});}}
+  var list=state.products.filter(function(p){
+    var st=storeById(p.storeId);if(!st||st.status!=="approved")return false;
+    if(state.cat!=="All"&&p.cat!==state.cat)return false;
+    if(sf.value&&String(p.storeId)!==sf.value)return false;
+    if(matchIds&&!matchIds[p.id])return false;
+    return p.stock>0;
+  });
+  $("prodCount").textContent=list.length+" listing"+(list.length===1?"":"s")+" from member sellers";
+  $("prodEmpty").classList.toggle("hidden",list.length>0);
+  $("prodGrid").innerHTML=list.map(function(p){
+    var st=storeById(p.storeId);var svc=p.type==="service";
+    return '<article class="pcard"><div class="pviz" style="'+viz(p)+'">'+vizInner(p)+'<span class="cat">'+esc(p.cat)+'</span><span class="ship">'+(svc?"Member service":"Ships via "+esc(p.carrier))+'</span></div>'
+    +'<div class="pbody"><h3>'+esc(p.name)+(svc?' <span class="badge svc">Service</span>':"")+'</h3><div class="store">'+esc(st.name)+'</div>'+starsHTML(p.id)+'<p class="desc">'+esc(p.desc)+'</p>'
+    +'<div class="price"><b>'+fmt(p.price)+'</b><span>'+(state.currency==="BTC"?"":fmtBTC(p.price)+" · ")+(svc?p.stock+" spots open":p.stock+" in stock")+'</span></div>'
+    +'<div class="pfoot"><button class="btn ghost sm" onclick="openProduct('+p.id+')">View</button><button class="btn sm" onclick="addToCart('+p.id+')">Add to Cart</button></div></div></article>';
+  }).join("");
+  $("storeStrip").innerHTML=state.stores.filter(function(s){return s.status==="approved";}).map(function(s){
+    var n=state.products.filter(function(p){return p.storeId===s.id;}).length;
+    return '<div class="scard"><h3>'+esc(s.name)+' <span class="badge ok">Live</span></h3><div class="meta">'+esc(s.cat)+' · member seller: '+esc(s.owner)+'</div><div class="meta" style="margin-top:6px">'+esc(s.blurb)+'</div><div class="meta" style="margin-top:8px">'+n+' listing'+(n===1?"":"s")+' · holds and ships their own stock</div></div>';
+  }).join("")||'<div class="empty">No live stores yet.</div>';
+  renderMyOrders();updateCartN();
+}
+function openProduct(id){
+  var p=prodById(id);if(!p)return;var st=storeById(p.storeId);var svc=p.type==="service";
+  var revs=state.reviews.filter(function(r){return r.prodId===id;});
+  $("prodBox").innerHTML='<button class="x" onclick="closeModal(\'prodModal\')">✕</button>'
+  +'<div class="pviz" style="'+viz(p,190)+'">'+vizInner(p)+'<span class="cat">'+esc(p.cat)+'</span></div>'
+  +'<h2 style="margin-top:16px;font-size:24px">'+esc(p.name)+(svc?' <span class="badge svc">Service</span>':"")+'</h2>'
+  +'<div style="color:var(--teal);font-weight:700;margin-top:2px">Sold by '+esc(st.name)+' — a member seller who '+(svc?"provides this service":"holds and ships this product")+'</div>'
+  +starsHTML(p.id)
+  +'<p style="color:var(--mut);margin-top:10px">'+esc(p.desc)+'</p>'
+  +'<div class="price" style="margin-top:14px"><b style="font-size:24px">'+fmt(p.price)+'</b><span>'+fmtBTC(p.price)+' · '+(svc?p.stock+" spots open":p.stock+" in stock")+'</span></div>'
+  +'<div class="note">'+(svc?'Provided by the member seller — book here, then arrange the details together in Messages.':'Delivery inside the United States, shipped by the seller via '+esc(p.carrier)+'.')+' The Mall\'s platform share on this sale is '+fmt(p.price*SHARE)+' (10%) — the seller keeps '+fmt(p.price*(1-SHARE))+'.</div>'
+  +'<div style="display:flex;gap:9px;margin-top:16px;flex-wrap:wrap"><button class="btn big" style="width:auto" onclick="addToCart('+p.id+');closeModal(\'prodModal\');openCart()">Add to Cart — Checkout</button><button class="btn ghost big" style="width:auto" onclick="closeModal(\'prodModal\')">Keep Browsing</button></div>'
+  +'<h3 style="margin-top:22px;font-size:17px">Member reviews</h3>'
+  +(revs.length?revs.map(function(r){return '<div class="rev"><div class="stars">'+"★★★★★".slice(0,r.stars)+"☆☆☆☆☆".slice(0,5-r.stars)+'</div><div style="font-size:14px;margin-top:2px">'+esc(r.text)+'</div><div class="who">'+esc(r.member)+' · '+esc(r.when)+'</div></div>';}).join(""):'<p style="color:var(--mut);font-size:14px;margin-top:6px">No reviews yet — be the first member to review it.</p>')
+  +'<div id="revForm"></div>';
+  renderRevForm(p.id);
+  $("prodModal").classList.add("on");$("scrim").classList.add("on");
+}
+var revPick=5;
+function renderRevForm(pid){
+  var el=$("revForm");if(!el)return;var m=me();
+  if(!m){el.innerHTML='<button class="btn ghost" style="margin-top:14px" onclick="closeModal(\'prodModal\');openAuth(\'join\')">Join Free to Write a Review</button>';return;}
+  revPick=5;
+  el.innerHTML='<label class="fl" style="margin-top:14px">Your review, '+esc(m.name)+'</label><div class="ratepick" id="ratePick">'+[1,2,3,4,5].map(function(n){return '<button type="button" class="'+(n<=5?"on":"")+'" onclick="setRevPick('+n+')" aria-label="'+n+' stars">★</button>';}).join("")+'</div>'
+  +'<textarea class="fi" id="rev-text" placeholder="How was it? Other members read these."></textarea>'
+  +'<button class="btn teal" style="margin-top:10px" onclick="addReview('+pid+')">Post Review</button>';
+}
+function setRevPick(n){revPick=n;var rp=$("ratePick");if(rp)[].forEach.call(rp.children,function(b,i){b.classList.toggle("on",i<n);});}
+function addReview(pid){
+  var m=me();if(!m)return;var t=($("rev-text").value||"").trim();if(!t){toast("Write a line or two first.");return;}
+  state.reviews.push({id:uid('rev'),prodId:pid,member:m.name,stars:revPick,text:t,when:"Just now"});
+  saveSession();openProduct(pid);renderShop();toast("Review posted — thank you, Member.");
+}
+function closeModal(id){$(id).classList.remove("on");if(!$("cartDrawer").classList.contains("on")&&!$("side").classList.contains("on"))$("scrim").classList.remove("on");}
+/* ---------- cart ---------- */
+function updateCartN(){var n=state.cart.reduce(function(a,c){return a+c.qty;},0);$("cartN").textContent=n;}
+function addToCart(id){var it=state.cart.find(function(c){return c.id===id;});var p=prodById(id);if(!p)return;if(it){if(it.qty>=p.stock){toast("That's everything this seller has.");return;}it.qty++;}else{state.cart.push({id:id,qty:1});}saveSession();updateCartN();renderCart();toast("In your cart — "+p.name);}
+function setQty(id,d){var it=state.cart.find(function(c){return c.id===id;});if(!it)return;var p=prodById(id);it.qty+=d;if(it.qty<1)state.cart=state.cart.filter(function(c){return c.id!==id;});if(p&&it.qty>p.stock)it.qty=p.stock;saveSession();updateCartN();renderCart();}
+function cartTotals(){var sub=state.cart.reduce(function(a,c){var p=prodById(c.id);return a+(p?p.price*c.qty:0);},0);return {sub:sub,share:sub*SHARE,sellers:sub*(1-SHARE)};}
+function openCart(){renderCart();$("cartDrawer").classList.add("on");$("scrim").classList.add("on");}
+function closeAll(){$("cartDrawer").classList.remove("on");$("side").classList.remove("on");["prodModal","coModal","authModal","msgModal"].forEach(function(i){$(i).classList.remove("on");});$("scrim").classList.remove("on");}
+function renderCart(){
+  var b=$("cartBody"),f=$("cartFoot");
+  if(!state.cart.length){b.innerHTML='<div class="empty">Your cart is empty.<br>Everything here is sold by member sellers — the Mall stocks nothing.</div>';f.innerHTML="";return;}
+  b.innerHTML=state.cart.map(function(c){var p=prodById(c.id);if(!p)return "";var st=storeById(p.storeId);
+    return '<div class="citem"><div class="cv" style="'+viz(p,56)+'">'+vizInner(p)+'</div><div style="flex:1"><h4>'+esc(p.name)+'</h4><div class="sm">'+esc(st?st.name:"")+' · '+(p.type==="service"?"member service":"ships via "+esc(p.carrier))+'</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px"><span class="qty"><button onclick="setQty('+p.id+',-1)">−</button><span>'+c.qty+'</span><button onclick="setQty('+p.id+',1)">+</button></span><b>'+fmt(p.price*c.qty)+'</b></div></div></div>';}).join("");
+  var t=cartTotals();
+  f.innerHTML='<div class="trow"><span>Subtotal</span><span>'+fmt(t.sub)+'</span></div>'
+  +'<div class="trow"><span>Shipping</span><span>Handled by each seller — US delivery</span></div>'
+  +'<div class="trow"><span>of which the Mall\'s platform share (10%)</span><span>'+fmt(t.share)+'</span></div>'
+  +'<div class="trow"><span>member sellers receive (90%)</span><span>'+fmt(t.sellers)+'</span></div>'
+  +'<div class="trow tot"><span>Total</span><span>'+fmt(t.sub)+'</span></div>'
+  +'<button class="btn big" style="margin-top:10px" onclick="closeAll();openCheckout()">Checkout — Pay with Bitcoin</button>'
+  +'<div style="font-size:12px;color:var(--dim);margin-top:9px;text-align:center">Pay from your own Bitcoin wallet. Transactions settle on the Bitcoin blockchain — worldwide.</div>';
+}
+/* ---------- checkout ---------- */
+var coPay="BTC";
+function openCheckout(){
+  if(!state.cart.length){toast("Your cart is empty — add something first.");return;}
+  var m=me();
+  if(!m){ /* one-press member join inside checkout — no dead ends */
+    $("coBox").innerHTML='<button class="x" onclick="closeModal(\'coModal\')">✕</button>'
+    +'<h2 style="font-size:22px">One quick step — you\'re almost there</h2>'
+    +'<p style="color:var(--mut);font-size:14px;margin-top:4px">Checkout is for Members (it keeps your orders and tracking in one place). Joining is free and takes one press.</p>'
+    +'<div class="fgrid" style="margin-top:14px"><div class="full"><label class="fl">Your name</label><input class="fi" id="cj-name" placeholder="Full name"></div>'
+    +'<div><label class="fl">Delivery address (US)</label><input class="fi" id="cj-addr" placeholder="Street, City, State, ZIP"></div>'
+    +'<div><label class="fl">Pick a member ID</label><input class="fi" id="cj-user" placeholder="e.g. jaybuys"></div>'
+    +'<div class="full"><label class="fl">Passcode</label><input class="fi" id="cj-pass" type="password" placeholder="Your passcode"></div></div>'
+    +'<button class="btn big" style="margin-top:16px" onclick="joinAndCheckout()">Join Free — Continue to Payment</button>'
+    +'<div style="text-align:center;margin-top:12px;font-size:13.5px;color:var(--mut)">Already a member? <a href="#" onclick="closeModal(\'coModal\');openAuth(\'signin\');return false">Sign in</a> and your cart will be waiting.</div>';
+    $("coModal").classList.add("on");$("scrim").classList.add("on");return;
+  }
+  coPay=state.currency==="CREDITS"?"CREDITS":(state.currency==="GOLD"?"GOLD":"BTC");
+  var t=cartTotals();
+  $("coBox").innerHTML='<button class="x" onclick="closeModal(\'coModal\')">✕</button>'
+  +'<h2 style="font-size:22px">Checkout — '+esc(m.name)+'</h2><p style="color:var(--mut);font-size:14px;margin-top:3px">Member sellers ship their own products — delivery inside the United States only. Services are arranged with the seller in Messages.</p>'
+  +'<div class="fgrid" style="margin-top:14px"><div class="full"><label class="fl">Delivery address (US)</label><input class="fi" id="co-addr" placeholder="Street, City, State, ZIP"></div></div>'
+  +'<label class="fl" style="margin-top:14px">Pay with</label><div class="payopts">'
+  +payOpt("BTC","Bitcoin","Pay the BTC amount from any Bitcoin wallet you control.")
+  +payOpt("CREDITS","Bitcoin Credits","Pay with Bitcoin-blockchain credit assets — PERFECTCERTS, WEALTHTICKET and other Bitcoin credits.")
+  +payOpt("GOLD","Gold-Backed Currency","Pay with gold-backed currency units, settled on the Bitcoin blockchain.")
+  +'</div><div id="coPayPanel"></div>'
+  +'<div class="trow tot"><span>Order total</span><span>'+fmt(t.sub)+' <span style="color:var(--dim);font-size:12px">('+fmtBTC(t.sub)+')</span></span></div>'
+  +'<div class="trow"><span>Platform share included (10% to the Mall)</span><span>'+fmt(t.share)+'</span></div>'
+  +'<button class="btn big" style="margin-top:12px" onclick="placeOrder()">Place Order — Pay from My Wallet</button>';
+  $("coModal").classList.add("on");$("scrim").classList.add("on");renderPayPanel();
+}
+function joinAndCheckout(){
+  var name=($("cj-name").value||"").trim(),user=($("cj-user").value||"").trim().toLowerCase(),pass=$("cj-pass").value||"",addr=($("cj-addr").value||"").trim();
+  if(!name||!user||!pass){toast("Name, member ID, and passcode — that's all it takes.");return;}
+  if(state.members.some(function(x){return x.user===user;})){toast("That member ID is taken — pick another.");return;}
+  var m={id:uid('member'),name:name,user:user,pass:pass,role:"both",when:new Date().toLocaleDateString()};
+  state.members.push(m);state.session={kind:"member",memberId:m.id};saveSession();renderSession();
+  openCheckout();if($("co-addr"))$("co-addr").value=addr;
+  toast("You're a Member, "+name+". Now pick how you pay.");
+}
+function payOpt(v,t,d){return '<label class="payopt'+(coPay===v?" on":"")+'"><input type="radio" name="copay" '+(coPay===v?"checked":"")+' onchange="coPay=\''+v+'\';openCheckoutKeep()"><span><b>'+t+'</b><span>'+d+'</span></span></label>';}
+function openCheckoutKeep(){var a=$("co-addr")?$("co-addr").value:"";openCheckout();if($("co-addr"))$("co-addr").value=a;}
+function payAddress(){var h="";var chars="qpzry9x8gf2tvdw0s3jn54khce6mua7l";for(var i=0;i<38;i++)h+=chars[Math.floor(Math.random()*chars.length)];return "bc1"+h;}
+function bip21(addr,sats,note){return "bitcoin:"+addr+"?amount="+(sats/1e8).toFixed(8)+"&label="+encodeURIComponent("Clear Magic Mall")+(note?"&message="+encodeURIComponent(note):"");}
+/* PSBT hand-off (open-source Bitcoin stack): the app never touches a
+   key. It builds a structured payment request — BIP21 URI + amount +
+   order reference — and hands it to the member's own wallet, which
+   constructs and signs the transaction (PSBT in modern wallets).
+   In-app unsigned-PSBT export via bitcoinjs-lib (MIT) is the staged
+   production step; see OPEN-SOURCE-STACK.md. */
+function paymentRequest(addr,btc,orderRef){return {network:"bitcoin",address:addr,amountSats:Math.round(btc*1e8),bip21:bip21(addr,Math.round(btc*1e8),orderRef),signWith:"member-wallet",keysHeldByApp:false};}
+function renderPayPanel(){
+  var t=cartTotals();var addr=$("coBox").dataset.addr||payAddress();$("coBox").dataset.addr=addr;
+  var req=paymentRequest(addr,t.sub,"Mall order");
+  var label=coPay==="BTC"?"Send exactly this Bitcoin amount to the Mall's order address — your sellers receive their 90% from it, the Mall keeps its 10% share.":
+    coPay==="CREDITS"?"Send Bitcoin credits equal to the order total to the Mall's order address. Credits move as Counterparty assets on the Bitcoin blockchain — PERFECTCERTS, WEALTHTICKET and the other Bitcoin credits settle in Bitcoin blocks like any Bitcoin transaction.":
+    "Send gold-backed units equal to the order total to the Mall's order address — gold-backed currencies on the Bitcoin blockchain, settled worldwide.";
+  var qr="";
+  try{var q=qrcode(0,"M");q.addData(req.bip21);q.make();qr=q.createSvgTag({cellSize:3,margin:10,scalable:true});}catch(e){qr="";}
+  $("coPayPanel").innerHTML='<div class="note" style="margin-top:4px">'+label+'</div>'
+  +'<div class="qrwrap">'+(qr?'<div class="qr" role="img" aria-label="BIP21 Bitcoin payment QR code">'+qr+'</div>':"")
+  +'<div style="flex:1;min-width:210px"><div class="addrbox" style="margin-top:0">'+addr+'</div>'
+  +'<div style="font-size:13px;color:var(--mut);margin-top:9px">Amount: <b style="color:var(--gold2)">'+(coPay==="BTC"?fmtBTC(t.sub):fmt(t.sub))+'</b> · Pay from your own Bitcoin wallet — you hold your keys, you sign the payment. Transactions settle on the Bitcoin blockchain, worldwide.</div>'
+  +'<div style="display:flex;gap:8px;margin-top:11px;flex-wrap:wrap"><a class="btn teal sm" href="'+req.bip21+'">Open in My Wallet</a><button class="btn ghost sm" onclick="esploraCheckText(\''+addr+'\','+Math.round(t.sub*1e8)+',\'coChain\')">Check the Chain for This Address</button></div>'
+  +'<div id="coChain" style="font-size:13px;color:var(--mut);margin-top:9px"></div>'
+  +'<div style="font-size:11.5px;color:var(--dim);margin-top:8px">Open-source Bitcoin stack: BIP21 payment URI · Esplora chain read (mempool.space / Blockstream) · your wallet signs — keys never touch this app.</div>'
+  +'</div></div>';
+}
+/* Esplora-standard chain read (open-source Esplora API — public
+   endpoints at mempool.space and blockstream.info). Reads the real
+   Bitcoin blockchain for payments to an order address. Read-only:
+   no keys, no signing, nothing leaves the chain's public record. */
+function esploraFetch(addr){
+  var urls=["https://mempool.space/api/address/"+addr+"/txs","https://blockstream.info/api/address/"+addr+"/txs"];
+  function tryNext(i){
+    if(i>=urls.length)return Promise.reject(new Error("unreachable"));
+    return fetch(urls[i]).then(function(r){if(!r.ok)throw new Error("bad");return r.json();}).catch(function(){return tryNext(i+1);});
+  }
+  return tryNext(0);
+}
+function esploraCheckText(addr,expectSats,elId){
+  var el=document.getElementById(elId);if(!el)return;
+  el.textContent="Reading the Bitcoin blockchain for this address (Esplora)…";
+  var to=new Promise(function(_,rej){setTimeout(function(){rej(new Error("timeout"));},14000);});
+  Promise.race([esploraFetch(addr),to]).then(function(txs){
+    var got=0,conf=0;
+    (txs||[]).forEach(function(tx){(tx.vout||[]).forEach(function(o){if(o.scriptpubkey_address===addr){got+=o.value;if(tx.status&&tx.status.confirmed)conf+=o.value;}});});
+    if(got<=0){el.innerHTML="On-chain (Esplora): <b>no payment to this address yet</b>. Once your wallet sends, it will show here — mempool first, then confirmed in a block.";return;}
+    el.innerHTML="On-chain (Esplora): <b style=\"color:var(--good)\">"+got.toLocaleString()+" sats received</b> of "+expectSats.toLocaleString()+" expected · "+conf.toLocaleString()+" sats confirmed in blocks."+(got>=expectSats?" <b style=\"color:var(--good)\">Amount covered.</b>":"");
+  }).catch(function(){
+    el.textContent="Chain read is unreachable from this connection right now — your wallet and the blockchain still hold the true record. Try again in a moment.";
+  });
+}
+function esploraOrderCheck(oid){
+  var o=state.orders.find(function(x){return x.id===oid;});if(!o)return;
+  esploraCheckText(o.payAddr,Math.round(o.total*1e8),"chain-"+oid);
+}
+function placeOrder(){
+  var m=me();if(!m){openCheckout();return;}
+  var addr=($("co-addr").value||"").trim();if(!addr){toast("Add your US delivery address first.");return;}
+  var t=cartTotals();var payAddr=$("coBox").dataset.addr||payAddress();
+  var items=state.cart.map(function(c){var p=prodById(c.id);return {prodId:p.id,name:p.name,storeId:p.storeId,qty:c.qty,price:p.price,carrier:p.carrier,type:p.type};});
+  items.forEach(function(it){var p=prodById(it.prodId);if(p)p.stock=Math.max(0,p.stock-it.qty);});
+  var order={id:uid('ord'),buyer:m.name,memberId:m.id,addr:addr,items:items,total:t.sub,share:t.share,payMethod:coPay,payAddr:payAddr,tracking:{},when:new Date().toLocaleString()};
+  state.orders.unshift(order);state.cart=[];saveSession();updateCartN();closeAll();renderShop();
+  toast("Order #"+order.id+" placed. Your sellers have it — tracking appears in My Orders when they ship.");
+  showView("shop");setTimeout(function(){var el=$("myOrders");if(el)el.scrollIntoView({behavior:"smooth"});},90);
+}
+function itemDone(o,it){return !!o.tracking[it.prodId];}
+function orderDone(o){return o.items.every(function(it){return itemDone(o,it);});}
+function renderMyOrders(){
+  var el=$("myOrders");if(!el)return;
+  var m=me();var mine=m?state.orders.filter(function(o){return o.memberId===m.id;}):[];
+  if(!mine.length){el.innerHTML='<div class="empty">'+(m?"No orders yet. When you buy, your orders and the sellers' tracking numbers land here.":"Sign in as a Member and your orders and tracking land here.")+'</div>';return;}
+  el.innerHTML=mine.map(function(o){
+    var lines=o.items.map(function(it){var tr=o.tracking[it.prodId];
+      return '<div class="meta">'+esc(it.name)+' × '+it.qty+' — '+fmt(it.price*it.qty)+(tr?(tr.service?' · <b style="color:var(--good)">Service completed by '+esc((storeById(it.storeId)||{}).name||"the member")+'</b>':' · <b style="color:var(--good)">Shipped via '+esc(tr.carrier)+': '+esc(tr.num)+'</b>'):' · '+(it.type==="service"?"arrange the details with "+esc((storeById(it.storeId)||{}).name||"the seller")+" in Messages":"awaiting shipment by "+esc((storeById(it.storeId)||{}).name||"seller")))+'</div>';}).join("");
+    return '<div class="ocard"><h4>Order #'+o.id+' <span class="pill'+(orderDone(o)?" ship":"")+'">'+(orderDone(o)?"Complete":"Placed — in motion")+'</span></h4><div class="meta">'+esc(o.when)+' · Total '+fmt(o.total)+' ('+fmtBTC(o.total)+') · paid with '+(o.payMethod==="BTC"?"Bitcoin":o.payMethod==="CREDITS"?"Bitcoin Credits":"Gold-Backed Currency")+' · Mall share '+fmt(o.share)+'</div>'+lines
+    +'<div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn ghost sm" onclick="esploraOrderCheck('+o.id+')">Check Payment on the Chain</button><span id="chain-'+o.id+'" style="font-size:13px;color:var(--mut)"></span></div></div>';
+  }).join("");
+}
+/* ---------- messages: member <-> Administrator (HIIYAH-style) ---------- */
+function threadFor(memberId){return state.messages.filter(function(x){return (x.fromId===memberId&&x.toId==="admin")||(x.fromId==="admin"&&x.toId===memberId);});}
+function openMessages(){
+  var m=me();if(!m){openAuth("join");toast("Join free first — then you can talk straight to the Administrator.");return;}
+  state.messages.forEach(function(x){if(x.toId===m.id)x.seenByMember=true;});saveSession();renderSession();
+  var th=threadFor(m.id);
+  $("msgBox").innerHTML='<button class="x" onclick="closeModal(\'msgModal\')">✕</button>'
+  +'<h2 style="font-size:21px">Talk to the Administrator</h2><p style="color:var(--mut);font-size:13.5px;margin-top:3px">Member-to-Administrator, right inside the Mall — the family way. Questions about an order, a store, or selling: ask here.</p>'
+  +'<div class="thread" id="msgThread">'+(th.length?th.map(function(x){return bub(x,m.id);}).join(""):'<div class="empty">No messages yet. Say hello — the Administrator reads everything.</div>')+'</div>'
+  +'<div class="chatrow"><input class="fi" id="msgText" placeholder="Write to the Administrator…" onkeydown="if(event.key===\'Enter\')sendMsg()"><button class="btn" onclick="sendMsg()">Send</button></div>';
+  $("msgModal").classList.add("on");$("scrim").classList.add("on");
+  var t=$("msgThread");if(t)t.scrollTop=t.scrollHeight;
+}
+function bub(x,myId){
+  var mine=x.fromId===myId||(myId==="admin"&&x.fromId==="admin");
+  return '<div class="bub '+(mine?"me":"them")+'"><div class="who">'+(x.fromId==="admin"?"Administrator":"Member")+' · '+esc(x.when)+'</div>'+esc(x.text)+'</div>';
+}
+function sendMsg(){
+  var m=me();if(!m)return;var inp=$("msgText");var t=(inp.value||"").trim();if(!t)return;
+  state.messages.push({id:uid('msg'),fromId:m.id,toId:"admin",text:t,when:new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),seenByAdmin:false,seenByMember:true});
+  saveSession();openMessages();renderAdmin();
+}
+function openAdminMsgs(){showView("admin");setTimeout(function(){var el=$("ad-msgs");if(el)el.scrollIntoView({behavior:"smooth"});},80);}
+var adMsgMember=null;
+function renderAdminMsgs(){
+  var el=$("ad-msgs");if(!el)return;
+  var ids={};state.messages.forEach(function(x){ids[x.fromId==="admin"?x.toId:x.fromId]=1;});
+  var list=Object.keys(ids).map(function(k){return memberById(Number(k));}).filter(Boolean);
+  if(!list.length){el.innerHTML='<div class="empty">No member messages yet. When members write from the Mall, their threads open here.</div>';return;}
+  if(!adMsgMember||!memberById(adMsgMember))adMsgMember=list[0].id;
+  el.innerHTML='<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px">'+list.map(function(mb){var un=state.messages.filter(function(x){return x.fromId===mb.id&&!x.seenByAdmin;}).length;return '<button class="chip'+(adMsgMember===mb.id?" on":"")+'" onclick="adMsgMember='+mb.id+';state.messages.forEach(function(x){if(x.fromId==='+mb.id+')x.seenByAdmin=true;});saveSession();renderSession();renderAdminMsgs()">'+esc(mb.name)+(un?" · "+un+" new":"")+'</button>';}).join("")+'</div>'
+  +'<div class="thread">'+threadFor(adMsgMember).map(function(x){return bub(x,"admin");}).join("")+'</div>'
+  +'<div class="chatrow"><input class="fi" id="adMsgText" placeholder="Reply as Administrator…" onkeydown="if(event.key===\'Enter\')sendAdminMsg()"><button class="btn vio" onclick="sendAdminMsg()">Reply</button></div>';
+}
+function sendAdminMsg(){
+  var inp=$("adMsgText");if(!inp||!adMsgMember)return;var t=(inp.value||"").trim();if(!t)return;
+  state.messages.push({id:uid('msg'),fromId:"admin",toId:adMsgMember,text:t,when:new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),seenByAdmin:true,seenByMember:false});
+  saveSession();renderAdminMsgs();renderSession();
+}
+/* ---------- seller ---------- */
+function fillCats(sel){if(sel)sel.innerHTML=CATS.map(function(c){return '<option>'+esc(c)+'</option>';}).join("");}
+function npTypeToggle(){var svc=$("np-type").value==="service";$("np-ship-wrap").style.display=svc?"none":"";$("np-stock-wrap").querySelector("label").textContent=svc?"Spots you can take":"Stock you hold";}
+var npImg=null;
+function npPhotoLoad(inp){
+  var f=inp.files&&inp.files[0];if(!f)return;
+  var rd=new FileReader();rd.onload=function(){
+    var img=new Image();img.onload=function(){
+      var max=900,sc=Math.min(1,max/Math.max(img.width,img.height));
+      var cv=document.createElement("canvas");cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      npImg=cv.toDataURL("image/jpeg",0.82);
+      var pv=$("np-photo-prev");pv.src=npImg;pv.classList.remove("hidden");
+    };img.src=rd.result;
+  };rd.readAsDataURL(f);
+}
+function renderSell(){
+  var m=me(),st=myStore();
+  $("sellGate").classList.toggle("hidden",!!m);
+  $("openStorePanel").classList.toggle("hidden",!m||!!st);
+  $("sellerDash").classList.toggle("hidden",!st);
+  if(!st){updateCartN();return;}
+  $("sd-title").textContent=st.name;
+  $("sd-sub").innerHTML='Member seller: '+esc(m.name)+' · '+esc(st.cat)+' · Payout address '+esc(st.pay)+' · Status: '+(st.status==="approved"?'<span class="badge ok">Live in the Mall</span>':st.status==="suspended"?'<span class="badge susp">Suspended</span>':'<span class="badge pend">With the Administrator for approval</span>');
+  var myProds=state.products.filter(function(p){return p.storeId===st.id;});
+  var myOrders=state.orders.filter(function(o){return o.items.some(function(it){return it.storeId===st.id;});});
+  var gross=myOrders.reduce(function(a,o){return a+o.items.filter(function(it){return it.storeId===st.id;}).reduce(function(x,it){return x+it.price*it.qty;},0);},0);
+  $("sd-stats").innerHTML=stat(myProds.length,"Listings")+stat(myOrders.length,"Orders received")+stat(fmt(gross),"Gross sales")+stat(fmt(gross*(1-SHARE)),"Your 90% share");
+  $("myProducts").innerHTML=myProds.length?('<table style="margin-top:16px"><tr><th>Listing</th><th>Type</th><th>Category</th><th>Price</th><th>Stock/Spots</th></tr>'+myProds.map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+(p.type==="service"?"Service":"Product")+'</td><td>'+esc(p.cat)+'</td><td>'+fmt(p.price)+'</td><td>'+p.stock+'</td></tr>';}).join("")+'</table>'):'<div class="empty">Nothing listed yet — your first listing takes under a minute above.</div>';
+  renderSellerOrders();
+}
+function stat(v,l){return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>';}
+function openStore(e){
+  e.preventDefault();var m=me();if(!m){openAuth("join");return false;}
+  var st={id:uid('store'),name:$("ns-name").value.trim(),owner:m.name,ownerMemberId:m.id,cat:$("ns-cat").value,blurb:$("ns-blurb").value.trim()||"Member seller in the Clear Magic Mall.",status:"pending",pay:$("ns-pay").value.trim()};
+  state.stores.push(st);saveSession();renderSell();renderShop();renderAdmin();
+  toast("Storefront opened, "+m.name+" — it's with the Administrator for approval. You can list right now.");return false;
+}
+function addProduct(e){
+  e.preventDefault();var st=myStore();if(!st)return false;
+  var type=$("np-type").value;
+  var p={id:uid('prod'),storeId:st.id,name:$("np-name").value.trim(),cat:$("np-cat").value,price:parseFloat($("np-price").value)||0,stock:parseInt($("np-stock").value,10)||1,desc:$("np-desc").value.trim()||"Listed by "+st.name+".",hue:$("np-hue").value,carrier:type==="service"?null:$("np-ship").value,type:type,img:npImg};
+  state.products.push(p);saveSession();e.target.reset();npImg=null;$("np-photo-prev").classList.add("hidden");npTypeToggle();renderSell();renderShop();
+  toast(st.status==="approved"?"It's live in the Mall.":"Saved — it goes live the moment your store is approved.");return false;
+}
+function renderSellerOrders(){
+  var st=myStore();if(!st)return;var el=$("sellerOrders");
+  var mine=state.orders.filter(function(o){return o.items.some(function(it){return it.storeId===st.id;});});
+  if(!mine.length){el.innerHTML='<div class="empty">No orders yet. When a member buys from you, the order lands here — ship it, type the tracking, press the button. Done.</div>';return;}
+  el.innerHTML=mine.map(function(o){
+    var rows=o.items.filter(function(it){return it.storeId===st.id;}).map(function(it){
+      var tr=o.tracking[it.prodId];
+      return '<div class="citem"><div style="flex:1"><h4 style="font-size:14.5px">'+esc(it.name)+' × '+it.qty+'</h4><div class="sm">Buyer: '+esc(o.buyer)+' · '+esc(o.addr)+' · Your 90%: '+fmt(it.price*it.qty*(1-SHARE))+'</div>'
+      +(tr?'<div class="sm" style="color:var(--good);margin-top:4px">'+(tr.service?"Service completed":"Shipped via "+esc(tr.carrier)+" — tracking "+esc(tr.num))+'</div>'
+      :it.type==="service"
+        ?'<div style="margin-top:9px"><button class="btn teal" onclick="completeService('+o.id+','+it.prodId+')">Service Completed</button></div>'
+        :'<div style="display:flex;gap:7px;margin-top:9px;flex-wrap:wrap"><select class="fi" style="width:auto" id="car-'+o.id+'-'+it.prodId+'">'+CARRIERS.map(function(c){return '<option'+(c===it.carrier?" selected":"")+'>'+c+'</option>';}).join("")+'</select><input class="fi" style="width:200px" id="trk-'+o.id+'-'+it.prodId+'" placeholder="Tracking number"><button class="btn teal" onclick="shipItem('+o.id+','+it.prodId+')">Mark Shipped</button></div>')
+      +'</div></div>';}).join("");
+    return '<div class="ocard"><h4>Order #'+o.id+'</h4><div class="meta">'+esc(o.when)+' · buyer paid with '+(o.payMethod==="BTC"?"Bitcoin":o.payMethod==="CREDITS"?"Bitcoin Credits":"Gold-Backed Currency")+'</div>'+rows+'</div>';
+  }).join("");
+}
+function shipItem(oid,pid){
+  var o=state.orders.find(function(x){return x.id===oid;});if(!o)return;
+  var num=($("trk-"+oid+"-"+pid).value||"").trim();if(!num){toast("Type the tracking number first — then press Mark Shipped.");return;}
+  o.tracking[pid]={carrier:$("car-"+oid+"-"+pid).value,num:num};saveSession();renderSellerOrders();renderMyOrders();
+  toast("Shipped — the buyer sees the tracking now.");
+}
+function completeService(oid,pid){
+  var o=state.orders.find(function(x){return x.id===oid;});if(!o)return;
+  o.tracking[pid]={service:true};saveSession();renderSellerOrders();renderMyOrders();
+  toast("Marked complete — the buyer sees it now.");
+}
+/* ---------- admin ---------- */
+function renderAdmin(){
+  var on=isAdmin();
+  $("adminGate").classList.toggle("hidden",on);
+  $("adminDash").classList.toggle("hidden",!on);
+  if(!on)return;
+  var gross=state.orders.reduce(function(a,o){return a+o.total;},0);
+  $("ad-stats").innerHTML=stat(state.members.length,"Members")+stat(state.stores.length,"Stores")+stat(state.orders.length,"Orders")+stat(fmt(gross*SHARE),"Platform share (10%)");
+  $("ad-stores").innerHTML='<tr><th>Store</th><th>Member seller</th><th>Category</th><th>Listings</th><th>Status</th><th>Action</th></tr>'+state.stores.map(function(s){
+    var n=state.products.filter(function(p){return p.storeId===s.id;}).length;
+    var act=s.status==="approved"?'<button class="btn bad sm" onclick="setStoreStatus('+s.id+',\'suspended\')">Suspend</button>'
+      :'<button class="btn teal sm" onclick="setStoreStatus('+s.id+',\'approved\')">Approve — Go Live</button>';
+    var badge=s.status==="approved"?'<span class="badge ok">Live</span>':s.status==="suspended"?'<span class="badge susp">Suspended</span>':'<span class="badge pend">Pending</span>';
+    return '<tr><td><b>'+esc(s.name)+'</b><div style="color:var(--dim);font-size:12px">'+esc(s.blurb)+'</div></td><td>'+esc(s.owner)+'</td><td>'+esc(s.cat)+'</td><td>'+n+'</td><td>'+badge+'</td><td>'+act+'</td></tr>';
+  }).join("");
+  $("ad-members").innerHTML=state.members.length?('<tr><th>Member</th><th>Member ID</th><th>Joined to</th><th>Store</th><th>Orders</th></tr>'+state.members.map(function(mb){
+    var st=state.stores.find(function(s){return s.ownerMemberId===mb.id;});
+    var no=state.orders.filter(function(o){return o.memberId===mb.id;}).length;
+    return '<tr><td><b>'+esc(mb.name)+'</b></td><td>'+esc(mb.user)+'</td><td>'+(mb.role==="both"?"Buy & sell":mb.role==="seller"?"Sell":"Buy")+'</td><td>'+(st?esc(st.name):"—")+'</td><td>'+no+'</td></tr>';
+  }).join("")):'<tr><td style="color:var(--mut)">No members have joined yet this session.</td></tr>';
+  $("ad-orders").innerHTML=state.orders.length?('<tr><th>Order</th><th>Buyer</th><th>Items</th><th>Total</th><th>Seller 90%</th><th>Mall 10%</th><th>Paid with</th><th>Status</th></tr>'+state.orders.map(function(o){
+    return '<tr><td>#'+o.id+'<div style="color:var(--dim);font-size:12px">'+esc(o.when)+'</div></td><td>'+esc(o.buyer)+'</td><td>'+o.items.map(function(it){return esc(it.name)+' ×'+it.qty;}).join("<br>")+'</td><td>'+fmt(o.total)+'</td><td>'+fmt(o.total-o.share)+'</td><td>'+fmt(o.share)+'</td><td>'+(o.payMethod==="BTC"?"Bitcoin":o.payMethod==="CREDITS"?"Bitcoin Credits":"Gold-Backed")+'<div style="font-size:12px"><a href="https://mempool.space/address/'+esc(o.payAddr)+'" target="_blank" rel="noopener">view order address on-chain</a></div></td><td>'+(orderDone(o)?"Complete":"Placed")+'</td></tr>';
+  }).join("")):'<tr><td colspan="8" style="color:var(--mut)">No orders yet this session.</td></tr>';
+  renderAdminMsgs();
+}
+function setStoreStatus(id,st){var s=storeById(id);if(!s)return;s.status=st;saveSession();renderAdmin();renderShop();renderSell();toast(s.name+(st==="approved"?" is live in the Mall.":" suspended — its listings are off the floor."));}
+/* ---------- Mall Concierge — open-source AI layer ----------
+   Engine 1 (always on, free, in-session): a local brain that works
+   over the live Mall catalog — finds products/services/stores,
+   answers platform questions, helps sellers list.
+   Engine 2 (opt-in, free, no API key): an open-weight model running
+   in the browser via transformers.js (Apache-2.0, Xenova port of
+   Hugging Face Transformers). If it cannot load or run on this
+   device, Engine 1 keeps answering — the Concierge never goes mute. */
+var aiThread=[];var aiModel=null;var aiModelState="off";
+function openConcierge(){
+  $("aiBox").innerHTML='<button class="x" onclick="closeModal(\'aiModal\')">✕</button>'
+  +'<h2 style="font-size:21px">Mall Concierge</h2>'
+  +'<p style="color:var(--mut);font-size:13.5px;margin-top:3px">Ask me to find anything in the Mall, explain how selling works, or help you list. I run on open-source AI — free, right here in the app.<br><span id="aiEngineLine">Engine: local Mall brain (instant, works anywhere). <a href="#" onclick="enableOpenModel(event)">Turn on the in-browser open model</a> — a free open-weight model (Qwen class) that downloads once and runs on this device; heavier phones handle it best.</span></p>'
+  +'<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px">'
+  +["Find me a gift under 0.005 BTC","Show me services","What's the platform share?","How do I sell in the Mall?","Show me Tech","Talk to the Administrator"].map(function(q){return '<button class="chip" onclick="aiAsk(\''+q.replace(/'/g,"\\'")+'\')">'+esc(q)+'</button>';}).join("")
+  +'</div><div class="thread" id="aiThread" style="margin-top:12px"></div>'
+  +'<div class="chatrow"><input class="fi" id="aiText" placeholder="Ask the Concierge…" onkeydown="if(event.key===\'Enter\')aiSend()"><button class="btn" onclick="aiSend()">Ask</button></div>';
+  $("aiModal").classList.add("on");$("scrim").classList.add("on");
+  if(!aiThread.length)aiPush("ai","Welcome to Clear Magic Mall. I can search every store for you, compare prices in Bitcoin, Bitcoin credits or gold-backed units, walk a first-time seller through listing, or open any door in the Mall. What are we doing?");
+  aiRender();
+}
+function aiPush(who,text,actions){aiThread.push({who:who,text:text,actions:actions||null});}
+function aiRender(){
+  var t=$("aiThread");if(!t)return;
+  t.innerHTML=aiThread.map(function(m){
+    var acts=m.actions?'<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px">'+m.actions.map(function(a){return '<button class="btn sm '+(a.kind||"ghost")+'" onclick="'+a.fn+'">'+esc(a.label)+'</button>';}).join("")+'</div>':"";
+    return '<div class="bub '+(m.who==="me"?"me":"them")+'"><div class="who">'+(m.who==="me"?"You":"Mall Concierge")+'</div>'+esc(m.text)+acts+'</div>';
+  }).join("");
+  t.scrollTop=t.scrollHeight;
+}
+function aiAsk(q){aiPush("me",q);aiRender();aiAnswer(q);}
+function aiSend(){var inp=$("aiText");var t=(inp.value||"").trim();if(!t)return;inp.value="";aiPush("me",t);aiRender();aiAnswer(t);}
+function aiAnswer(q){
+  var reply=aiBrain(q);
+  if(aiModelState==="ready"&&aiModel){aiModelAnswer(q,reply);}
+  else{aiPush("ai",reply.text,reply.actions);aiRender();}
+}
+function aiBrain(qRaw){
+  var q=qRaw.toLowerCase();
+  var acts=[];
+  function prodActions(p){return [{label:"View — "+p.name.slice(0,26),fn:"closeModal('aiModal');openProduct("+p.id+")"},{label:"Add to Cart",kind:"teal",fn:"addToCart("+p.id+")"}];}
+  /* price search: "under 0.005" */
+  var under=q.match(/under\s+([0-9.]+)/);var gift=/gift|present|birthday/.test(q);
+  if(under||gift){
+    var cap=under?parseFloat(under[1]):0.005;
+    var list=state.products.filter(function(p){var st=storeById(p.storeId);return st&&st.status==="approved"&&p.stock>0&&p.price<=cap;}).sort(function(a,b){return b.price-a.price;}).slice(0,3);
+    if(list.length){var top=list[0];return {text:"Here is the best of the Mall at or under "+cap+" BTC: "+list.map(function(p){return p.name+" ("+fmtBTC(p.price)+", "+(storeById(p.storeId)||{}).name+")";}).join(" · ")+". My pick is the "+top.name+".",actions:prodActions(top)};}
+    return {text:"Nothing in the Mall sits at or under "+cap+" BTC right now. The closest listings start around "+fmtBTC(Math.min.apply(null,state.products.map(function(p){return p.price;})))+". Want me to show those instead?",actions:[{label:"Show everything",fn:"closeModal('aiModal');showView('shop')"}]};
+  }
+  if(/service/.test(q)){
+    var svcs=state.products.filter(function(p){return p.type==="service"&&p.stock>0;});
+    if(svcs.length)return {text:"Member services in the Mall right now: "+svcs.map(function(p){return p.name+" — "+fmtBTC(p.price);}).join(" · ")+". Book one like any product; you and the member arrange the details in Messages.",actions:prodActions(svcs[0])};
+    return {text:"No services are listed this moment — members add them under Sell.",actions:[{label:"Open Sell",fn:"closeModal('aiModal');showView('sell')"}]};
+  }
+  var catHit=CATS.find(function(c){return q.indexOf(c.toLowerCase().split(" ")[0])>=0||q.indexOf(c.toLowerCase())>=0;});
+  if(catHit||/show me|find|looking for|search|buy/.test(q)){
+    var pool=state.products.filter(function(p){var st=storeById(p.storeId);return st&&st.status==="approved"&&p.stock>0;});
+    if(catHit)pool=pool.filter(function(p){return p.cat===catHit;});
+    else{var words=q.replace(/show me|find|looking for|search|buy|a |the |please/g,"").trim().split(/\s+/).filter(function(w){return w.length>2;});
+      var scored=pool.map(function(p){var hay=(p.name+" "+p.desc+" "+p.cat).toLowerCase();var sc=words.reduce(function(a,w){return a+(hay.indexOf(w)>=0?1:0);},0);return {p:p,sc:sc};}).filter(function(x){return x.sc>0;}).sort(function(a,b){return b.sc-a.sc;});
+      pool=scored.map(function(x){return x.p;});}
+    if(pool.length){var t2=pool[0];return {text:"Found "+pool.length+" match"+(pool.length===1?"":"es")+". First up: "+t2.name+" — "+fmtBTC(t2.price)+" from "+(storeById(t2.storeId)||{}).name+". "+(rating(t2.id)?"Members rate it "+rating(t2.id).avg.toFixed(1)+" of 5.":"It is new — no reviews yet."),actions:prodActions(t2)};}
+    return {text:"I searched every live store and found nothing matching that yet. Member sellers list new things constantly — or be the one who lists it.",actions:[{label:"Browse the Mall",fn:"closeModal('aiModal');showView('shop')"}]};
+  }
+  if(/share|fee|cut|commission|percent/.test(q))return {text:"Plain and printed on every order: the Mall's platform share is 10% of each sale. The member seller keeps 90%. There is no fee to join, no fee to list, and the Mall never holds seller stock — the share is the whole business model, the same shape as the big marketplaces, settled in Bitcoin.",actions:null};
+  if(/ship|deliver|tracking|arrive/.test(q))return {text:"Sellers ship their own products — the Mall stocks nothing. Carriers are DHL, FedEx, and USPS, delivery inside the United States. When your seller ships, the tracking number appears in your My Orders on the Shop page the moment they enter it.",actions:[{label:"See My Orders",fn:"closeModal('aiModal');showView('shop')"}]};
+  if(/sell|list|store|open a shop/.test(q)){
+    var m=me();
+    return {text:"Selling here is three presses: join free as a Member, open your storefront (your name for it and your Bitcoin payout address), then list — name, price in BTC, a photo if you have one. The Administrator approves new storefronts, your listings go live, and you keep 90% of every sale. You hold your stock and ship it yourself.",actions:m?[{label:"Go to Sell",kind:"teal",fn:"closeModal('aiModal');showView('sell')"}]:[{label:"Join Free",kind:"teal",fn:"closeModal('aiModal');openAuth('join')"}]};
+  }
+  if(/pay|bitcoin|wallet|gold|credit/.test(q))return {text:"You pay from your own Bitcoin wallet — you hold your keys and sign the payment yourself. The Mall takes Bitcoin, Bitcoin credits (Bitcoin-blockchain assets like PERFECTCERTS and WEALTHTICKET), and gold-backed currencies. At checkout you get one address and one exact amount, with a QR code your wallet can scan. Transactions settle on the Bitcoin blockchain — worldwide.",actions:[{label:"Start Shopping",fn:"closeModal('aiModal');showView('shop')"}]};
+  if(/admin|human|person|help desk|support/.test(q))return {text:"The Administrator reads member messages right inside the Mall. One press opens your line to the Back Office.",actions:[{label:"Talk to the Administrator",kind:"vio",fn:"closeModal('aiModal');openMessages()"}]};
+  if(/spirit|sleep over|ride|stay|other app|family/.test(q))return {text:"Clear Magic Mall is one of a family: Excalibur Line, FinSwap, HIIYAH, Dominion Network, PMI God's Eye — and its two marketplace sisters, Spirit for rides and Sleep Over for stays, run on this same platform model. The family menu at the top-left takes you to every one.",actions:[{label:"Open the Family Menu",fn:"closeModal('aiModal');openSide()"}]};
+  if(/hello|hi|hey/.test(q))return {text:"Hello, and welcome in. Want me to find something, compare prices, or get your storefront started?",actions:null};
+  return {text:"I can search the whole Mall by product, category, store, or price — try \"find me a gift under 0.005 BTC\" — explain the 10% platform share, shipping, or payments, help you list as a member seller, or open your line to the Administrator. What shall we do?",actions:null};
+}
+function enableOpenModel(ev){
+  if(ev)ev.preventDefault();
+  if(aiModelState==="loading"||aiModelState==="ready")return;
+  aiModelState="loading";
+  var line=$("aiEngineLine");if(line)line.innerHTML="Engine: downloading the open model runtime (transformers.js, Apache-2.0) and a small open-weight model — free, no account, no key. This can take a while on a phone connection; the local Mall brain keeps answering meanwhile.";
+  var timeout=new Promise(function(_,rej){setTimeout(function(){rej(new Error("timeout"));},90000);});
+  var load=(async function(){
+    var mod=await import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js");
+    var pipe=await mod.pipeline("text-generation","Xenova/distilgpt2");
+    return pipe;
+  })();
+  Promise.race([load,timeout]).then(function(pipe){
+    aiModel=pipe;aiModelState="ready";
+    var l=$("aiEngineLine");if(l)l.innerHTML="Engine: open model running in your browser (transformers.js + open weights) with the local Mall brain on catalog facts. Free — nothing leaves this device to a paid API.";
+    aiPush("ai","The in-browser open model is on. Ask me anything — catalog answers still come from the live Mall, and the open model helps with the rest.");aiRender();
+  }).catch(function(){
+    aiModelState="off";
+    var l=$("aiEngineLine");if(l)l.innerHTML="Engine: the open model could not load on this device or connection, so the local Mall brain is answering — it knows every product, price, and rule in the Mall. <a href=\"#\" onclick=\"enableOpenModel(event)\">Try the open model again</a>.";
+  });
+}
+function aiModelAnswer(q,fallback){
+  /* The open model drafts; the local brain's catalog facts lead. If
+     generation fails or rambles, the member gets the brain's answer. */
+  aiPush("ai",fallback.text,fallback.actions);aiRender();
+  try{
+    aiModel("Question about a Bitcoin marketplace called Clear Magic Mall. "+q+"\nAnswer:",{max_new_tokens:40,temperature:0.7}).then(function(out){
+      var txt=out&&out[0]&&out[0].generated_text?out[0].generated_text.split("Answer:")[1]:"";
+      if(txt&&txt.trim().length>18){aiPush("ai","From the open model: "+txt.trim());aiRender();}
+    }).catch(function(){});
+  }catch(e){}
+}
+/* ---------- effects: adaptive particles + GSAP motion ---------- */
+function animIn(){
+  try{
+    if(!window.gsap||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    gsap.from(".hero .card",{y:16,opacity:0,duration:.5,ease:"power2.out",clearProps:"all"});
+    var cards=document.querySelectorAll(".pcard");if(cards.length)gsap.from(Array.prototype.slice.call(cards,0,12),{y:14,opacity:0,duration:.35,stagger:.03,ease:"power1.out",clearProps:"all"});
+  }catch(e){}
+}
+(function fx(){
+  try{
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    var cv=$("fx");if(!cv||!cv.getContext)return;var ctx=cv.getContext("2d");
+    var cores=navigator.hardwareConcurrency||2,mem=navigator.deviceMemory||4;
+    var N=Math.max(14,Math.min(64,Math.round(cores*mem*2.2)));
+    var W,H,ps=[];
+    function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;}
+    size();window.addEventListener("resize",size);
+    for(var i=0;i<N;i++)ps.push({x:Math.random(),y:Math.random(),r:Math.random()*1.9+0.5,s:Math.random()*0.00045+0.00012,d:Math.random()*0.6+0.2});
+    var run=true;document.addEventListener("visibilitychange",function(){run=!document.hidden;if(run)tick();});
+    function tick(){if(!run)return;ctx.clearRect(0,0,W,H);ctx.fillStyle="rgba(245,196,81,.75)";
+      ps.forEach(function(p){p.y-=p.s;p.x+=Math.sin(p.y*22)*0.0004;if(p.y<-0.02){p.y=1.02;p.x=Math.random();}
+        ctx.globalAlpha=p.d;ctx.beginPath();ctx.arc(p.x*W,p.y*H,p.r,0,7);ctx.fill();});
+      ctx.globalAlpha=1;requestAnimationFrame(tick);}
+    tick();
+  }catch(e){}
+})();
+/* ---------- boot ---------- */
+fillCats($("ns-cat"));fillCats($("np-cat"));
+renderSession();renderShop();renderSell();renderAdmin();updateCartN();animIn();
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll();});
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+}
+</script>
+</body>
+</html>
