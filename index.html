@@ -8,6 +8,16 @@
 <meta name="theme-color" content="#070a14">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Clear Magic Mall">
+<style>
+.ops-install-card{border:1px solid rgba(140,140,140,.4);border-radius:14px;padding:16px 18px;margin:14px 0;text-align:left}
+.ops-install-current{outline:2px solid #c9a227;outline-offset:2px}
+.ops-install-btn{font:inherit;font-weight:700;padding:12px 22px;border-radius:999px;border:0;background:#c9a227;color:#14100a;cursor:pointer;margin:4px 0 10px}
+.ops-install-note{opacity:.78;font-size:.93em}
+</style>
 <link rel="icon" href="icons/icon-192.png">
 <style>
 :root{
@@ -218,6 +228,7 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
       <button id="tab-shop" class="on" onclick="showView('shop')">Shop</button>
       <button id="tab-sell" onclick="showView('sell')">Sell</button>
       <button id="tab-admin" onclick="showView('admin')">Back Office</button>
+      <button id="tab-install" onclick="showView('install')">Install</button>
     </nav>
     <div class="hacts">
       <select class="cur" id="curSel" onchange="setCurrency(this.value)" aria-label="Display currency">
@@ -240,6 +251,36 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 </aside>
 
 <main class="wrap">
+  <!-- ================= INSTALL ================= -->
+  <section id="view-install" class="hidden">
+    <div class="card" style="padding:22px">
+      <h2 style="margin:0 0 8px">Install Clear Magic Mall</h2>
+      <p>Clear Magic Mall installs straight from the web today — no store account needed. Add it to your home screen and it gets its own icon and opens full-screen, like a store app. This installs the Clear Magic Mall web app today; the Apple App Store listing comes later.</p>
+      <div class="ops-install-card" data-platform="ios">
+        <h3>iPhone &amp; iPad — use Safari</h3>
+        <ol>
+          <li>Open this page in <b>Safari</b> (this step only works in Safari).</li>
+          <li>Tap the <b>Share</b> button — the square with an arrow pointing up.</li>
+          <li>Scroll the share sheet and tap <b>“Add to Home Screen.”</b></li>
+          <li>Tap <b>Add</b> in the top-right corner.</li>
+        </ol>
+        <p>Done — the Clear Magic Mall icon now sits on your home screen. Tap it any time and Clear Magic Mall opens full-screen, just like an app from the store.</p>
+      </div>
+      <div class="ops-install-card" data-platform="android">
+        <h3>Android — use Chrome</h3>
+        <p><button type="button" class="ops-install-btn">Install Clear Magic Mall</button></p>
+        <p class="ops-install-hint" hidden>If no install prompt appears, use the Chrome menu steps below — they do the same job.</p>
+        <ol>
+          <li>Open this page in <b>Chrome</b>.</li>
+          <li>Tap the <b>⋮ menu</b> in the top-right corner.</li>
+          <li>Tap <b>“Install app”</b> (or “Add to Home screen”), then confirm <b>Install</b>.</li>
+        </ol>
+        <p>There is no store listing for this app yet — the home-screen install on this page is the way in today.</p>
+      </div>
+      <p class="ops-install-note">Honest note: this installs the Clear Magic Mall web app today. The Apple App Store listing is not live yet — when it is, this page will link to it.</p>
+    </div>
+  </section>
+
   <!-- ================= SHOP ================= -->
   <section id="view-shop">
     <div class="hero">
@@ -386,6 +427,7 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
   <div class="wrap">
     <div>Clear Magic Mall · A platform of Omni-Present Solutions, Inc. — the Mall owns no products; every item is sold, held, and shipped by its member seller. Administrator + Members, one family protocol.</div>
     <div>Created by OPS' Broker</div>
+    <div><a href="#" onclick="showView('install');window.scrollTo(0,0);return false;">Install the Mall app on your phone</a></div>
   </div>
 </footer>
 
@@ -541,7 +583,7 @@ function doSignIn(){
 /* ---------- navigation / family sidebar ---------- */
 function famRender(){$("famApps").innerHTML=FAMILY.map(function(f){var here=!f.url;return '<a class="fam'+(here?" here":"")+'" '+(here?'onclick="closeAll();return false" href="#"':'href="'+f.url+'" target="_blank" rel="noopener"')+'><span class="fm" style="background:'+f.c+'">'+f.g+'</span><span><b>'+esc(f.n)+(here?' · you are here':"")+'</b><span>'+esc(f.d)+'</span></span></a>';}).join("");}
 function openSide(){famRender();$("side").classList.add("on");$("scrim").classList.add("on");}
-function showView(v){state.view=v;["shop","sell","admin"].forEach(function(x){$("view-"+x).classList.toggle("hidden",x!==v);$("tab-"+x).classList.toggle("on",x===v);});if(v==="sell")renderSell();if(v==="admin")renderAdmin();window.scrollTo({top:0,behavior:"smooth"});animIn();}
+function showView(v){state.view=v;["shop","sell","admin","install"].forEach(function(x){$("view-"+x).classList.toggle("hidden",x!==v);$("tab-"+x).classList.toggle("on",x===v);});if(v==="sell")renderSell();if(v==="admin")renderAdmin();window.scrollTo({top:0,behavior:"smooth"});animIn();}
 function setCurrency(c){state.currency=c;renderShop();renderCart();if(state.view==="admin")renderAdmin();if(state.view==="sell")renderSell();}
 /* ---------- shop ---------- */
 var fuse=null;
@@ -1033,6 +1075,26 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll();}
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
 }
+</script>
+
+<script>
+(function(){
+  var deferredPrompt=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
+  document.addEventListener('click',function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('.ops-install-btn'):null;
+    if(!b)return;
+    if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;});}
+    else{var h=document.querySelector('.ops-install-hint');if(h)h.hidden=false;}
+  });
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  var card=document.querySelector(ios?'.ops-install-card[data-platform="ios"]':'.ops-install-card[data-platform="android"]');
+  if(card)card.classList.add('ops-install-current');
+  if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches){
+    var n=document.querySelector('.ops-install-note');
+    if(n)n.textContent='You are running the installed app right now — it is already on your home screen.';
+  }
+})();
 </script>
 </body>
 </html>
