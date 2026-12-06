@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Clear Magic Mall — The Marketplace That Owns Nothing but the Connection</title>
-<meta name="description" content="Clear Magic Mall: member sellers bring the products and services, member buyers bring the traffic. The Mall owns nothing — sellers hold and ship their own. Pay with Bitcoin, Bitcoin credits, and gold-backed currencies.">
+<title>Clear Magic Mall | Online Marketplace — Buy &amp; Sell, Pay with Bitcoin</title>
+<meta name="description" content="Clear Magic Mall is an online marketplace where member sellers list products and services and member buyers shop and pay with Bitcoin, Bitcoin credits and gold-backed currencies. The Mall owns no inventory — sellers hold and ship their own products across the US." />
 <meta name="theme-color" content="#070a14">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -213,13 +213,32 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 .gate .row .btn{min-width:210px}
 @media(max-width:900px){.pillars{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.fgrid{grid-template-columns:1fr}nav.tabs button{padding:9px 11px;font-size:13px}.logo b{font-size:17px}th,td{padding:8px 5px;font-size:12.5px}.whochip .wn{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---------- polish: gentle motion, always optional ---------- */
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .inner>*{animation:riseIn .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .inner>*:nth-child(2){animation-delay:.07s}
+.hero .inner>*:nth-child(3){animation-delay:.14s}
+.hero .inner>*:nth-child(4){animation-delay:.21s}
+.hero .inner>*:nth-child(5){animation-delay:.28s}
+.pcard{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.pcard:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.btn{transition:filter .2s ease,transform .2s ease}
+.btn:active{transform:translateY(1px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="canonical" href="https://emperorjayel-ops.github.io/clear-magic-mall/" />
+<meta property="og:title" content="Clear Magic Mall | Online Marketplace — Buy &amp; Sell, Pay with Bitcoin" />
+<meta property="og:description" content="Clear Magic Mall is an online marketplace where member sellers list products and services and member buyers shop and pay with Bitcoin, Bitcoin credits and gold-backed currencies. The Mall owns no inventory — sellers hold and ship their own products across the US." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://emperorjayel-ops.github.io/clear-magic-mall/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Clear Magic Mall | Online Marketplace — Buy &amp; Sell, Pay with Bitcoin" />
+<meta name="twitter:description" content="Clear Magic Mall is an online marketplace where member sellers list products and services and member buyers shop and pay with Bitcoin, Bitcoin credits and gold-backed currencies. The Mall owns no inventory — sellers hold and ship their own products across the US." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Clear Magic Mall", "description": "Clear Magic Mall is an online marketplace where member sellers list products and services and member buyers shop and pay with Bitcoin, Bitcoin credits and gold-backed currencies. The Mall owns no inventory \u2014 sellers hold and ship their own products across the US.", "applicationCategory": "ShoppingApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Omni-Present Solutions, Inc."}, "url": "https://emperorjayel-ops.github.io/clear-magic-mall/"}</script>
 </head>
 <body>
 <header class="top">
   <div class="wrap hbar">
-    <button class="burger" onclick="openSide()" aria-label="Open the Omni-Present family menu">☰</button>
     <a class="logo" href="#" onclick="return false">
       <div class="mark">CM</div>
       <div><b>Clear Magic Mall</b><span>Omni-Present Solutions</span></div>
@@ -242,13 +261,7 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
   </div>
 </header>
 
-<!-- family sidebar -->
 <div class="scrim" id="scrim" onclick="closeAll()"></div>
-<aside class="side" id="side" aria-label="Omni-Present family apps">
-  <div class="sh"><b>The Omni-Present Family</b><button class="x" onclick="closeAll()">✕</button></div>
-  <div class="apps" id="famApps"></div>
-  <div class="sf">One family, one member protocol — Administrator + Members in every app.<br><br>Created by OPS' Broker</div>
-</aside>
 
 <main class="wrap">
   <!-- ================= INSTALL ================= -->
@@ -281,6 +294,15 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
     </div>
   </section>
 
+  <!-- ================= CONNECTIONS ================= -->
+  <section id="view-connections" class="hidden">
+    <div class="card" style="padding:22px">
+      <h2 style="margin:0 0 8px">Connections</h2>
+      <p style="color:var(--mut);max-width:720px">Clear Magic Mall is one of the Omni-Present Solutions apps. Each app runs in its own lane; these are the connections, kept in one place. Nothing here is needed to shop or sell in the Mall.</p>
+      <div class="apps" id="connApps" style="margin-top:14px"></div>
+    </div>
+  </section>
+
   <!-- ================= SHOP ================= -->
   <section id="view-shop">
     <div class="hero">
@@ -292,21 +314,14 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
           <div class="pillars">
             <div class="pillar"><b>Members sell it</b><span>Every product and service belongs to its member seller until it sells.</span></div>
             <div class="pillar"><b>Sellers ship it</b><span>DHL · FedEx · USPS — delivery inside the United States.</span></div>
-            <div class="pillar"><b>Platform share: 10%</b><span>The Mall's cut of every sale, printed on every order. Sellers keep 90%.</span></div>
+            <div class="pillar"><b>Sellers run the stores</b><span>Member sellers set their own prices and run their own storefronts.</span></div>
             <div class="pillar"><b>Bitcoin first</b><span>Pay from your own wallet — settlement on the Bitcoin blockchain, worldwide.</span></div>
           </div>
           <div class="herocta">
-            <button class="btn big" style="width:auto" onclick="document.getElementById('prodGrid').scrollIntoView({behavior:'smooth'})">Shop the Mall</button>
+            <button class="btn big" style="width:auto" onclick="openAuth('join')">Join Free — Become a Member</button>
             <button class="btn ghost big" style="width:auto" onclick="showView('sell')">Sell in the Mall</button>
           </div>
-          <div class="herocta" style="margin-top:16px" aria-label="Visit the family apps">
-            <a class="btn big" style="width:auto" href="https://champlainflyer.com" target="_blank" rel="noopener">Excalibur Line</a>
-            <a class="btn big" style="width:auto" href="https://energysc.org" target="_blank" rel="noopener">FinSwap</a>
-            <a class="btn big" style="width:auto" href="https://emperorjayel-ops.github.io/hiiyah-earthnet" target="_blank" rel="noopener">HIIYAH</a>
-            <a class="btn big" style="width:auto" href="https://emperorjayel-ops.github.io/dominion-network" target="_blank" rel="noopener">Dominion Network</a>
-            <a class="btn big" style="width:auto" href="https://emperorjayel-ops.github.io/pmi-gods-eye" target="_blank" rel="noopener">PMI God's Eye</a>
-          </div>
-          <p style="margin:14px 0 0;opacity:.85">The Mall is the family hub: every app above is one press away, and every app in the family carries a button straight back here. Spirit (rides) and Sleep Over (stays) join the Mall from their own apps as they open.</p>
+          <p style="margin:14px 0 0;opacity:.85">One free member account does both sides: shop the Mall, and open your own storefront when you are ready to sell. The products and services are right below — every one brought, held, and shipped by its member seller.</p>
         </div>
       </div>
     </div>
@@ -332,18 +347,19 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
   <section id="view-sell" class="hidden">
     <div class="panel gate hidden" id="sellGate">
       <h2>Selling starts with a free member account</h2>
-      <p>Members bring the products and services. Join once — one press — and your storefront opens right here. No fees to join; the Mall's 10% share only comes out of sales you actually make.</p>
+      <p>Members bring the products and services. Join once — one press — and your storefront opens right here. Joining is free. Sellers keep more of every sale here than on the big marketplaces, and active members earn award bonuses on top of their sales. The selling terms live in the Seller Agreement, which you read and accept when you open your storefront.</p>
       <div class="row"><button class="btn big" style="width:auto" onclick="openAuth('join')">Join as a Member</button><button class="btn ghost big" style="width:auto" onclick="openAuth('signin')">I have an account — Sign In</button></div>
     </div>
 
     <div class="panel hidden" id="openStorePanel">
       <h2><span class="stepn">1</span>Open your storefront</h2>
-      <p class="sub">You bring the products and services. You hold them, you ship them, you keep 90% of every sale — the Mall's platform share is 10%. New storefronts go live as soon as the Administrator approves them.</p>
+      <p class="sub">You bring the products and services. You hold them, you ship them. New storefronts go live as soon as the Administrator approves them. Before your storefront can open, you read and accept the Seller Agreement — that is where the selling terms live.</p>
+      <div class="note" id="storeAgreeNote" style="margin-bottom:14px">Seller Agreement: <b>not accepted yet on this device.</b> <button class="btn ghost sm" type="button" onclick="showView('seller-agreement')">Read &amp; Accept the Seller Agreement</button></div>
       <form onsubmit="return openStore(event)">
         <div class="fgrid">
           <div><label class="fl" for="ns-name">Store name</label><input class="fi" id="ns-name" required maxlength="48" placeholder="e.g. Peachtree Gold &amp; Goods"></div>
           <div><label class="fl" for="ns-cat">Main category</label><select class="fi" id="ns-cat"></select></div>
-          <div class="full"><label class="fl" for="ns-pay">Your Bitcoin payout address — where your 90% is sent</label><input class="fi" id="ns-pay" required maxlength="90" placeholder="bc1…"></div>
+          <div class="full"><label class="fl" for="ns-pay">Your Bitcoin payout address — where your earnings are sent</label><input class="fi" id="ns-pay" required maxlength="90" placeholder="bc1…"></div>
           <div class="full"><label class="fl" for="ns-blurb">What your store sells</label><textarea class="fi" id="ns-blurb" maxlength="220" placeholder="One or two lines buyers will see on your storefront."></textarea></div>
         </div>
         <div style="margin-top:16px"><button class="btn big" type="submit">Open My Storefront</button></div>
@@ -360,6 +376,7 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
       <div class="panel">
         <h2><span class="stepn">2</span>List a product or a service</h2>
         <p class="sub">Priced in Bitcoin terms. Products stay at your place until they sell — then you ship them yourself and enter the tracking here. Services are arranged with the buyer right in the app.</p>
+        <div class="note" style="margin-bottom:14px">List a product or service — <b>99¢ loading fee</b>, charged when the listing is placed. It stays up until you take it down — no further charge. Take it down and put something in its place, and that's a new listing at another 99¢.</div>
         <form onsubmit="return addProduct(event)">
           <div class="fgrid">
             <div><label class="fl" for="np-type">Listing type</label><select class="fi" id="np-type" onchange="npTypeToggle()"><option value="product">Product — I hold it and ship it</option><option value="service">Service — I provide it</option></select></div>
@@ -385,6 +402,49 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
     </div>
   </section>
 
+
+  <!-- ================= SELLER AGREEMENT ================= -->
+  <section id="view-seller-agreement" class="hidden">
+    <div class="panel">
+      <h2>Seller Agreement — Clear Magic Mall</h2>
+      <p class="sub">This is the agreement a member seller accepts before a storefront opens. The Mall's money terms live here and in the Back Office — not on the public Mall floor.</p>
+      <div class="note" style="text-align:left">
+        <p><b>The three-way split.</b> Every sale splits three ways: the member seller keeps <b>89%</b> of every sale, Clear Magic Mall's platform share is <b>10%</b>, and <b>1%</b> of every sale goes into the Incentives &amp; Awards fund.</p>
+        <p><b>Incentives &amp; Awards fund.</b> The 1% fund pays bonuses and per-diem-style award credits to members. Award credits can be spent inside the family of Omni-Present Solutions apps — goods here in the Mall, a Sleep Over room, an Excalibur Line ticket, a ride on Omni Rides — so the money keeps moving across the family and members see what else they can take advantage of. Your own awards appear only in your own back office, never on the public Mall floor.</p>
+        <p><b>Listing fee.</b> Placing a product or service listing costs a one-time loading fee of <b>$0.99 per listing</b>. A listing, once placed, remains published with no further listing charge. Removing a listing and placing another in its place is a new listing and carries a new $0.99 listing fee. The listing fee is charged when the listing is placed, whether or not the item sells.</p>
+        <p><b>First-purchase promotion.</b> Buyers receive <b>10% off their first purchase, up to $100 off</b>.</p>
+        <p><b>Shipping.</b> Sellers hold and ship their own products via <b>DHL, FedEx, or USPS</b>. Delivery is inside the <b>United States only</b>.</p>
+        <p><b>Payments.</b> Buyers pay from their own wallets in <b>Bitcoin, Bitcoin credits, or gold-backed currencies</b>. The Mall owns no products and holds no seller stock.</p>
+        <p><b>Activation.</b> Seller status activates only after you accept this agreement; your storefront then goes live when the Administrator approves it.</p>
+      </div>
+      <label style="display:flex;gap:9px;align-items:flex-start;margin-top:16px;font-size:14.5px"><input type="checkbox" id="sa-check" style="margin-top:3px"> <span>I have read and I accept the Seller Agreement above.</span></label>
+      <div style="margin-top:12px"><label class="fl" for="sa-name">Type your full name to accept</label><input class="fi" id="sa-name" maxlength="60" placeholder="Your full name" autocomplete="name"></div>
+      <div style="margin-top:16px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn big" style="width:auto" onclick="acceptSellerAgreement()">Accept — Continue to Open My Storefront</button><button class="btn ghost big" style="width:auto" onclick="showView('sell')">Back to Sell</button></div>
+      <p style="color:var(--mut);font-size:12.5px;margin-top:12px">Honest record note: your acceptance is recorded on this device only — in this browser's local storage. It is not sent to a server, and it does not leave this device.</p>
+      <div id="sa-msg" style="font-size:13.5px;color:var(--gold2);margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- ================= MEMBER AGREEMENT ================= -->
+  <section id="view-member-agreement" class="hidden">
+    <div class="panel">
+      <h2>Member Agreement — Clear Magic Mall</h2>
+      <p class="sub">This is the agreement a member accepts when joining Clear Magic Mall, before the member account activates.</p>
+      <div class="note" style="text-align:left">
+        <p><b>What buyers pay.</b> Buyers pay the <b>product price plus shipping as shown at checkout</b>. That is the price you see before you place the order.</p>
+        <p><b>Payments.</b> Members pay from their own wallets in <b>Bitcoin, Bitcoin credits, or gold-backed currencies</b> — you hold your keys and sign your own payments.</p>
+        <p><b>Delivery.</b> Member sellers hold and ship their own products via <b>DHL, FedEx, or USPS</b>, delivery inside the <b>United States only</b>. Services are arranged with the member seller in Messages.</p>
+        <p><b>Selling.</b> Members who sell also read and accept the separate Seller Agreement before a storefront opens.</p>
+        <p><b>Incentives &amp; Awards.</b> The Mall keeps an Incentives &amp; Awards fund, funded from sales across the platform. The fund pays bonuses and per-diem-style award credits to members; credits can be spent inside the family — goods here in the Mall, a Sleep Over room, an Excalibur Line ticket, a ride on Omni Rides. Any awards granted to you appear only in your own account view, never on the public Mall floor.</p>
+      </div>
+      <label style="display:flex;gap:9px;align-items:flex-start;margin-top:16px;font-size:14.5px"><input type="checkbox" id="ma-check" style="margin-top:3px"> <span>I have read and I accept the Member Agreement above.</span></label>
+      <div style="margin-top:12px"><label class="fl" for="ma-name">Type your full name to accept</label><input class="fi" id="ma-name" maxlength="60" placeholder="Your full name" autocomplete="name"></div>
+      <div style="margin-top:16px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn big" style="width:auto" onclick="acceptMemberAgreement()">Accept — Continue Joining</button><button class="btn ghost big" style="width:auto" onclick="showView('shop')">Back to Shop</button></div>
+      <p style="color:var(--mut);font-size:12.5px;margin-top:12px">Honest record note: your acceptance is recorded on this device only — in this browser's local storage. It is not sent to a server, and it does not leave this device.</p>
+      <div id="ma-msg" style="font-size:13.5px;color:var(--gold2);margin-top:8px"></div>
+    </div>
+  </section>
+
   <!-- ================= ADMIN ================= -->
   <section id="view-admin" class="hidden">
     <div class="panel gate hidden" id="adminGate">
@@ -397,7 +457,7 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
         <h2>Back Office — Administrator</h2>
         <p class="sub">Omni-Present Solutions, Inc. · Administrator over the whole Mall. The Mall owns no products and holds no seller stock — this office runs the platform: members, storefronts, orders, and the platform share.</p>
         <div class="stats" id="ad-stats"></div>
-        <div class="note"><b>Platform share: 10% of every sale.</b> The buyer pays the full price from their own wallet; 90% belongs to the member seller and 10% is the Mall's share for bringing the traffic. The split is printed on every order below — nothing hidden.</div>
+        <div class="note"><b>Three-way split on every sale.</b> The buyer pays the full price from their own wallet; 89% belongs to the member seller, 10% is the Mall's share for bringing the traffic, and 1% goes into the Incentives &amp; Awards fund — the fund that pays member bonuses and award credits spendable across the family. The split is printed on every order below — nothing hidden, and it appears only here in the Back Office and in the agreements.</div>
       </div>
       <div class="panel">
         <h2>Member messages</h2>
@@ -416,8 +476,14 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
       </div>
       <div class="panel">
         <h2>All orders</h2>
-        <p class="sub">Every order on the platform this session, with its platform-share split.</p>
+        <p class="sub">Every order on the platform this session, with its three-way split: seller 89%, Mall 10%, Incentives &amp; Awards fund 1%.</p>
         <div style="overflow:auto"><table id="ad-orders"></table></div>
+      </div>
+      <div class="panel">
+        <h2>Incentives &amp; Awards fund</h2>
+        <p class="sub">One percent of every sale lands here. The fund pays bonuses and per-diem-style award credits that members spend inside the family — Mall goods, a Sleep Over room, an Excalibur Line ticket, a ride on Omni Rides — keeping the money moving across the apps. This ledger lives only in the Back Office.</p>
+        <div class="stats" id="ad-fund-stats"></div>
+        <div style="overflow:auto"><table id="ad-fund"></table></div>
       </div>
     </div>
   </section>
@@ -427,7 +493,7 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
   <div class="wrap">
     <div>Clear Magic Mall · A platform of Omni-Present Solutions, Inc. — the Mall owns no products; every item is sold, held, and shipped by its member seller. Administrator + Members, one family protocol.</div>
     <div>Created by OPS' Broker</div>
-    <div><a href="#" onclick="showView('install');window.scrollTo(0,0);return false;">Install the Mall app on your phone</a></div>
+    <div><a href="#" onclick="showView('install');return false;">Install the Mall app on your phone</a> · <a href="#" onclick="showView('connections');return false;">Connections</a></div>
   </div>
 </footer>
 
@@ -464,9 +530,32 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
      their own products (DHL / FedEx / USPS, US delivery).
    - Member buyers shop and pay from their own Bitcoin wallets.
    - The Administrator (Jay) runs the Back Office over all of it.
-   The Mall owns NO products. Platform share: 10% of every sale,
-   printed on every order. All state lives in this session only.   */
-var SHARE = 0.10;
+   The Mall owns NO products. Money terms live only in the Member
+   and Seller Agreements and in the Back Office — never on the
+   public Mall floor. All state lives in this session only.      */
+var SHARE = 0.10, SELLER_SHARE = 0.89, INCENT = 0.01;
+var LISTING_FEE = 0.99; /* USD — one-time loading fee per listing (Jay, 2026-12-06) */
+/* Listing fee (Jay, 2026-12-06): buyers are free; a seller pays a $0.99
+   loading fee EACH time they list a product OR a service. Once placed, a
+   listing stays up with no further charge; taking it down and putting
+   something in its place is a new listing at another $0.99. The terms
+   live in the Seller Agreement; the fee is shown at the point of listing
+   and recorded per listing in state.fees (seller's own back office). */
+function listingFeesFor(storeId){
+  return (state.fees||[]).filter(function(f){return f.storeId===storeId;})
+    .reduce(function(s,f){return s+f.fee;},0);
+}
+/* Three-way split (Jay, 2026-12-06): the member seller makes 89% of
+   every sale, the Mall keeps 10%, and 1% of every sale goes into the
+   Incentives & Awards fund. The fund pays bonuses and per-diem-style
+   award credits members can spend inside the family — a Sleep Over
+   room, an Excalibur Line ticket, Mall goods, a ride on Omni Rides.
+   The numbers live only in the agreements and the back offices. */
+function incentFund(){
+  var rows=state.orders.map(function(o){ return {id:o.id,buyer:o.buyer,amount:(typeof o.incent==="number"?o.incent:(o.total||0)*INCENT)}; });
+  return {balance:rows.reduce(function(s,r){ return s+r.amount; },0), rows:rows};
+}
+function myAwards(memberId){ return (state.awards && typeof state.awards[memberId]==="number") ? state.awards[memberId] : 0; }
 var CATS = ["Tech","Home & Living","Fashion","Wellness","Collectibles","Auto & Outdoors","Books & Media","Gold & Gifts","Services"];
 var CARRIERS = ["DHL","FedEx","USPS"];
 var CUR = {
@@ -481,12 +570,12 @@ var FAMILY = [
   {n:"Dominion Network", d:"Open media & communications", url:"https://emperorjayel-ops.github.io/dominion-network", c:"#8f7bff", g:"DN"},
   {n:"PMI God's Eye", d:"Scholarship & the Excalibur test", url:"https://emperorjayel-ops.github.io/pmi-gods-eye", c:"#e08a5a", g:"GE"},
   {n:"Clear Magic Mall", d:"This app — the family marketplace", url:"", c:"#ffdf8a", g:"CM"},
-  {n:"Spirit", d:"Rides — members drive, members ride", url:"../spirit/index.html", c:"#43e08a", g:"S"},
+  {n:"Omni Rides", d:"Rides — members drive, members ride", url:"../spirit/index.html", c:"#43e08a", g:"OR"},
   {n:"Sleep Over", d:"Stays — members host, members stay", url:"../sleep-over/index.html", c:"#f5a451", g:"SO"}
 ];
 var state = {
   view:"shop", currency:"BTC", cat:"All",
-  stores:[], products:[], orders:[], cart:[], members:[], reviews:[], messages:[],
+  stores:[], products:[], orders:[], cart:[], members:[], reviews:[], messages:[], awards:{}, fees:[],
   session:null, /* {kind:'member',memberId} | {kind:'admin'} */
   seq:{store:100,prod:1000,ord:5000,member:200,rev:300,msg:400}
 };
@@ -531,8 +620,8 @@ function viz(p,h){return 'background:linear-gradient(135deg,'+p.hue+','+shade(p.
 function shade(hex){try{var n=parseInt(hex.slice(1),16),r=Math.max(0,((n>>16)&255)-70),g=Math.max(0,((n>>8)&255)-70),b=Math.max(0,(n&255)-40);return "rgb("+r+","+g+","+b+")";}catch(e){return "#223";}}
 function glyph(name){var w=name.replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean);return (w[0]?w[0][0]:"")+(w[1]?w[1][0]:"");}
 function vizInner(p){return p.img?'<img src="'+p.img+'" alt="">':'<span class="glyph">'+esc(glyph(p.name))+'</span>';}
-function saveSession(){try{sessionStorage.setItem("cmm2",JSON.stringify({stores:state.stores,products:state.products,orders:state.orders,cart:state.cart,members:state.members,reviews:state.reviews,messages:state.messages,session:state.session,seq:state.seq}));}catch(e){}}
-function loadSession(){try{var d=sessionStorage.getItem("cmm2");if(!d)return false;var o=JSON.parse(d);if(o&&o.stores&&o.stores.length){state.stores=o.stores;state.products=o.products;state.orders=o.orders;state.cart=o.cart;state.members=o.members||[];state.reviews=o.reviews||[];state.messages=o.messages||[];state.session=o.session||null;state.seq=o.seq;return true;}}catch(e){}return false;}
+function saveSession(){try{sessionStorage.setItem("cmm2",JSON.stringify({stores:state.stores,products:state.products,orders:state.orders,cart:state.cart,members:state.members,reviews:state.reviews,messages:state.messages,awards:state.awards,fees:state.fees,session:state.session,seq:state.seq}));}catch(e){}}
+function loadSession(){try{var d=sessionStorage.getItem("cmm2");if(!d)return false;var o=JSON.parse(d);if(o&&o.stores&&o.stores.length){state.stores=o.stores;state.products=o.products;state.orders=o.orders;state.cart=o.cart;state.members=o.members||[];state.reviews=o.reviews||[];state.messages=o.messages||[];state.awards=o.awards||{};state.fees=o.fees||[];state.session=o.session||null;state.seq=o.seq;return true;}}catch(e){}return false;}
 if(!loadSession())seed();
 /* ---------- session / members ---------- */
 function me(){return state.session&&state.session.kind==="member"?memberById(state.session.memberId):null;}
@@ -553,7 +642,7 @@ function openAuth(mode){
   var join=mode==="join";
   $("authBox").innerHTML='<button class="x" onclick="closeModal(\'authModal\')">✕</button>'
   +'<h2 style="font-size:23px">'+(join?"Join Clear Magic Mall":"Member Sign In")+'</h2>'
-  +'<p style="color:var(--mut);font-size:14px;margin-top:4px">'+(join?"One member account does both sides: buy in the Mall, and sell your own products and services. Free to join — the Mall's 10% share only comes out of sales you make.":"Welcome back, Member.")+'</p>'
+  +'<p style="color:var(--mut);font-size:14px;margin-top:4px">'+(join?"One member account does both sides: buy in the Mall, and sell your own products and services. Free to join — before your account activates, you read and accept the Member Agreement. Sellers also accept the Seller Agreement when opening a storefront.":"Welcome back, Member.")+'</p>'
   +'<div class="fgrid" style="margin-top:16px">'
   +(join?'<div class="full"><label class="fl">Your name</label><input class="fi" id="au-name" placeholder="Full name" autocomplete="name"></div>':"")
   +'<div><label class="fl">Member ID</label><input class="fi" id="au-user" placeholder="Pick a member ID" autocomplete="username"></div>'
@@ -568,8 +657,9 @@ function openAuth(mode){
 function doJoin(){
   var name=($("au-name").value||"").trim(),user=($("au-user").value||"").trim().toLowerCase(),pass=$("au-pass").value||"";
   if(!name||!user||!pass){toast("Fill in your name, a member ID, and a passcode.");return;}
+  if(!agreeAccepted("cmm_member_agreement",name)){closeModal("authModal");toast("One step first: read and accept the Member Agreement — your account activates right after.");showView("member-agreement");return;}
   if(state.members.some(function(m){return m.user===user;})){toast("That member ID is taken — pick another.");return;}
-  var m={id:uid('member'),name:name,user:user,pass:pass,role:$("au-role").value,when:new Date().toLocaleDateString()};
+  var m={id:uid('member'),name:name,user:user,pass:pass,role:$("au-role").value,when:new Date().toLocaleDateString(),memberAgreement:agreeRec("cmm_member_agreement")};
   state.members.push(m);state.session={kind:"member",memberId:m.id};saveSession();closeModal("authModal");renderSession();renderSell();renderAdmin();
   toast("Welcome to Clear Magic Mall, "+name+". You're a Member — both sides are open to you.");
 }
@@ -581,9 +671,8 @@ function doSignIn(){
   toast("Welcome back, "+m.name+".");
 }
 /* ---------- navigation / family sidebar ---------- */
-function famRender(){$("famApps").innerHTML=FAMILY.map(function(f){var here=!f.url;return '<a class="fam'+(here?" here":"")+'" '+(here?'onclick="closeAll();return false" href="#"':'href="'+f.url+'" target="_blank" rel="noopener"')+'><span class="fm" style="background:'+f.c+'">'+f.g+'</span><span><b>'+esc(f.n)+(here?' · you are here':"")+'</b><span>'+esc(f.d)+'</span></span></a>';}).join("");}
-function openSide(){famRender();$("side").classList.add("on");$("scrim").classList.add("on");}
-function showView(v){state.view=v;["shop","sell","admin","install"].forEach(function(x){$("view-"+x).classList.toggle("hidden",x!==v);$("tab-"+x).classList.toggle("on",x===v);});if(v==="sell")renderSell();if(v==="admin")renderAdmin();window.scrollTo({top:0,behavior:"smooth"});animIn();}
+function connRender(){var el=$("connApps");if(!el)return;el.innerHTML=FAMILY.map(function(f){var here=!f.url;return '<a class="fam'+(here?" here":"")+'" '+(here?'onclick="showView(\'shop\');return false" href="#"':'href="'+f.url+'" target="_blank" rel="noopener"')+'><span class="fm" style="background:'+f.c+'">'+f.g+'</span><span><b>'+esc(f.n)+(here?' · you are here':"")+'</b><span>'+esc(f.d)+'</span></span></a>';}).join("");}
+function showView(v){state.view=v;["shop","sell","admin","install","connections","seller-agreement","member-agreement"].forEach(function(x){var el=$("view-"+x);if(el)el.classList.toggle("hidden",x!==v);var tb=$("tab-"+x);if(tb)tb.classList.toggle("on",x===v);});if(v==="sell")renderSell();if(v==="admin")renderAdmin();if(v==="connections")connRender();window.scrollTo({top:0,behavior:"smooth"});animIn();}
 function setCurrency(c){state.currency=c;renderShop();renderCart();if(state.view==="admin")renderAdmin();if(state.view==="sell")renderSell();}
 /* ---------- shop ---------- */
 var fuse=null;
@@ -631,7 +720,7 @@ function openProduct(id){
   +starsHTML(p.id)
   +'<p style="color:var(--mut);margin-top:10px">'+esc(p.desc)+'</p>'
   +'<div class="price" style="margin-top:14px"><b style="font-size:24px">'+fmt(p.price)+'</b><span>'+fmtBTC(p.price)+' · '+(svc?p.stock+" spots open":p.stock+" in stock")+'</span></div>'
-  +'<div class="note">'+(svc?'Provided by the member seller — book here, then arrange the details together in Messages.':'Delivery inside the United States, shipped by the seller via '+esc(p.carrier)+'.')+' The Mall\'s platform share on this sale is '+fmt(p.price*SHARE)+' (10%) — the seller keeps '+fmt(p.price*(1-SHARE))+'.</div>'
+  +'<div class="note">'+(svc?'Provided by the member seller — book here, then arrange the details together in Messages.':'Delivery inside the United States, shipped by the seller via '+esc(p.carrier)+'.')+'</div>'
   +'<div style="display:flex;gap:9px;margin-top:16px;flex-wrap:wrap"><button class="btn big" style="width:auto" onclick="addToCart('+p.id+');closeModal(\'prodModal\');openCart()">Add to Cart — Checkout</button><button class="btn ghost big" style="width:auto" onclick="closeModal(\'prodModal\')">Keep Browsing</button></div>'
   +'<h3 style="margin-top:22px;font-size:17px">Member reviews</h3>'
   +(revs.length?revs.map(function(r){return '<div class="rev"><div class="stars">'+"★★★★★".slice(0,r.stars)+"☆☆☆☆☆".slice(0,5-r.stars)+'</div><div style="font-size:14px;margin-top:2px">'+esc(r.text)+'</div><div class="who">'+esc(r.member)+' · '+esc(r.when)+'</div></div>';}).join(""):'<p style="color:var(--mut);font-size:14px;margin-top:6px">No reviews yet — be the first member to review it.</p>')
@@ -654,14 +743,14 @@ function addReview(pid){
   state.reviews.push({id:uid('rev'),prodId:pid,member:m.name,stars:revPick,text:t,when:"Just now"});
   saveSession();openProduct(pid);renderShop();toast("Review posted — thank you, Member.");
 }
-function closeModal(id){$(id).classList.remove("on");if(!$("cartDrawer").classList.contains("on")&&!$("side").classList.contains("on"))$("scrim").classList.remove("on");}
+function closeModal(id){$(id).classList.remove("on");if(!$("cartDrawer").classList.contains("on"))$("scrim").classList.remove("on");}
 /* ---------- cart ---------- */
 function updateCartN(){var n=state.cart.reduce(function(a,c){return a+c.qty;},0);$("cartN").textContent=n;}
 function addToCart(id){var it=state.cart.find(function(c){return c.id===id;});var p=prodById(id);if(!p)return;if(it){if(it.qty>=p.stock){toast("That's everything this seller has.");return;}it.qty++;}else{state.cart.push({id:id,qty:1});}saveSession();updateCartN();renderCart();toast("In your cart — "+p.name);}
 function setQty(id,d){var it=state.cart.find(function(c){return c.id===id;});if(!it)return;var p=prodById(id);it.qty+=d;if(it.qty<1)state.cart=state.cart.filter(function(c){return c.id!==id;});if(p&&it.qty>p.stock)it.qty=p.stock;saveSession();updateCartN();renderCart();}
-function cartTotals(){var sub=state.cart.reduce(function(a,c){var p=prodById(c.id);return a+(p?p.price*c.qty:0);},0);return {sub:sub,share:sub*SHARE,sellers:sub*(1-SHARE)};}
+function cartTotals(){var sub=state.cart.reduce(function(a,c){var p=prodById(c.id);return a+(p?p.price*c.qty:0);},0);return {sub:sub,share:sub*SHARE,sellers:sub*SELLER_SHARE,incent:sub*INCENT};}
 function openCart(){renderCart();$("cartDrawer").classList.add("on");$("scrim").classList.add("on");}
-function closeAll(){$("cartDrawer").classList.remove("on");$("side").classList.remove("on");["prodModal","coModal","authModal","msgModal"].forEach(function(i){$(i).classList.remove("on");});$("scrim").classList.remove("on");}
+function closeAll(){$("cartDrawer").classList.remove("on");["prodModal","coModal","authModal","msgModal"].forEach(function(i){$(i).classList.remove("on");});$("scrim").classList.remove("on");}
 function renderCart(){
   var b=$("cartBody"),f=$("cartFoot");
   if(!state.cart.length){b.innerHTML='<div class="empty">Your cart is empty.<br>Everything here is sold by member sellers — the Mall stocks nothing.</div>';f.innerHTML="";return;}
@@ -670,9 +759,7 @@ function renderCart(){
   var t=cartTotals();
   f.innerHTML='<div class="trow"><span>Subtotal</span><span>'+fmt(t.sub)+'</span></div>'
   +'<div class="trow"><span>Shipping</span><span>Handled by each seller — US delivery</span></div>'
-  +'<div class="trow"><span>of which the Mall\'s platform share (10%)</span><span>'+fmt(t.share)+'</span></div>'
-  +'<div class="trow"><span>member sellers receive (90%)</span><span>'+fmt(t.sellers)+'</span></div>'
-  +'<div class="trow tot"><span>Total</span><span>'+fmt(t.sub)+'</span></div>'
+    +'<div class="trow tot"><span>Total</span><span>'+fmt(t.sub)+'</span></div>'
   +'<button class="btn big" style="margin-top:10px" onclick="closeAll();openCheckout()">Checkout — Pay with Bitcoin</button>'
   +'<div style="font-size:12px;color:var(--dim);margin-top:9px;text-align:center">Pay from your own Bitcoin wallet. Transactions settle on the Bitcoin blockchain — worldwide.</div>';
 }
@@ -704,15 +791,15 @@ function openCheckout(){
   +payOpt("GOLD","Gold-Backed Currency","Pay with gold-backed currency units, settled on the Bitcoin blockchain.")
   +'</div><div id="coPayPanel"></div>'
   +'<div class="trow tot"><span>Order total</span><span>'+fmt(t.sub)+' <span style="color:var(--dim);font-size:12px">('+fmtBTC(t.sub)+')</span></span></div>'
-  +'<div class="trow"><span>Platform share included (10% to the Mall)</span><span>'+fmt(t.share)+'</span></div>'
   +'<button class="btn big" style="margin-top:12px" onclick="placeOrder()">Place Order — Pay from My Wallet</button>';
   $("coModal").classList.add("on");$("scrim").classList.add("on");renderPayPanel();
 }
 function joinAndCheckout(){
   var name=($("cj-name").value||"").trim(),user=($("cj-user").value||"").trim().toLowerCase(),pass=$("cj-pass").value||"",addr=($("cj-addr").value||"").trim();
   if(!name||!user||!pass){toast("Name, member ID, and passcode — that's all it takes.");return;}
+  if(!agreeAccepted("cmm_member_agreement",name)){pendingCheckoutJoin=true;closeModal("coModal");toast("One step first: read and accept the Member Agreement — then finish joining and your cart will be waiting.");showView("member-agreement");return;}
   if(state.members.some(function(x){return x.user===user;})){toast("That member ID is taken — pick another.");return;}
-  var m={id:uid('member'),name:name,user:user,pass:pass,role:"both",when:new Date().toLocaleDateString()};
+  var m={id:uid('member'),name:name,user:user,pass:pass,role:"both",when:new Date().toLocaleDateString(),memberAgreement:agreeRec("cmm_member_agreement")};
   state.members.push(m);state.session={kind:"member",memberId:m.id};saveSession();renderSession();
   openCheckout();if($("co-addr"))$("co-addr").value=addr;
   toast("You're a Member, "+name+". Now pick how you pay.");
@@ -731,7 +818,7 @@ function paymentRequest(addr,btc,orderRef){return {network:"bitcoin",address:add
 function renderPayPanel(){
   var t=cartTotals();var addr=$("coBox").dataset.addr||payAddress();$("coBox").dataset.addr=addr;
   var req=paymentRequest(addr,t.sub,"Mall order");
-  var label=coPay==="BTC"?"Send exactly this Bitcoin amount to the Mall's order address — your sellers receive their 90% from it, the Mall keeps its 10% share.":
+  var label=coPay==="BTC"?"Send exactly this Bitcoin amount to the Mall's order address.":
     coPay==="CREDITS"?"Send Bitcoin credits equal to the order total to the Mall's order address. Credits move as Counterparty assets on the Bitcoin blockchain — PERFECTCERTS, WEALTHTICKET and the other Bitcoin credits settle in Bitcoin blocks like any Bitcoin transaction.":
     "Send gold-backed units equal to the order total to the Mall's order address — gold-backed currencies on the Bitcoin blockchain, settled worldwide.";
   var qr="";
@@ -780,7 +867,7 @@ function placeOrder(){
   var t=cartTotals();var payAddr=$("coBox").dataset.addr||payAddress();
   var items=state.cart.map(function(c){var p=prodById(c.id);return {prodId:p.id,name:p.name,storeId:p.storeId,qty:c.qty,price:p.price,carrier:p.carrier,type:p.type};});
   items.forEach(function(it){var p=prodById(it.prodId);if(p)p.stock=Math.max(0,p.stock-it.qty);});
-  var order={id:uid('ord'),buyer:m.name,memberId:m.id,addr:addr,items:items,total:t.sub,share:t.share,payMethod:coPay,payAddr:payAddr,tracking:{},when:new Date().toLocaleString()};
+  var order={id:uid('ord'),buyer:m.name,memberId:m.id,addr:addr,items:items,total:t.sub,share:t.share,sellerGets:t.sellers,incent:t.incent,payMethod:coPay,payAddr:payAddr,tracking:{},when:new Date().toLocaleString()};
   state.orders.unshift(order);state.cart=[];saveSession();updateCartN();closeAll();renderShop();
   toast("Order #"+order.id+" placed. Your sellers have it — tracking appears in My Orders when they ship.");
   showView("shop");setTimeout(function(){var el=$("myOrders");if(el)el.scrollIntoView({behavior:"smooth"});},90);
@@ -790,11 +877,12 @@ function orderDone(o){return o.items.every(function(it){return itemDone(o,it);})
 function renderMyOrders(){
   var el=$("myOrders");if(!el)return;
   var m=me();var mine=m?state.orders.filter(function(o){return o.memberId===m.id;}):[];
-  if(!mine.length){el.innerHTML='<div class="empty">'+(m?"No orders yet. When you buy, your orders and the sellers' tracking numbers land here.":"Sign in as a Member and your orders and tracking land here.")+'</div>';return;}
-  el.innerHTML=mine.map(function(o){
+  var awardsHtml=m?'<div class="ocard"><h4>My awards</h4><div class="meta">Award credits come from the Mall\'s Incentives &amp; Awards fund — bonuses and per-diem-style credits a member can spend inside the family: goods here in the Mall, a Sleep Over room, an Excalibur Line ticket, a ride on Omni Rides. Your awards show only here, in your own account view.</div><div class="meta" style="margin-top:6px">Your award credits: <b>'+fmt(myAwards(m.id))+'</b></div></div>':"";
+  if(!mine.length){el.innerHTML=awardsHtml+'<div class="empty">'+(m?"No orders yet. When you buy, your orders and the sellers' tracking numbers land here.":"Sign in as a Member and your orders and tracking land here.")+'</div>';return;}
+  el.innerHTML=awardsHtml+mine.map(function(o){
     var lines=o.items.map(function(it){var tr=o.tracking[it.prodId];
       return '<div class="meta">'+esc(it.name)+' × '+it.qty+' — '+fmt(it.price*it.qty)+(tr?(tr.service?' · <b style="color:var(--good)">Service completed by '+esc((storeById(it.storeId)||{}).name||"the member")+'</b>':' · <b style="color:var(--good)">Shipped via '+esc(tr.carrier)+': '+esc(tr.num)+'</b>'):' · '+(it.type==="service"?"arrange the details with "+esc((storeById(it.storeId)||{}).name||"the seller")+" in Messages":"awaiting shipment by "+esc((storeById(it.storeId)||{}).name||"seller")))+'</div>';}).join("");
-    return '<div class="ocard"><h4>Order #'+o.id+' <span class="pill'+(orderDone(o)?" ship":"")+'">'+(orderDone(o)?"Complete":"Placed — in motion")+'</span></h4><div class="meta">'+esc(o.when)+' · Total '+fmt(o.total)+' ('+fmtBTC(o.total)+') · paid with '+(o.payMethod==="BTC"?"Bitcoin":o.payMethod==="CREDITS"?"Bitcoin Credits":"Gold-Backed Currency")+' · Mall share '+fmt(o.share)+'</div>'+lines
+    return '<div class="ocard"><h4>Order #'+o.id+' <span class="pill'+(orderDone(o)?" ship":"")+'">'+(orderDone(o)?"Complete":"Placed — in motion")+'</span></h4><div class="meta">'+esc(o.when)+' · Total '+fmt(o.total)+' ('+fmtBTC(o.total)+') · paid with '+(o.payMethod==="BTC"?"Bitcoin":o.payMethod==="CREDITS"?"Bitcoin Credits":"Gold-Backed Currency")+'</div>'+lines
     +'<div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn ghost sm" onclick="esploraOrderCheck('+o.id+')">Check Payment on the Chain</button><span id="chain-'+o.id+'" style="font-size:13px;color:var(--mut)"></span></div></div>';
   }).join("");
 }
@@ -837,6 +925,31 @@ function sendAdminMsg(){
   state.messages.push({id:uid('msg'),fromId:"admin",toId:adMsgMember,text:t,when:new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),seenByAdmin:true,seenByMember:false});
   saveSession();renderAdminMsgs();renderSession();
 }
+/* ---------- agreements: member + seller (device-local records) ---------- */
+function agreeRec(key){try{return JSON.parse(localStorage.getItem(key));}catch(e){return null;}}
+function agreeAccepted(key,name){var a=agreeRec(key);return !!(a&&a.name&&name&&a.name.toLowerCase()===String(name).toLowerCase());}
+var pendingCheckoutJoin=false;
+function acceptSellerAgreement(){
+  if(!$("sa-check").checked){$("sa-msg").textContent="Tick the acceptance box first.";return;}
+  var name=($("sa-name").value||"").trim();if(!name){$("sa-msg").textContent="Type your full name to accept.";return;}
+  var m=me();if(m&&name.toLowerCase()!==m.name.toLowerCase()){$("sa-msg").textContent="Type the name on your member account: "+m.name+".";return;}
+  try{localStorage.setItem("cmm_seller_agreement",JSON.stringify({name:name,when:new Date().toLocaleString()}));}catch(e){}
+  toast("Seller Agreement accepted on this device, "+name+". Now open your storefront.");
+  showView("sell");
+}
+function acceptMemberAgreement(){
+  if(!$("ma-check").checked){$("ma-msg").textContent="Tick the acceptance box first.";return;}
+  var name=($("ma-name").value||"").trim();if(!name){$("ma-msg").textContent="Type your full name to accept.";return;}
+  try{localStorage.setItem("cmm_member_agreement",JSON.stringify({name:name,when:new Date().toLocaleString()}));}catch(e){}
+  toast("Member Agreement accepted on this device, "+name+". Finish joining to activate your account.");
+  if(pendingCheckoutJoin){pendingCheckoutJoin=false;openCheckout();}
+  else openAuth("join");
+}
+function renderAgreeNote(){
+  var el=$("storeAgreeNote");if(!el)return;var m=me();
+  if(m&&agreeAccepted("cmm_seller_agreement",m.name)){el.innerHTML='Seller Agreement: <b style="color:var(--good)">accepted on this device by '+esc(m.name)+'.</b> Your storefront can open below.';}
+  else{el.innerHTML='Seller Agreement: <b>not accepted yet on this device.</b> <button class="btn ghost sm" type="button" onclick="showView(\'seller-agreement\')">Read &amp; Accept the Seller Agreement</button>';}
+}
 /* ---------- seller ---------- */
 function fillCats(sel){if(sel)sel.innerHTML=CATS.map(function(c){return '<option>'+esc(c)+'</option>';}).join("");}
 function npTypeToggle(){var svc=$("np-type").value==="service";$("np-ship-wrap").style.display=svc?"none":"";$("np-stock-wrap").querySelector("label").textContent=svc?"Spots you can take":"Stock you hold";}
@@ -854,7 +967,7 @@ function npPhotoLoad(inp){
   };rd.readAsDataURL(f);
 }
 function renderSell(){
-  var m=me(),st=myStore();
+  var m=me(),st=myStore();renderAgreeNote();
   $("sellGate").classList.toggle("hidden",!!m);
   $("openStorePanel").classList.toggle("hidden",!m||!!st);
   $("sellerDash").classList.toggle("hidden",!st);
@@ -864,14 +977,15 @@ function renderSell(){
   var myProds=state.products.filter(function(p){return p.storeId===st.id;});
   var myOrders=state.orders.filter(function(o){return o.items.some(function(it){return it.storeId===st.id;});});
   var gross=myOrders.reduce(function(a,o){return a+o.items.filter(function(it){return it.storeId===st.id;}).reduce(function(x,it){return x+it.price*it.qty;},0);},0);
-  $("sd-stats").innerHTML=stat(myProds.length,"Listings")+stat(myOrders.length,"Orders received")+stat(fmt(gross),"Gross sales")+stat(fmt(gross*(1-SHARE)),"Your 90% share");
-  $("myProducts").innerHTML=myProds.length?('<table style="margin-top:16px"><tr><th>Listing</th><th>Type</th><th>Category</th><th>Price</th><th>Stock/Spots</th></tr>'+myProds.map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+(p.type==="service"?"Service":"Product")+'</td><td>'+esc(p.cat)+'</td><td>'+fmt(p.price)+'</td><td>'+p.stock+'</td></tr>';}).join("")+'</table>'):'<div class="empty">Nothing listed yet — your first listing takes under a minute above.</div>';
+  $("sd-stats").innerHTML=stat(myProds.length,"Listings")+stat(myOrders.length,"Orders received")+stat(fmt(gross),"Gross sales")+stat(fmt(gross*SELLER_SHARE),"Your earnings (89%)")+stat(fmt(myAwards(m.id)),"Your award credits")+stat("$"+listingFeesFor(st.id).toFixed(2),"Listing fees paid (99¢ each)");
+  $("myProducts").innerHTML=myProds.length?('<table style="margin-top:16px"><tr><th>Listing</th><th>Type</th><th>Category</th><th>Price</th><th>Stock/Spots</th><th>Listing fee</th><th></th></tr>'+myProds.map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+(p.type==="service"?"Service":"Product")+'</td><td>'+esc(p.cat)+'</td><td>'+fmt(p.price)+'</td><td>'+p.stock+'</td><td>$0.99 · stays up</td><td><button class="btn bad sm" type="button" onclick="takeDownListing('+p.id+')">Take down</button></td></tr>';}).join("")+'</table>'):'<div class="empty">Nothing listed yet — your first listing takes under a minute above.</div>';
   renderSellerOrders();
 }
 function stat(v,l){return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>';}
 function openStore(e){
   e.preventDefault();var m=me();if(!m){openAuth("join");return false;}
-  var st={id:uid('store'),name:$("ns-name").value.trim(),owner:m.name,ownerMemberId:m.id,cat:$("ns-cat").value,blurb:$("ns-blurb").value.trim()||"Member seller in the Clear Magic Mall.",status:"pending",pay:$("ns-pay").value.trim()};
+  if(!agreeAccepted("cmm_seller_agreement",m.name)){toast("Seller status activates after you accept the Seller Agreement — it is open for you now.");showView("seller-agreement");return false;}
+  var st={id:uid('store'),name:$("ns-name").value.trim(),owner:m.name,ownerMemberId:m.id,cat:$("ns-cat").value,blurb:$("ns-blurb").value.trim()||"Member seller in the Clear Magic Mall.",status:"pending",pay:$("ns-pay").value.trim(),agreement:agreeRec("cmm_seller_agreement")};
   state.stores.push(st);saveSession();renderSell();renderShop();renderAdmin();
   toast("Storefront opened, "+m.name+" — it's with the Administrator for approval. You can list right now.");return false;
 }
@@ -879,8 +993,20 @@ function addProduct(e){
   e.preventDefault();var st=myStore();if(!st)return false;
   var type=$("np-type").value;
   var p={id:uid('prod'),storeId:st.id,name:$("np-name").value.trim(),cat:$("np-cat").value,price:parseFloat($("np-price").value)||0,stock:parseInt($("np-stock").value,10)||1,desc:$("np-desc").value.trim()||"Listed by "+st.name+".",hue:$("np-hue").value,carrier:type==="service"?null:$("np-ship").value,type:type,img:npImg};
-  state.products.push(p);saveSession();e.target.reset();npImg=null;$("np-photo-prev").classList.add("hidden");npTypeToggle();renderSell();renderShop();
-  toast(st.status==="approved"?"It's live in the Mall.":"Saved — it goes live the moment your store is approved.");return false;
+  state.products.push(p);
+  /* Listing fee (Jay, 2026-12-06): every new listing — product or service —
+     records the one-time $0.99 loading fee, charged at placement whether or
+     not the item sells. The listing then stays up with no further charge. */
+  state.fees.push({prodId:p.id,storeId:st.id,fee:LISTING_FEE,when:new Date().toLocaleString()});
+  saveSession();e.target.reset();npImg=null;$("np-photo-prev").classList.add("hidden");npTypeToggle();renderSell();renderShop();
+  toast((st.status==="approved"?"It's live in the Mall.":"Saved — it goes live the moment your store is approved.")+" 99¢ listing fee recorded.");return false;
+}
+function takeDownListing(prodId){
+  var st=myStore();if(!st)return;
+  var p=prodById(prodId);if(!p||p.storeId!==st.id)return;
+  state.products=state.products.filter(function(x){return x.id!==prodId;});
+  saveSession();renderSell();renderShop();
+  toast("Taken down. The listing fee is not refunded — listing something in its place is a new listing at 99¢.");
 }
 function renderSellerOrders(){
   var st=myStore();if(!st)return;var el=$("sellerOrders");
@@ -889,7 +1015,7 @@ function renderSellerOrders(){
   el.innerHTML=mine.map(function(o){
     var rows=o.items.filter(function(it){return it.storeId===st.id;}).map(function(it){
       var tr=o.tracking[it.prodId];
-      return '<div class="citem"><div style="flex:1"><h4 style="font-size:14.5px">'+esc(it.name)+' × '+it.qty+'</h4><div class="sm">Buyer: '+esc(o.buyer)+' · '+esc(o.addr)+' · Your 90%: '+fmt(it.price*it.qty*(1-SHARE))+'</div>'
+      return '<div class="citem"><div style="flex:1"><h4 style="font-size:14.5px">'+esc(it.name)+' × '+it.qty+'</h4><div class="sm">Buyer: '+esc(o.buyer)+' · '+esc(o.addr)+' · You receive: '+fmt(it.price*it.qty*SELLER_SHARE)+'</div>'
       +(tr?'<div class="sm" style="color:var(--good);margin-top:4px">'+(tr.service?"Service completed":"Shipped via "+esc(tr.carrier)+" — tracking "+esc(tr.num))+'</div>'
       :it.type==="service"
         ?'<div style="margin-top:9px"><button class="btn teal" onclick="completeService('+o.id+','+it.prodId+')">Service Completed</button></div>'
@@ -916,7 +1042,10 @@ function renderAdmin(){
   $("adminDash").classList.toggle("hidden",!on);
   if(!on)return;
   var gross=state.orders.reduce(function(a,o){return a+o.total;},0);
-  $("ad-stats").innerHTML=stat(state.members.length,"Members")+stat(state.stores.length,"Stores")+stat(state.orders.length,"Orders")+stat(fmt(gross*SHARE),"Platform share (10%)");
+  $("ad-stats").innerHTML=stat(state.members.length,"Members")+stat(state.stores.length,"Stores")+stat(state.orders.length,"Orders")+stat(fmt(gross*SHARE),"Platform share (10%)")+stat(fmt(gross*INCENT),"Incentives & Awards fund (1%)");
+  var fund=incentFund();
+  $("ad-fund-stats").innerHTML=stat(fmt(fund.balance),"Fund balance")+stat(state.orders.length,"Contributing orders");
+  $("ad-fund").innerHTML=fund.rows.length?('<tr><th>Order</th><th>Buyer</th><th>To the fund (1%)</th></tr>'+fund.rows.slice().reverse().map(function(r){return '<tr><td>#'+r.id+'</td><td>'+esc(r.buyer)+'</td><td>'+fmt(r.amount)+'</td></tr>';}).join("")):'<tr><td style="color:var(--mut)">No orders yet this session — the fund fills as sales land.</td></tr>';
   $("ad-stores").innerHTML='<tr><th>Store</th><th>Member seller</th><th>Category</th><th>Listings</th><th>Status</th><th>Action</th></tr>'+state.stores.map(function(s){
     var n=state.products.filter(function(p){return p.storeId===s.id;}).length;
     var act=s.status==="approved"?'<button class="btn bad sm" onclick="setStoreStatus('+s.id+',\'suspended\')">Suspend</button>'
@@ -929,9 +1058,10 @@ function renderAdmin(){
     var no=state.orders.filter(function(o){return o.memberId===mb.id;}).length;
     return '<tr><td><b>'+esc(mb.name)+'</b></td><td>'+esc(mb.user)+'</td><td>'+(mb.role==="both"?"Buy & sell":mb.role==="seller"?"Sell":"Buy")+'</td><td>'+(st?esc(st.name):"—")+'</td><td>'+no+'</td></tr>';
   }).join("")):'<tr><td style="color:var(--mut)">No members have joined yet this session.</td></tr>';
-  $("ad-orders").innerHTML=state.orders.length?('<tr><th>Order</th><th>Buyer</th><th>Items</th><th>Total</th><th>Seller 90%</th><th>Mall 10%</th><th>Paid with</th><th>Status</th></tr>'+state.orders.map(function(o){
-    return '<tr><td>#'+o.id+'<div style="color:var(--dim);font-size:12px">'+esc(o.when)+'</div></td><td>'+esc(o.buyer)+'</td><td>'+o.items.map(function(it){return esc(it.name)+' ×'+it.qty;}).join("<br>")+'</td><td>'+fmt(o.total)+'</td><td>'+fmt(o.total-o.share)+'</td><td>'+fmt(o.share)+'</td><td>'+(o.payMethod==="BTC"?"Bitcoin":o.payMethod==="CREDITS"?"Bitcoin Credits":"Gold-Backed")+'<div style="font-size:12px"><a href="https://mempool.space/address/'+esc(o.payAddr)+'" target="_blank" rel="noopener">view order address on-chain</a></div></td><td>'+(orderDone(o)?"Complete":"Placed")+'</td></tr>';
-  }).join("")):'<tr><td colspan="8" style="color:var(--mut)">No orders yet this session.</td></tr>';
+  $("ad-orders").innerHTML=state.orders.length?('<tr><th>Order</th><th>Buyer</th><th>Items</th><th>Total</th><th>Seller 89%</th><th>Mall 10%</th><th>Fund 1%</th><th>Paid with</th><th>Status</th></tr>'+state.orders.map(function(o){
+    var sg=(typeof o.sellerGets==="number"?o.sellerGets:o.total*SELLER_SHARE), ic=(typeof o.incent==="number"?o.incent:o.total*INCENT);
+    return '<tr><td>#'+o.id+'<div style="color:var(--dim);font-size:12px">'+esc(o.when)+'</div></td><td>'+esc(o.buyer)+'</td><td>'+o.items.map(function(it){return esc(it.name)+' ×'+it.qty;}).join("<br>")+'</td><td>'+fmt(o.total)+'</td><td>'+fmt(sg)+'</td><td>'+fmt(o.share)+'</td><td>'+fmt(ic)+'</td><td>'+(o.payMethod==="BTC"?"Bitcoin":o.payMethod==="CREDITS"?"Bitcoin Credits":"Gold-Backed")+'<div style="font-size:12px"><a href="https://mempool.space/address/'+esc(o.payAddr)+'" target="_blank" rel="noopener">view order address on-chain</a></div></td><td>'+(orderDone(o)?"Complete":"Placed")+'</td></tr>';
+  }).join("")):'<tr><td colspan="9" style="color:var(--mut)">No orders yet this session.</td></tr>';
   renderAdminMsgs();
 }
 function setStoreStatus(id,st){var s=storeById(id);if(!s)return;s.status=st;saveSession();renderAdmin();renderShop();renderSell();toast(s.name+(st==="approved"?" is live in the Mall.":" suspended — its listings are off the floor."));}
@@ -949,7 +1079,7 @@ function openConcierge(){
   +'<h2 style="font-size:21px">Mall Concierge</h2>'
   +'<p style="color:var(--mut);font-size:13.5px;margin-top:3px">Ask me to find anything in the Mall, explain how selling works, or help you list. I run on open-source AI — free, right here in the app.<br><span id="aiEngineLine">Engine: local Mall brain (instant, works anywhere). <a href="#" onclick="enableOpenModel(event)">Turn on the in-browser open model</a> — a free open-weight model (Qwen class) that downloads once and runs on this device; heavier phones handle it best.</span></p>'
   +'<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px">'
-  +["Find me a gift under 0.005 BTC","Show me services","What's the platform share?","How do I sell in the Mall?","Show me Tech","Talk to the Administrator"].map(function(q){return '<button class="chip" onclick="aiAsk(\''+q.replace(/'/g,"\\'")+'\')">'+esc(q)+'</button>';}).join("")
+  +["Find me a gift under 0.005 BTC","Show me services","What are the selling terms?","How do I sell in the Mall?","Show me Tech","Talk to the Administrator"].map(function(q){return '<button class="chip" onclick="aiAsk(\''+q.replace(/'/g,"\\'")+'\')">'+esc(q)+'</button>';}).join("")
   +'</div><div class="thread" id="aiThread" style="margin-top:12px"></div>'
   +'<div class="chatrow"><input class="fi" id="aiText" placeholder="Ask the Concierge…" onkeydown="if(event.key===\'Enter\')aiSend()"><button class="btn" onclick="aiSend()">Ask</button></div>';
   $("aiModal").classList.add("on");$("scrim").classList.add("on");
@@ -999,17 +1129,17 @@ function aiBrain(qRaw){
     if(pool.length){var t2=pool[0];return {text:"Found "+pool.length+" match"+(pool.length===1?"":"es")+". First up: "+t2.name+" — "+fmtBTC(t2.price)+" from "+(storeById(t2.storeId)||{}).name+". "+(rating(t2.id)?"Members rate it "+rating(t2.id).avg.toFixed(1)+" of 5.":"It is new — no reviews yet."),actions:prodActions(t2)};}
     return {text:"I searched every live store and found nothing matching that yet. Member sellers list new things constantly — or be the one who lists it.",actions:[{label:"Browse the Mall",fn:"closeModal('aiModal');showView('shop')"}]};
   }
-  if(/share|fee|cut|commission|percent/.test(q))return {text:"Plain and printed on every order: the Mall's platform share is 10% of each sale. The member seller keeps 90%. There is no fee to join, no fee to list, and the Mall never holds seller stock — the share is the whole business model, the same shape as the big marketplaces, settled in Bitcoin.",actions:null};
+  if(/share|fee|cut|commission|percent|terms|agreement/.test(q))return {text:"Money terms are not posted on the public Mall floor. Sellers read the full terms in the Seller Agreement and accept it before a storefront opens; buyers join under the Member Agreement and pay the product price plus shipping as shown at checkout. I can open either agreement for you.",actions:[{label:"Seller Agreement",kind:"teal",fn:"closeModal('aiModal');showView('seller-agreement')"},{label:"Member Agreement",fn:"closeModal('aiModal');showView('member-agreement')"}]};
   if(/ship|deliver|tracking|arrive/.test(q))return {text:"Sellers ship their own products — the Mall stocks nothing. Carriers are DHL, FedEx, and USPS, delivery inside the United States. When your seller ships, the tracking number appears in your My Orders on the Shop page the moment they enter it.",actions:[{label:"See My Orders",fn:"closeModal('aiModal');showView('shop')"}]};
   if(/sell|list|store|open a shop/.test(q)){
     var m=me();
-    return {text:"Selling here is three presses: join free as a Member, open your storefront (your name for it and your Bitcoin payout address), then list — name, price in BTC, a photo if you have one. The Administrator approves new storefronts, your listings go live, and you keep 90% of every sale. You hold your stock and ship it yourself.",actions:m?[{label:"Go to Sell",kind:"teal",fn:"closeModal('aiModal');showView('sell')"}]:[{label:"Join Free",kind:"teal",fn:"closeModal('aiModal');openAuth('join')"}]};
+    return {text:"Selling here is three presses: join free as a Member, open your storefront (your name for it and your Bitcoin payout address), then list — name, price in BTC, a photo if you have one. You accept the Seller Agreement — that is where the selling terms live — before your storefront opens. The Administrator approves new storefronts and your listings go live. You hold your stock and ship it yourself.",actions:m?[{label:"Go to Sell",kind:"teal",fn:"closeModal('aiModal');showView('sell')"}]:[{label:"Join Free",kind:"teal",fn:"closeModal('aiModal');openAuth('join')"}]};
   }
   if(/pay|bitcoin|wallet|gold|credit/.test(q))return {text:"You pay from your own Bitcoin wallet — you hold your keys and sign the payment yourself. The Mall takes Bitcoin, Bitcoin credits (Bitcoin-blockchain assets like PERFECTCERTS and WEALTHTICKET), and gold-backed currencies. At checkout you get one address and one exact amount, with a QR code your wallet can scan. Transactions settle on the Bitcoin blockchain — worldwide.",actions:[{label:"Start Shopping",fn:"closeModal('aiModal');showView('shop')"}]};
   if(/admin|human|person|help desk|support/.test(q))return {text:"The Administrator reads member messages right inside the Mall. One press opens your line to the Back Office.",actions:[{label:"Talk to the Administrator",kind:"vio",fn:"closeModal('aiModal');openMessages()"}]};
-  if(/spirit|sleep over|ride|stay|other app|family/.test(q))return {text:"Clear Magic Mall is one of a family: Excalibur Line, FinSwap, HIIYAH, Dominion Network, PMI God's Eye — and its two marketplace sisters, Spirit for rides and Sleep Over for stays, run on this same platform model. The family menu at the top-left takes you to every one.",actions:[{label:"Open the Family Menu",fn:"closeModal('aiModal');openSide()"}]};
+  if(/spirit|sleep over|ride|stay|other app|family/.test(q))return {text:"Clear Magic Mall is one of a family: Excalibur Line, FinSwap, HIIYAH, Dominion Network, PMI God's Eye — and its two marketplace sisters, Omni Rides for rides and Sleep Over for stays, run on this same platform model. Every connection lives on the Connections page, linked in the footer.",actions:[{label:"Open Connections",fn:"closeModal('aiModal');showView('connections')"}]};
   if(/hello|hi|hey/.test(q))return {text:"Hello, and welcome in. Want me to find something, compare prices, or get your storefront started?",actions:null};
-  return {text:"I can search the whole Mall by product, category, store, or price — try \"find me a gift under 0.005 BTC\" — explain the 10% platform share, shipping, or payments, help you list as a member seller, or open your line to the Administrator. What shall we do?",actions:null};
+  return {text:"I can search the whole Mall by product, category, store, or price — try \"find me a gift under 0.005 BTC\" — point you to the Member and Seller Agreements, and explain shipping or payments, help you list as a member seller, or open your line to the Administrator. What shall we do?",actions:null};
 }
 function enableOpenModel(ev){
   if(ev)ev.preventDefault();
@@ -1096,5 +1226,145 @@ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   }
 })();
 </script>
+<footer class="seo-about" style="padding:16px 20px;font-size:14px;line-height:1.55;opacity:.85"><p>Clear Magic Mall is an online shopping marketplace built on a simple model: sellers bring the products, buyers bring the traffic, and the platform owns nothing but the connection. Shop member stores, check out with Bitcoin and gold-backed currencies, and open your own seller store from the sign-up agreement.</p><p>Created by OPS' Broker — Omni-Present Solutions, Inc., Fort Valley, Georgia.</p></footer>
+<!-- ===== Goddess — on-device assistant seat (planted by Omni-Present Solutions) ===== -->
+<style>
+#gds-head{position:fixed;left:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:2px solid #c9a227;background:#0a1730;z-index:2147483000;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#gds-head svg{display:block}
+#gds-pop{position:fixed;left:12px;bottom:68px;max-width:250px;background:#0a1730;color:#e8ecf4;border:1.5px solid #c9a227;border-radius:12px;padding:10px 12px;z-index:2147483001;font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none}
+#gds-pop p{margin:0 0 8px}
+#gds-pop button{background:#1d2c4d;color:#e8ecf4;border:1px solid #33477a;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;margin-right:6px}
+#gds-pop button.gold{background:#c9a227;color:#0a1730;border-color:#c9a227;font-weight:700}
+#gds-page{position:fixed;inset:0;background:#0a1730;color:#e8ecf4;z-index:2147483002;display:none;overflow:auto;font:15px/1.5 system-ui,sans-serif}
+#gds-page .gwrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+#gds-page h2{color:#f3d27a;margin:0 0 4px;font-size:22px}
+#gds-page h3{color:#f3d27a;margin:20px 0 6px;font-size:16px}
+#gds-page .muted{color:#aeb9cf;font-size:13px}
+#gds-page .card{border:1px solid #2a3a5f;border-radius:12px;padding:12px 14px;margin:12px 0;background:#0e1e3d}
+#gds-page .gmsg{margin:0 0 10px}
+#gds-page .gmsg b{color:#f3d27a}
+#gds-log{max-height:320px;overflow:auto}
+#gds-page input[type=text],#gds-page textarea{width:100%;box-sizing:border-box;background:#0a1730;color:#e8ecf4;border:1px solid #33477a;border-radius:8px;padding:9px 10px;font:inherit}
+#gds-page .row{display:flex;gap:8px;margin-top:8px}
+#gds-page .row input{flex:1}
+#gds-page button{background:#1d2c4d;color:#e8ecf4;border:1px solid #33477a;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+#gds-page button.gold{background:#c9a227;color:#0a1730;border-color:#c9a227;font-weight:700}
+#gds-page .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#gds-page .chips button{font-size:12.5px;padding:5px 11px}
+#gds-page ul{margin:6px 0;padding-left:18px}
+#gds-back{margin-bottom:10px}
+</style>
+<button id="gds-head" aria-label="Ask Goddess for help" title="Goddess — your on-device assistant">
+<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#0a1730" stroke="#c9a227" stroke-width="2"/><path d="M13.5 7.5l2.2 3.2L20 6.4l4.3 4.3 2.2-3.2-1.2 5.5H14.7z" fill="#c9a227"/><circle cx="20" cy="18" r="5.6" fill="#f3d27a"/><path d="M8.5 33.5c2.2-6.8 6.2-9.8 11.5-9.8s9.3 3 11.5 9.8" fill="#f3d27a"/></svg>
+</button>
+<div id="gds-pop" role="dialog" aria-label="Goddess offers help">
+<p>Do you need any help from Goddess?</p>
+<button class="gold" id="gds-pop-yes">Yes, please</button><button id="gds-pop-no">Not now</button>
+</div>
+<div id="gds-page" role="dialog" aria-label="Goddess assistant">
+<div class="gwrap">
+<button id="gds-back">&larr; Back to Clear Magic Mall</button>
+<h2>Goddess — your on-device assistant</h2>
+<p class="muted">Goddess lives right here in Clear Magic Mall, on your device. She is a local assistant — she is not connected to a live server, and nothing you ask her leaves this device. She helps you find things and understand this app, and she can help you word a message — but she never sends anything, never moves money, and never approves anything. Questions she can't answer from this app's public pages go on a list for the team.</p>
+<div class="card"><h3 style="margin-top:0">Who she is — her character</h3>
+<p class="gmsg"><b>Brain:</b> she answers from this app's public pages and what she remembers on this device. <b>Heart:</b> she is on your side and watches for what you might need. <b>Courage:</b> she tells the truth straight, even when the answer is "that isn't public." <b>Obedience:</b> she does what you ask inside her lane — finding, explaining, and helping you word things. <b>God Mode — truth both ways:</b> she never states as fact anything her information doesn't support; when she doesn't know, she says exactly that, and she checks anything you draft to send against what this app actually says before you send it.</p></div>
+<h3>Ask Goddess</h3>
+<div class="card">
+<div id="gds-log"><p class="gmsg"><b>Goddess:</b> Hello — I'm Goddess, your on-device assistant in Clear Magic Mall. Ask me how something in this app works, or tap one of these:</p></div>
+<div class="chips" id="gds-chips"></div>
+<div class="row"><input type="text" id="gds-q" placeholder="Ask Goddess…" aria-label="Ask Goddess"><button class="gold" id="gds-send">Ask</button></div>
+<p class="muted">Tip: say "remember …" and she'll keep it in her memory on this device.</p>
+</div>
+<h3>Word a message — she drafts, you send</h3>
+<div class="card">
+<textarea id="gds-draft" rows="4" placeholder="Write a message you're thinking of sending, and Goddess will check it against what this app actually says."></textarea>
+<div class="row"><button id="gds-check">Check my draft</button><button id="gds-copy">Copy draft</button></div>
+<p class="gmsg" id="gds-verdict" style="margin-top:8px"></p>
+<p class="muted">Goddess never sends. If it checks out, copy it and send it yourself from your own app.</p>
+</div>
+<h3>Waiting for the team</h3>
+<div class="card"><p class="muted" style="margin-top:0">Questions Goddess couldn't answer from the public pages are kept here, on this device, for the team to pick up. Nothing here is sent anywhere by itself.</p>
+<ul id="gds-pile"></ul></div>
+</div>
+</div>
+<script>
+(function(){
+if(window.__GODDESS_SEAT__) return; window.__GODDESS_SEAT__ = true;
+var APP = "Clear Magic Mall", NS = "ops.clearmagicmall";
+var QA = [{"q": "What is Clear Magic Mall?", "keys": ["what is clear magic mall marketplace shop"], "a": "Clear Magic Mall is the family's online marketplace \u2014 members buy and sell products, and the platform itself owns no products. Sellers list, buyers shop, and payments run in Bitcoin, Bitcoin credits, and gold-backed currency."}, {"q": "Is there a first purchase offer?", "keys": ["first purchase offer discount 10 new buyer"], "a": "Yes \u2014 10% off your first purchase, up to $100 off. It applies on your first order in the Mall."}, {"q": "How do I pay?", "keys": ["pay payment bitcoin credits gold checkout"], "a": "At checkout you can pay with Bitcoin (BTC), Bitcoin credits, or gold-backed currency \u2014 the FinSwap payment set, the same as the rest of the family."}, {"q": "How do I sell in the Mall?", "keys": ["sell seller list products become"], "a": "Open the Sell page to list products as a member-seller. The money terms for selling are in the seller agreement you accept when you sign up to sell, and in your own back office \u2014 never on the public pages."}, {"q": "How do I install the Mall?", "keys": ["install app home screen iphone android add"], "a": "The Install page walks you through it \u2014 the Mall installs straight from the web today, no store account needed. On iPhone or iPad, open it in Safari, tap Share, then 'Add to Home Screen.'"}, {"q": "Who made this app?", "keys": ["who made built created company omni-present solutions ops"], "a": "This app is by Omni-Present Solutions, Inc., headquartered in Fort Valley, Georgia."}, {"q": "What other apps are in the family?", "keys": ["other apps family sister apps excalibur finswap hiiyah dominion rides sleep mall"], "a": "The Omni-Present Solutions family: Excalibur Line (hover-rail travel and cargo), FinSwap and FinSwap Wallet (finance), HIIYAH (calling), Dominion Network (TV, radio and media), PMI God's Eye, Omni Rides, Sleep Over (stays), and Clear Magic Mall \u2014 plus the Excalibur Line game. Each app has a Connections link that points to the others."}];
+var SAFE = ["10%"];
+var MEM_KEY = NS + '.goddess.memory', PILE_KEY = NS + '.goddess.pile';
+function ls(k, d){ try{ var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; }catch(e){ return d; } }
+function ss(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function pile(){ return ls(PILE_KEY, []); }
+function addPile(text){ var p = pile(); p.unshift({ text: text, t: new Date().toISOString() }); ss(PILE_KEY, p.slice(0, 50)); renderPile(); }
+function renderPile(){ var ul = document.getElementById('gds-pile'); if(!ul) return; var p = pile();
+  ul.innerHTML = p.length ? p.map(function(x){ return '<li>' + esc(x.text) + '</li>'; }).join('') : '<li class="muted">Nothing waiting right now.</li>'; }
+function esc(s){ return (s || '').replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+function memory(){ return ls(MEM_KEY, []); }
+var PRIVATE_RE = /(split|percentage|percent|commission|what (fee|cut|share)|how much (do you|does (ops|omni|the platform|the app)|you guys) (keep|take|make|charge)|fee (is|are|structure)|revenue share|ops'?s? share|platform (fee|cut|share)|earnings (split|breakdown))/i;
+function isPrivate(q){ return PRIVATE_RE.test(q); }
+var STOP = {what:1,is:1,the:1,a:1,an:1,of:1,for:1,to:1,do:1,does:1,did:1,you:1,your:1,me:1,my:1,we:1,our:1,it:1,in:1,on:1,and:1,or:1,are:1,can:1,i:1,how:1,when:1,who:1,this:1,that:1,with:1,from:1};
+function toks(s){ return (s || '').toLowerCase().replace(/[^a-z0-9% ]/g, ' ').split(/\s+/).filter(function(w){ return w.length > 2 && !STOP[w]; }); }
+function answer(q){
+  var raw = q || ''; q = raw.toLowerCase();
+  if(isPrivate(raw)){
+    addPile(raw);
+    return 'That part isn\'t public — those numbers live in the sign-up agreement and each member\'s own back office, not on the public pages I read from. I\'ve put your question on the list for the team, and they can walk you through it from your agreement.';
+  }
+  var rm = raw.match(/^\s*remember\s+(.+)/i);
+  if(rm){ var m = memory(); m.push({ text: rm[1].trim(), t: new Date().toISOString() }); ss(MEM_KEY, m.slice(-100)); return 'Remembered — it\'s in my memory on this device: "' + rm[1].trim() + '"'; }
+  var qt = toks(raw), best = null, bs = 0;
+  QA.forEach(function(e){ var et = {}; e.keys.forEach(function(k){ toks(k).forEach(function(w){ et[w] = 1; }); }); var s = 0; qt.forEach(function(w){ if(et[w]) s++; }); var qs = 0; toks(e.q).forEach(function(w){ if(qt.indexOf(w) !== -1) qs++; }); s += 2 * qs; if(s > bs){ bs = s; best = e; } });
+  if(best && bs >= (qt.length <= 3 ? 2 : 3)) return best.a;
+  var mem = memory(), mb = null, ms = 0;
+  mem.forEach(function(en){ var et = {}; toks(en.text).forEach(function(w){ et[w] = 1; }); var s = 0; qt.forEach(function(w){ if(et[w]) s++; }); if(s > ms){ ms = s; mb = en; } });
+  if(mb && ms >= 2) return 'From my memory on this device: ' + mb.text;
+  addPile(raw);
+  return 'I don\'t have that in ' + APP + '\'s public pages, so I won\'t guess at it. I\'ve put your question on the list for the team — and if it\'s about finding something in the app, tell me what you\'re looking at and I\'ll point you to the right page.';
+}
+function claimCheck(text){
+  var t = text || '', flags = [];
+  var pcts = t.match(/\d+(?:\.\d+)?\s?%/g) || [];
+  pcts.forEach(function(p){ var n = p.replace(/\s/g, ''); if(SAFE.indexOf(n) === -1) flags.push('"' + p + '" isn\'t a number ' + APP + ' states on its public pages'); });
+  if(/\$\s?\d/.test(t) && !SAFE.some(function(s){ return t.replace(/\s/g, '').indexOf(s) !== -1; })) flags.push('a dollar figure that ' + APP + ' doesn\'t state publicly in my pages');
+  if(/(fee|split|commission|we keep|ops keeps|platform takes)/i.test(t) && pcts.length) flags.push('money-split or fee claims belong in the agreement, not in a message from the public pages');
+  if(flags.length) return { ok: false, text: 'Hold on — the truth gate flags this: ' + flags.join('; ') + '. I can\'t clear that to send as written.' };
+  return { ok: true, text: 'That checks out against what ' + APP + ' says publicly. Copy it and send it yourself whenever you\'re ready — I never send for you.' };
+}
+/* --- panel --- */
+var page = document.getElementById('gds-page'), log = document.getElementById('gds-log');
+function say(who, text){ var p = document.createElement('p'); p.className = 'gmsg'; p.innerHTML = '<b>' + esc(who) + ':</b> ' + esc(text); log.appendChild(p); log.scrollTop = log.scrollHeight; }
+function openPage(){ page.style.display = 'block'; hidePop(); renderPile(); }
+function closePage(){ page.style.display = 'none'; poke(); }
+document.getElementById('gds-head').addEventListener('click', openPage);
+document.getElementById('gds-back').addEventListener('click', closePage);
+var chips = document.getElementById('gds-chips');
+QA.slice(0, 4).forEach(function(e){ var b = document.createElement('button'); b.textContent = e.q; b.addEventListener('click', function(){ say('You', e.q); say('Goddess', answer(e.q)); }); chips.appendChild(b); });
+function ask(){ var inp = document.getElementById('gds-q'); var v = inp.value.trim(); if(!v) return; inp.value = ''; say('You', v); say('Goddess', answer(v)); }
+document.getElementById('gds-send').addEventListener('click', ask);
+document.getElementById('gds-q').addEventListener('keydown', function(e){ if(e.key === 'Enter') ask(); });
+document.getElementById('gds-check').addEventListener('click', function(){ var d = document.getElementById('gds-draft').value; var v = document.getElementById('gds-verdict'); if(!d.trim()){ v.textContent = 'Write a draft first and I\'ll check it.'; return; } var r = claimCheck(d); v.innerHTML = '<b>Goddess:</b> ' + esc(r.text); });
+document.getElementById('gds-copy').addEventListener('click', function(){ var d = document.getElementById('gds-draft'); d.select(); try{ navigator.clipboard.writeText(d.value); }catch(e){ try{ document.execCommand('copy'); }catch(e2){} } document.getElementById('gds-verdict').innerHTML = '<b>Goddess:</b> Copied. Send it yourself from your own app — I never send.'; });
+/* --- idle floating head pop-up --- */
+var IDLE_MS = 45000, COOLDOWN_MS = 10 * 60 * 1000;
+var lastAct = Date.now(), cooldownUntil = 0, popShownThisStretch = false, popVisible = false;
+var pop = document.getElementById('gds-pop');
+function showPop(){ if(popVisible || page.style.display === 'block') return; pop.style.display = 'block'; popVisible = true; popShownThisStretch = true; }
+function hidePop(){ pop.style.display = 'none'; popVisible = false; }
+function poke(){ lastAct = Date.now(); if(popVisible){ hidePop(); cooldownUntil = Date.now() + COOLDOWN_MS; } popShownThisStretch = false; }
+['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function(ev){ window.addEventListener(ev, function(e){ if(e.target && (e.target.id === 'gds-pop' || e.target.closest && e.target.closest('#gds-pop'))) return; poke(); }, { passive: true }); });
+window.addEventListener('scroll', function(){ poke(); }, { passive: true });
+document.getElementById('gds-pop-yes').addEventListener('click', function(){ openPage(); });
+document.getElementById('gds-pop-no').addEventListener('click', function(){ hidePop(); cooldownUntil = Date.now() + COOLDOWN_MS; lastAct = Date.now(); });
+setInterval(function(){ if(!popVisible && !popShownThisStretch && Date.now() - lastAct >= IDLE_MS && Date.now() >= cooldownUntil && page.style.display !== 'block') showPop(); }, 3000);
+window.GODDESS_SEAT = { answer: answer, claimCheck: claimCheck, open: openPage, pile: pile,
+  _testIdle: function(){ lastAct = 0; popShownThisStretch = false; if(Date.now() >= cooldownUntil && page.style.display !== 'block') showPop(); return popVisible; },
+  _popVisible: function(){ return popVisible; }, _poke: poke };
+renderPile();
+})();
+</script>
+<!-- ===== /Goddess seat ===== -->
+
 </body>
 </html>
