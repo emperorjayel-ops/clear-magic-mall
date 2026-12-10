@@ -398,6 +398,7 @@ li p.uf-in:last-child{margin-bottom:0}
     <div style="margin:18px 0 4px"><button class="btn ghost sm" onclick="setCat('All')">&#8592; Back to Shop</button></div>
     <div class="secttl"><h2 id="catTitle">Category</h2><span id="catCount"></span></div>
     <div class="chips" id="catChips2"></div>
+    <div id="catPanel" class="hidden" style="margin-bottom:14px"></div>
     <div class="grid" id="catGrid"></div>
     <div class="empty hidden" id="catEmpty">Nothing listed in this category yet.</div>
   </section>
@@ -655,7 +656,7 @@ function incentFund(){
   return {balance:rows.reduce(function(s,r){ return s+r.amount; },0), rows:rows};
 }
 function myAwards(memberId){ return (state.awards && typeof state.awards[memberId]==="number") ? state.awards[memberId] : 0; }
-var CATS = ["Tech","Home & Living","Fashion","Wellness","Drinks & Beverages","Collectibles","Auto & Outdoors","Books & Media","Gold & Gifts","Services"];
+var CATS = ["Tech","Home & Living","Fashion","Wellness","Drinks & Beverages","Collectibles","Auto & Outdoors","Books & Media","Gold & Gifts","Services","Seed Bank"];
 var CARRIERS = ["DHL","FedEx","USPS"];
 var CUR = {
   BTC:     {label:"BTC",            rate:1,        dec:6, sym:"BTC"},
@@ -806,6 +807,23 @@ function seed(){
   state.products.push(P(s6,"XL Microfiber Car Drying Towel","Auto & Outdoors",0.000090,100,"An extra-large twisted-loop microfiber drying towel \u2014 one pass and the car is dry, no streaks.","#e05a8a","USPS"));
   state.products.push(P(s6,"Hanging Shoe Organizer \u2014 24 Pocket","Home & Living",0.000140,100,"A 24-pocket over-door shoe organizer that also swallows cleaning supplies, toys, and pantry overflow.","#ffdf8a","USPS"));
   state.products.push(P(s6,"Plug-In LED Night Lights \u2014 4-Pack, Dusk-to-Dawn","Home & Living",0.000100,100,"Four dusk-to-dawn LED night lights \u2014 halls, baths, and kids' rooms lit softly, automatically.","#7183ad","USPS"));
+  state.stores.push(S("OPS Seed Bank — Private Reserve","Omni-Present Solutions, Inc.","Seed Bank","Private-reserve cannabis genetics from elite breeders — every strain documented by its breeder at 30% THC or higher. Original breeder packs, sold as souvenir / collector items for genetic preservation. Adults 21+."));
+  var s7=state.stores[6].id;
+  state.products.push(P(s7,"Think Tank — Anesia Seeds (Feminized, 3-Pack)","Seed Bank",0.000600,25,"Anesia Seeds • Feminized • THC 41% (breeder-published) • Flowering 9–10 weeks • Yield 550 g/m² • 3-seed pack. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#43e08a","USPS"));
+  state.products.push(P(s7,"Core Damage — Anesia Seeds (Feminized, 3-Pack)","Seed Bank",0.000580,25,"Anesia Seeds • Feminized • THC up to 39% (breeder-published) • Flowering 8–9 weeks • Yield 550–600 g/m² • 3-seed pack. Think Tank x Future #1 lineage. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#37e0c8","USPS"));
+  state.products.push(P(s7,"Roswell Code — Anesia Seeds (Feminized, 3-Pack)","Seed Bank",0.000580,25,"Anesia Seeds • Feminized • THC up to 39% (breeder-published) • Flowering 7–8 weeks • Yield 600–650 g/m² • 3-seed pack. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#8f7bff","USPS"));
+  state.products.push(P(s7,"Future #1 — Anesia Seeds (Feminized, 3-Pack)","Seed Bank",0.000550,25,"Anesia Seeds • Feminized • THC 37% (breeder-published; lab-traced flower result 37.28%, Oregon 2018) • Flowering 9–10 weeks • Yield 500 g/m² • 3-seed pack. Gorilla Glue #4 x Starfighter F2. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#f5c451","USPS"));
+  state.products.push(P(s7,"Frozen Black Cherry — Anesia Seeds (Feminized, 3-Pack)","Seed Bank",0.000530,25,"Anesia Seeds • Feminized • THC 36% (breeder-published) • Flowering 8–9 weeks • Yield 500 g/m² • 3-seed pack. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#e05a8a","USPS"));
+  state.products.push(P(s7,"Glowberry Rush — Anesia Seeds (Feminized, 3-Pack)","Seed Bank",0.000500,25,"Anesia Seeds • Feminized • THC up to 34% (breeder-published) • Flowering 8–9 weeks • Yield 650 g/m² • 3-seed pack. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#ffdf8a","USPS"));
+  state.products.push(P(s7,"Think Tank Auto — Anesia Seeds (Autoflower, 3-Pack)","Seed Bank",0.000500,25,"Anesia Seeds • Autoflower feminized • THC up to 33% (breeder-published) • 9–10 weeks seed to harvest • Yield 500–550 g/m² • 3-seed pack. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#5ab0e0","USPS"));
+  state.products.push(P(s7,"Grape Pop Rocks Auto — Anesia Seeds (Autoflower, 3-Pack)","Seed Bank",0.000480,25,"Anesia Seeds • Autoflower feminized • THC up to 33% (breeder-published) • 60–65 days seed to harvest • Yield 500–550 g/m² • 3-seed pack. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#a8c686","USPS"));
+  state.products.push(P(s7,"Double Grape — Mephisto Genetics (Autoflower Reserva, 3-Pack)","Seed Bank",0.000500,25,"Mephisto Genetics • Autoflower feminized, Reserva line • THC up to 31.8% in breeder testing • 65–80 days from sprout • Yield 90–140 g/plant • 3-seed pack. Sour Stomper x Grape Crinkle F7. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#b07fe0","USPS"));
+  state.products.push(P(s7,"Godfather OG (Feminized, 3-Pack)","Seed Bank",0.000450,25,"Godfather OG • Feminized • THC 30–34% as published across breeder and seed-bank listings • Flowering 8–10 weeks • 3-seed pack. The strongest of the OG lines. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#e08a5a","USPS"));
+  state.products.push(P(s7,"Bruce Banner #3 (Feminized, 3-Pack)","Seed Bank",0.000450,25,"Bruce Banner #3 • Feminized • THC up to 30–32% in published breeder and lab reporting • Strawberry Diesel x OG Kush • 3-seed pack. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#43c86e","USPS"));
+  state.products.push(P(s7,"Mimosa x Orange Punch — Barney's Farm (Feminized, 3-Pack)","Seed Bank",0.000400,25,"Barney's Farm • Feminized, 65% indica • THC up to 30% (breeder-published) • Flowering 55–60 days • Yield XXL 650–750 g/m² • 3-seed pack. Mimosa EVO x Orange Punch. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#f5a451","USPS"));
+  state.products.push(P(s7,"Runtz Muffin — Barney's Farm (Feminized, 3-Pack)","Seed Bank",0.000500,25,"Barney's Farm • Feminized, 70% indica • THC up to 30% (breeder-published) • Flowering 56–63 days • Yield 550–650 g/m² • 3-seed pack. Zkittlez x Gelato #33 x Orange Punch. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#e07fb0","USPS"));
+  state.products.push(P(s7,"Royal Gorilla — Royal Queen Seeds (Feminized, 3-Pack)","Seed Bank",0.000400,25,"Royal Queen Seeds • Feminized • THC up to 30% (breeder-published) • Flowering 8–10 weeks • High yield • 3-seed pack. GG4 lineage. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#7183ad","USPS"));
+  state.products.push(P(s7,"Planet of the Grapes RBx — Ethos Genetics (Feminized, 3-Pack)","Seed Bank",0.000550,25,"Ethos Genetics • Feminized RBx • THC up to 30% total (breeder / lab documentation) • Flowering 56–63 days • 3-seed pack. Grape Diamonds x Chem D x i95. Sold as souvenir / collector items for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. 21+.","#9a6ee0","USPS"));
   var R=function(pid,member,stars,text){state.reviews.push({id:uid('rev'),prodId:pid,member:member,stars:stars,text:text,when:"Launch week"});};
   R(state.products[0].id,"D. Whitfield",5,"Sound is flagship-clean and they arrived in two days. Seller shipped the same evening I paid.");
   R(state.products[0].id,"R. Okafor",4,"Great value for refurbished. Case hinge feels new.");
@@ -889,7 +907,21 @@ function cardHTML(p){var st=storeById(p.storeId);var svc=p.type==="service";
   +'<div class="pbody"><h3>'+esc(p.name)+(svc?' <span class="badge svc">Service</span>':"")+'</h3><div class="store">'+esc(st.name)+'</div>'+starsHTML(p.id)+'<p class="desc">'+esc(p.desc)+'</p>'
   +'<div class="price"><b>'+fmt(p.price)+'</b><span>'+(state.currency==="BTC"?"":fmtBTC(p.price)+" · ")+(svc?p.stock+" spots open":p.stock+" in stock")+'</span></div>'
   +'<div class="pfoot"><button class="btn ghost sm" onclick="openProduct('+p.id+')">View</button><button class="btn sm" onclick="addToCart('+p.id+')">Add to Cart</button></div></div></article>';}
+function seedBankGateHTML(){return '<div class="note" style="text-align:center;padding:24px"><div style="font-size:32px;font-weight:800">21+</div><h3 style="margin:8px 0 6px">OPS Seed Bank \u2014 Private Reserve is adults only</h3><p style="color:var(--mut);font-size:14px;max-width:56ch;margin:0 auto">Premium cannabis genetics from elite breeders, sold as souvenir and collector items for genetic preservation. Confirm you are 21 or older to enter.</p><div style="margin-top:14px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap"><button class="btn big" style="width:auto" onclick="confirmSeedAge()">I Am 21 or Older \u2014 Enter</button><button class="btn ghost big" style="width:auto" onclick="setCat(\'All\')">Back to Shop</button></div></div>';}
+function seedBankPanelHTML(){return '<div class="note" style="padding:18px"><h3 style="font-size:19px">OPS Seed Bank \u2014 Private Reserve</h3><p style="color:var(--mut);font-size:14px;margin-top:6px;max-width:78ch">Top-shelf genetics only: elite breeder lines, every strain documented by its breeder at <b style="color:var(--gold2)">30% THC or higher</b>. No bargain-bin or white-label seeds \u2014 if the genetics are not verified top-tier, they are not listed. THC figures are the breeder-published ratings for each strain, shown on every pack page.</p><p style="color:var(--mut);font-size:13.5px;margin-top:8px;max-width:78ch">Sold as souvenir / collector items and for genetic preservation. Not for germination where prohibited. Buyers are responsible for their local laws. Adults 21+ only.</p><div style="margin-top:10px">'+walletStripHTML()+'</div></div>';}
+function confirmSeedAge(){try{sessionStorage.setItem("cmmAgeOk","1");}catch(e){} openCategory("Seed Bank");}
 function openCategory(c){state.cat=c;catChips();$("catTitle").textContent=c;
+  var panel=$("catPanel");
+  if(c==="Seed Bank"){
+    var ok=false;try{ok=!!sessionStorage.getItem("cmmAgeOk");}catch(e){}
+    if(!ok){
+      if(panel){panel.innerHTML=seedBankGateHTML();panel.classList.remove("hidden");}
+      $("catCount").textContent="Adults 21+ only \u2014 private reserve genetics";
+      $("catGrid").innerHTML="";$("catEmpty").classList.add("hidden");
+      showView("category");return;
+    }
+    if(panel){panel.innerHTML=seedBankPanelHTML();panel.classList.remove("hidden");}
+  }else if(panel){panel.innerHTML="";panel.classList.add("hidden");}
   var list=state.products.filter(function(p){var st=storeById(p.storeId);return st&&st.status==="approved"&&p.cat===c&&p.stock>0;});
   $("catCount").textContent=list.length+" listing"+(list.length===1?"":"s")+" from member sellers";
   $("catGrid").innerHTML=list.map(cardHTML).join("");
