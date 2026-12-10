@@ -674,7 +674,7 @@ var FAMILY = [
 ];
 var state = {
   view:"shop", currency:"BTC", cat:"All",
-  stores:[], products:[], orders:[], cart:[], members:[], reviews:[], messages:[], awards:{}, fees:[],
+  stores:[], products:[], orders:[], cart:[], wallet:null, members:[], reviews:[], messages:[], awards:{}, fees:[],
   session:null, /* {kind:'member',memberId} | {kind:'admin'} */
   seq:{store:100,prod:1000,ord:5000,member:200,rev:300,msg:400}
 };
@@ -932,6 +932,7 @@ function openProduct(id){
   +starsHTML(p.id)
   +'<p style="color:var(--mut);margin-top:10px;max-width:68ch">'+esc(p.desc)+'</p>'
   +'<div class="price" style="margin-top:14px"><b style="font-size:24px">'+fmt(p.price)+'</b><span>'+fmtBTC(p.price)+' · '+(svc?p.stock+" spots open":p.stock+" in stock")+'</span></div>'
+  +'<div id="prodWallet">'+walletStripHTML()+'</div>'
   +'<div class="note">'+(svc?'Provided by the member seller — book here, then arrange the details together in Messages.':'Delivery inside the United States, shipped by the seller via '+esc(p.carrier)+'.')+'</div>'
   +'<div style="display:flex;gap:9px;margin-top:16px;flex-wrap:wrap"><button class="btn big" style="width:auto" onclick="addToCart('+p.id+');showView(\'cart\')">Add to Cart — Go to Cart</button><button class="btn ghost big" style="width:auto" onclick="addToCart('+p.id+')">Add to Cart</button><button class="btn ghost big" style="width:auto" onclick="setCat(\'All\')">Keep Browsing</button></div>'
   +'</div></div>'
@@ -1014,6 +1015,7 @@ function openCheckout(){
   $("coBox").innerHTML='<button class="x" onclick="closeModal(\'coModal\')">✕</button>'
   +'<h2 style="font-size:22px">Checkout — '+esc(m.name)+'</h2><p style="color:var(--mut);font-size:14px;margin-top:3px">Member sellers ship their own products — delivery inside the United States only. Services are arranged with the seller in Messages.</p>'
   +'<div class="fgrid" style="margin-top:14px"><div class="full"><label class="fl">Delivery address (US)</label><input class="fi" id="co-addr" placeholder="Street, City, State, ZIP"></div></div>'
+  +'<div id="coWallet" style="margin-top:14px"></div>'
   +'<label class="fl" style="margin-top:14px">Pay with</label><div class="payopts">'
   +payOpt("BTC","Bitcoin","Pay the BTC amount from any Bitcoin wallet you control.")
   +payOpt("CREDITS","Bitcoin Credits","Pay with Bitcoin-blockchain credit assets — PERFECTCERTS, WEALTHTICKET and other Bitcoin credits.")
@@ -1022,7 +1024,7 @@ function openCheckout(){
   +(t.discount>0?'<div class="trow"><span>Subtotal</span><span>'+fmt(t.sub)+'</span></div><div class="trow"><span>First purchase — 10% off</span><span>\u2212'+fmt(t.discount)+'</span></div>':"")
   +'<div class="trow tot"><span>Order total</span><span>'+fmt(t.total)+' <span style="color:var(--dim);font-size:12px">('+fmtBTC(t.total)+')</span></span></div>'
   +'<button class="btn big" style="margin-top:12px" onclick="placeOrder()">Place Order — Pay from My Wallet</button>';
-  $("coModal").classList.add("on");$("scrim").classList.add("on");renderPayPanel();
+  $("coModal").classList.add("on");$("scrim").classList.add("on");renderPayPanel();renderWalletBox();
 }
 function joinAndCheckout(){
   var name=($("cj-name").value||"").trim(),user=($("cj-user").value||"").trim().toLowerCase(),pass=$("cj-pass").value||"",addr=($("cj-addr").value||"").trim();
@@ -1045,6 +1047,61 @@ function bip21(addr,sats,note){return "bitcoin:"+addr+"?amount="+(sats/1e8).toFi
    In-app unsigned-PSBT export via bitcoinjs-lib (MIT) is the staged
    production step; see OPEN-SOURCE-STACK.md. */
 function paymentRequest(addr,btc,orderRef){return {network:"bitcoin",address:addr,amountSats:Math.round(btc*1e8),bip21:bip21(addr,Math.round(btc*1e8),orderRef),signWith:"member-wallet",keysHeldByApp:false};}
+/* ---------- wallet connection (payment + on-chain verification) ----------
+   Two honest ways to connect, neither touches a key:
+   (a) a wallet app that offers a browser connection (Xverse / Leather
+       style window.BitcoinProvider) shares the buyer's payment address;
+   (b) watch-only: the buyer pastes their own Bitcoin address (for
+       example their FinSwap Wallet receive address).
+   Either way the buyer signs in their own wallet, and this app verifies
+   the payment by reading the blockchain (Esplora). The app never asks
+   for a seed phrase or a private key — anyone who does is not the Mall. */
+function walletShort(a){return a&&a.length>16?a.slice(0,9)+"\u2026"+a.slice(-6):a;}
+function walletStripHTML(){
+  if(state.wallet)return '<div class="note" style="border-color:var(--teal)">\u20bf <b>Wallet connected:</b> '+esc(walletShort(state.wallet.addr))+' \u2014 pay at checkout from this wallet; your payment is verified on the Bitcoin blockchain.</div>';
+  return '<div class="note">\u20bf <b>Pay with Bitcoin from your own wallet.</b> Connect your wallet at checkout \u2014 you sign the payment in your wallet, and the Mall verifies it on the blockchain. Your keys never leave your wallet.</div>';
+}
+function renderWalletBox(){
+  var el=$("coWallet");if(!el)return;
+  if(state.wallet){
+    el.innerHTML='<label class="fl">Your wallet \u2014 connected</label>'
+    +'<div class="note" style="border-color:var(--teal)"><b>'+esc(walletShort(state.wallet.addr))+'</b> <span style="color:var(--dim)">(via '+esc(state.wallet.via)+')</span> \u2014 send your payment from this wallet below; the Mall reads the blockchain to verify it. <button class="btn ghost sm" style="margin-left:8px" onclick="disconnectWallet()">Disconnect</button></div>';
+    return;
+  }
+  el.innerHTML='<label class="fl">Step 1 \u2014 connect your Bitcoin wallet</label>'
+  +'<div class="note">Connect the wallet you will pay from. The Mall never asks for a seed phrase or private key \u2014 connection is for payment and on-chain verification only.</div>'
+  +'<div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap"><button class="btn teal sm" onclick="connectWalletProvider()">Connect Wallet App (Xverse / Leather)</button></div>'
+  +'<div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap"><input class="fi" id="cw-addr" style="flex:1;min-width:220px" placeholder="Or paste your Bitcoin address \u2014 e.g. your FinSwap Wallet receive address"><button class="btn ghost sm" onclick="connectWalletAddr()">Connect This Address</button></div>'
+  +'<div id="cwMsg" style="font-size:12.5px;color:var(--mut);margin-top:7px"></div>';
+}
+function setWallet(addr,via){
+  state.wallet={addr:addr,via:via,when:new Date().toLocaleString()};save();
+  renderWalletBox();
+  var pw=$("prodWallet");if(pw)pw.innerHTML=walletStripHTML();
+  toast("Wallet connected \u2014 "+walletShort(addr));
+}
+function disconnectWallet(){state.wallet=null;save();renderWalletBox();var pw=$("prodWallet");if(pw)pw.innerHTML=walletStripHTML();}
+function validBTCAddr(a){return /^(bc1[a-z0-9]{25,87}|[13][a-km-zA-HJ-NP-Z1-9]{25,39})$/.test(a||"");}
+function connectWalletAddr(){
+  var a=(($("cw-addr")||{}).value||"").trim();var msg=$("cwMsg");
+  if(!validBTCAddr(a)){if(msg)msg.textContent="That does not look like a Bitcoin address \u2014 check it and try again.";return;}
+  setWallet(a,"address you provided");
+}
+function connectWalletProvider(){
+  var msg=$("cwMsg");
+  var prov=window.BitcoinProvider;
+  if(!prov||typeof prov.request!=="function"){if(msg)msg.textContent="No wallet app connection found in this browser. Paste your Bitcoin address above instead \u2014 FinSwap Wallet users: copy your receive address from FinSwap Wallet.";return;}
+  if(msg)msg.textContent="Asking your wallet app to connect\u2026";
+  try{
+    prov.request("getAccounts",{purposes:["payment"]}).then(function(res){
+      var list=(res&&(res.result||res.accounts||res))||[];
+      var acct=null;
+      for(var i=0;i<list.length;i++){if(list[i]&&list[i].address&&(!list[i].purpose||list[i].purpose==="payment")){acct=list[i];break;}}
+      if(acct&&validBTCAddr(acct.address)){setWallet(acct.address,"wallet app");}
+      else if(msg)msg.textContent="Your wallet app answered but shared no payment address \u2014 paste your Bitcoin address above instead.";
+    }).catch(function(){if(msg)msg.textContent="The wallet app did not complete the connection \u2014 paste your Bitcoin address above instead.";});
+  }catch(e){if(msg)msg.textContent="The wallet app could not be reached from here \u2014 paste your Bitcoin address above instead.";}
+}
 function renderPayPanel(){
   var t=cartTotals();var addr=$("coBox").dataset.addr||payAddress();$("coBox").dataset.addr=addr;
   var req=paymentRequest(addr,t.total,"Mall order");
@@ -1097,7 +1154,7 @@ function placeOrder(){
   var t=cartTotals();var payAddr=$("coBox").dataset.addr||payAddress();
   var items=state.cart.map(function(c){var p=prodById(c.id);return {prodId:p.id,name:p.name,storeId:p.storeId,qty:c.qty,price:p.price,carrier:p.carrier,type:p.type};});
   items.forEach(function(it){var p=prodById(it.prodId);if(p)p.stock=Math.max(0,p.stock-it.qty);});
-  var order={id:uid('ord'),buyer:m.name,memberId:m.id,addr:addr,items:items,total:t.total,subtotal:t.sub,discount:t.discount,share:t.share,sellerGets:t.sellers,incent:t.incent,payMethod:coPay,payAddr:payAddr,tracking:{},when:new Date().toLocaleString()};
+  var order={id:uid('ord'),buyer:m.name,memberId:m.id,addr:addr,items:items,total:t.total,subtotal:t.sub,discount:t.discount,share:t.share,sellerGets:t.sellers,incent:t.incent,payMethod:coPay,payAddr:payAddr,buyerWallet:state.wallet?state.wallet.addr:null,tracking:{},when:new Date().toLocaleString()};
   state.orders.unshift(order);state.cart=[];saveSession();updateCartN();closeAll();renderShop();
   toast("Order #"+order.id+" placed. Your sellers have it — tracking appears in My Orders when they ship.");
   showView("account");setTimeout(function(){var el=$("myOrders");if(el)el.scrollIntoView({behavior:"smooth"});},90);
