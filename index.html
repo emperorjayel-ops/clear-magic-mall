@@ -213,6 +213,12 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 .gate .row .btn{min-width:210px}
 @media(max-width:900px){.pillars{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.fgrid{grid-template-columns:1fr}nav.tabs button{padding:9px 11px;font-size:13px}.logo b{font-size:17px}th,td{padding:8px 5px;font-size:12.5px}.whochip .wn{display:none}}
+/* ---------- product detail / category (benchmark rebuild) ---------- */
+.detail{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:22px;margin-top:14px;align-items:start}
+.detail .pviz{height:260px;border-radius:var(--r)}
+.crumb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--dim);font-size:13.5px;margin-top:10px}
+.crumb button{background:none;border:0;color:var(--teal);font-weight:700;padding:6px 4px;min-height:32px}
+@media(max-width:760px){.detail{grid-template-columns:1fr}}
 /* ---------- polish: gentle motion, always optional ---------- */
 @keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero .inner>*{animation:riseIn .7s cubic-bezier(.2,.7,.2,1) both}
@@ -257,13 +263,15 @@ li p.uf-in:last-child{margin-bottom:0}
 
 <header class="top">
   <div class="wrap hbar">
-    <a class="logo" href="#" onclick="return false">
+    <a class="logo" href="#" onclick="showView('shop');return false">
       <div class="mark">CM</div>
       <div><b>Clear Magic Mall</b><span>Omni-Present Solutions</span></div>
     </a>
     <nav class="tabs" role="tablist" aria-label="Mall views">
       <button id="tab-shop" class="on" onclick="showView('shop')">Shop</button>
       <button id="tab-sell" onclick="showView('sell')">Sell</button>
+      <button id="tab-cart" onclick="showView('cart')">Cart</button>
+      <button id="tab-account" onclick="showView('account')">Account</button>
       <button id="tab-admin" onclick="showView('admin')">Back Office</button>
       <button id="tab-install" onclick="showView('install')">Install</button>
     </nav>
@@ -274,7 +282,7 @@ li p.uf-in:last-child{margin-bottom:0}
         <option value="GOLD">Gold-Backed</option>
       </select>
       <span id="sessionArea"></span>
-      <button class="cartbtn" onclick="openCart()">Cart<span class="n" id="cartN">0</span></button>
+      <button class="cartbtn" onclick="showView('cart')">Cart<span class="n" id="cartN">0</span></button>
     </div>
   </div>
 </header>
@@ -371,10 +379,54 @@ li p.uf-in:last-child{margin-bottom:0}
     </div>
     <div class="empty hidden" id="prodEmpty">Nothing matches that search yet. Member sellers add new listings every day — or open your own storefront under Sell.</div>
 
+    <div class="secttl"><h2>More in the Mall</h2><span>one tap each — every door opens its own page</span></div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="btn ghost" onclick="showView('stores')">Stores in the Mall</button>
+      <button class="btn ghost" onclick="showView('account')">My Account &amp; Orders</button>
+      <button class="btn ghost" onclick="showView('cart')">My Cart</button>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCT DETAIL ================= -->
+  <section id="view-product" class="hidden">
+    <div style="margin:18px 0 4px"><button class="btn ghost sm" onclick="setCat('All')">&#8592; Back to Shop</button></div>
+    <div id="productDetail"></div>
+  </section>
+
+  <!-- ================= CATEGORY ================= -->
+  <section id="view-category" class="hidden">
+    <div style="margin:18px 0 4px"><button class="btn ghost sm" onclick="setCat('All')">&#8592; Back to Shop</button></div>
+    <div class="secttl"><h2 id="catTitle">Category</h2><span id="catCount"></span></div>
+    <div class="chips" id="catChips2"></div>
+    <div class="grid" id="catGrid"></div>
+    <div class="empty hidden" id="catEmpty">Nothing listed in this category yet.</div>
+  </section>
+
+  <!-- ================= STORES ================= -->
+  <section id="view-stores" class="hidden">
     <div class="secttl"><h2>Stores in the Mall</h2><span>run by member sellers — the Mall owns none of their stock</span></div>
     <div class="stores" id="storeStrip"></div>
+  </section>
 
-    <div class="secttl"><h2>My Orders</h2><span>your purchases this session</span><span style="margin-left:auto"></span><button class="btn vio sm" id="talkBtn" onclick="openMessages()">Talk to the Administrator</button></div>
+  <!-- ================= CART ================= -->
+  <section id="view-cart" class="hidden">
+    <div class="secttl"><h2>Your Cart</h2><span>everything here is sold by member sellers — the Mall stocks nothing</span></div>
+    <div class="panel" style="margin-top:6px">
+      <div id="cartPageBody"></div>
+      <div id="cartPageFoot" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ================= ACCOUNT ================= -->
+  <section id="view-account" class="hidden">
+    <div class="secttl"><h2>My Account</h2><span>orders, agreements and your line to the Administrator</span></div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:6px">
+      <button class="btn ghost" onclick="showView('member-agreement')">Member Agreement</button>
+      <button class="btn ghost" onclick="showView('seller-agreement')">Seller Agreement</button>
+      <button class="btn ghost" onclick="showView('connections')">Connections</button>
+      <button class="btn vio" id="talkBtn" onclick="openMessages()">Talk to the Administrator</button>
+    </div>
+    <div class="secttl"><h2>My Orders</h2><span>your purchases this session</span></div>
     <div id="myOrders"></div>
   </section>
 
@@ -528,7 +580,7 @@ li p.uf-in:last-child{margin-bottom:0}
   <div class="wrap">
     <div>Clear Magic Mall · A platform of Omni-Present Solutions, Inc. — the Mall owns no products; every item is sold, held, and shipped by its member seller. Administrator + Members, one family protocol.</div>
     <div>Created by OPS' Broker</div>
-    <div><a href="#" onclick="showView('install');return false;">Install the Mall app on your phone</a> · <a href="#" onclick="showView('connections');return false;">Connections</a></div>
+    <div><a href="#" onclick="showView('shop');return false;">Shop</a> · <a href="#" onclick="showView('sell');return false;">Sell</a> · <a href="#" onclick="showView('cart');return false;">Cart</a> · <a href="#" onclick="showView('account');return false;">Account</a> · <a href="#" onclick="showView('install');return false;">Install the Mall app on your phone</a> · <a href="#" onclick="showView('connections');return false;">Connections</a></div>
   </div>
 </footer>
 
@@ -724,13 +776,24 @@ function doSignIn(){
 }
 /* ---------- navigation / family sidebar ---------- */
 function connRender(){var el=$("connApps");if(!el)return;el.innerHTML=FAMILY.map(function(f){var here=!f.url;return '<a class="fam'+(here?" here":"")+'" '+(here?'onclick="showView(\'shop\');return false" href="#"':'href="'+f.url+'" target="_blank" rel="noopener"')+'><span class="fm" style="background:'+f.c+'">'+f.g+'</span><span><b>'+esc(f.n)+(here?' · you are here':"")+'</b><span>'+esc(f.d)+'</span></span></a>';}).join("");}
-function showView(v){state.view=v;["shop","sell","admin","install","connections","seller-agreement","member-agreement"].forEach(function(x){var el=$("view-"+x);if(el)el.classList.toggle("hidden",x!==v);var tb=$("tab-"+x);if(tb)tb.classList.toggle("on",x===v);});if(v==="sell")renderSell();if(v==="admin")renderAdmin();if(v==="connections")connRender();window.scrollTo({top:0,behavior:"smooth"});animIn();}
+function showView(v){state.view=v;["shop","product","category","stores","cart","account","sell","admin","install","connections","seller-agreement","member-agreement"].forEach(function(x){var el=$("view-"+x);if(el)el.classList.toggle("hidden",x!==v);var tb=$("tab-"+x);if(tb)tb.classList.toggle("on",x===v||(x==="shop"&&(v==="product"||v==="category"||v==="stores")));});if(v==="sell")renderSell();if(v==="admin")renderAdmin();if(v==="connections")connRender();if(v==="cart")renderCartView();if(v==="account")renderMyOrders();window.scrollTo({top:0,behavior:"smooth"});animIn();}
 function setCurrency(c){state.currency=c;renderShop();renderCart();if(state.view==="admin")renderAdmin();if(state.view==="sell")renderSell();}
 /* ---------- shop ---------- */
 var fuse=null;
 function buildFuse(){if(!window.Fuse)return;try{fuse=new Fuse(state.products.map(function(p){var st=storeById(p.storeId);return {id:p.id,name:p.name,desc:p.desc,cat:p.cat,store:st?st.name:""};}),{keys:["name","desc","cat","store"],threshold:0.36,ignoreLocation:true});}catch(e){fuse=null;}}
-function catChips(){$("catChips").innerHTML=["All"].concat(CATS).map(function(c){return '<button class="chip'+(state.cat===c?" on":"")+'" onclick="setCat(\''+c+'\')">'+esc(c)+'</button>';}).join("");}
-function setCat(c){state.cat=c;renderShop();}
+function catChips(){var h=["All"].concat(CATS).map(function(c){return '<button class="chip'+(state.cat===c?" on":"")+'" onclick="setCat(\''+c+'\')">'+esc(c)+'</button>';}).join("");$("catChips").innerHTML=h;var c2=$("catChips2");if(c2)c2.innerHTML=h;}
+function cardHTML(p){var st=storeById(p.storeId);var svc=p.type==="service";
+  return '<article class="pcard"><div class="pviz" style="'+viz(p)+'">'+vizInner(p)+'<span class="cat">'+esc(p.cat)+'</span><span class="ship">'+(svc?"Member service":"Ships via "+esc(p.carrier))+'</span></div>'
+  +'<div class="pbody"><h3>'+esc(p.name)+(svc?' <span class="badge svc">Service</span>':"")+'</h3><div class="store">'+esc(st.name)+'</div>'+starsHTML(p.id)+'<p class="desc">'+esc(p.desc)+'</p>'
+  +'<div class="price"><b>'+fmt(p.price)+'</b><span>'+(state.currency==="BTC"?"":fmtBTC(p.price)+" · ")+(svc?p.stock+" spots open":p.stock+" in stock")+'</span></div>'
+  +'<div class="pfoot"><button class="btn ghost sm" onclick="openProduct('+p.id+')">View</button><button class="btn sm" onclick="addToCart('+p.id+')">Add to Cart</button></div></div></article>';}
+function openCategory(c){state.cat=c;catChips();$("catTitle").textContent=c;
+  var list=state.products.filter(function(p){var st=storeById(p.storeId);return st&&st.status==="approved"&&p.cat===c&&p.stock>0;});
+  $("catCount").textContent=list.length+" listing"+(list.length===1?"":"s")+" from member sellers";
+  $("catGrid").innerHTML=list.map(cardHTML).join("");
+  $("catEmpty").classList.toggle("hidden",list.length>0);
+  showView("category");}
+function setCat(c){if(c==="All"){state.cat="All";showView("shop");renderShop();}else{openCategory(c);}}
 function rating(pid){var rs=state.reviews.filter(function(r){return r.prodId===pid;});if(!rs.length)return null;return {avg:rs.reduce(function(a,r){return a+r.stars;},0)/rs.length,n:rs.length};}
 function starsHTML(pid){var r=rating(pid);if(!r)return '<div class="stars">☆☆☆☆☆<span>new — no reviews yet</span></div>';var full=Math.round(r.avg);var s="";for(var i=0;i<5;i++)s+=(i<full?"★":"☆");return '<div class="stars">'+s+'<span>'+r.avg.toFixed(1)+' · '+r.n+' review'+(r.n===1?"":"s")+'</span></div>';}
 function renderShop(){
@@ -749,13 +812,7 @@ function renderShop(){
   });
   $("prodCount").textContent=list.length+" listing"+(list.length===1?"":"s")+" from member sellers";
   $("prodEmpty").classList.toggle("hidden",list.length>0);
-  $("prodGrid").innerHTML=list.map(function(p){
-    var st=storeById(p.storeId);var svc=p.type==="service";
-    return '<article class="pcard"><div class="pviz" style="'+viz(p)+'">'+vizInner(p)+'<span class="cat">'+esc(p.cat)+'</span><span class="ship">'+(svc?"Member service":"Ships via "+esc(p.carrier))+'</span></div>'
-    +'<div class="pbody"><h3>'+esc(p.name)+(svc?' <span class="badge svc">Service</span>':"")+'</h3><div class="store">'+esc(st.name)+'</div>'+starsHTML(p.id)+'<p class="desc">'+esc(p.desc)+'</p>'
-    +'<div class="price"><b>'+fmt(p.price)+'</b><span>'+(state.currency==="BTC"?"":fmtBTC(p.price)+" · ")+(svc?p.stock+" spots open":p.stock+" in stock")+'</span></div>'
-    +'<div class="pfoot"><button class="btn ghost sm" onclick="openProduct('+p.id+')">View</button><button class="btn sm" onclick="addToCart('+p.id+')">Add to Cart</button></div></div></article>';
-  }).join("");
+  $("prodGrid").innerHTML=list.map(cardHTML).join("");
   $("storeStrip").innerHTML=state.stores.filter(function(s){return s.status==="approved";}).map(function(s){
     var n=state.products.filter(function(p){return p.storeId===s.id;}).length;
     return '<div class="scard"><h3>'+esc(s.name)+' <span class="badge ok">Live</span></h3><div class="meta">'+esc(s.cat)+' · member seller: '+esc(s.owner)+'</div><div class="meta" style="margin-top:6px">'+esc(s.blurb)+'</div><div class="meta" style="margin-top:8px">'+n+' listing'+(n===1?"":"s")+' · holds and ships their own stock</div></div>';
@@ -765,25 +822,28 @@ function renderShop(){
 function openProduct(id){
   var p=prodById(id);if(!p)return;var st=storeById(p.storeId);var svc=p.type==="service";
   var revs=state.reviews.filter(function(r){return r.prodId===id;});
-  $("prodBox").innerHTML='<button class="x" onclick="closeModal(\'prodModal\')">✕</button>'
-  +'<div class="pviz" style="'+viz(p,190)+'">'+vizInner(p)+'<span class="cat">'+esc(p.cat)+'</span></div>'
-  +'<h2 style="margin-top:16px;font-size:24px">'+esc(p.name)+(svc?' <span class="badge svc">Service</span>':"")+'</h2>'
-  +'<div style="color:var(--teal);font-weight:700;margin-top:2px">Sold by '+esc(st.name)+' — a member seller who '+(svc?"provides this service":"holds and ships this product")+'</div>'
+  var related=state.products.filter(function(x){return x.id!==id&&x.cat===p.cat&&x.stock>0;}).slice(0,4);
+  $("productDetail").innerHTML='<div class="crumb"><button onclick="setCat(\'All\')">Shop</button><span>/</span><button onclick="openCategory(\''+esc(p.cat)+'\')">'+esc(p.cat)+'</button><span>/</span><span>'+esc(p.name)+'</span></div>'
+  +'<div class="detail"><div class="pviz" style="'+viz(p,260)+'">'+vizInner(p)+'<span class="cat">'+esc(p.cat)+'</span></div>'
+  +'<div><h2 style="font-size:26px;line-height:1.2">'+esc(p.name)+(svc?' <span class="badge svc">Service</span>':"")+'</h2>'
+  +'<div style="color:var(--teal);font-weight:700;margin-top:4px">Sold by '+esc(st.name)+' — a member seller who '+(svc?"provides this service":"holds and ships this product")+'</div>'
   +starsHTML(p.id)
-  +'<p style="color:var(--mut);margin-top:10px">'+esc(p.desc)+'</p>'
+  +'<p style="color:var(--mut);margin-top:10px;max-width:68ch">'+esc(p.desc)+'</p>'
   +'<div class="price" style="margin-top:14px"><b style="font-size:24px">'+fmt(p.price)+'</b><span>'+fmtBTC(p.price)+' · '+(svc?p.stock+" spots open":p.stock+" in stock")+'</span></div>'
   +'<div class="note">'+(svc?'Provided by the member seller — book here, then arrange the details together in Messages.':'Delivery inside the United States, shipped by the seller via '+esc(p.carrier)+'.')+'</div>'
-  +'<div style="display:flex;gap:9px;margin-top:16px;flex-wrap:wrap"><button class="btn big" style="width:auto" onclick="addToCart('+p.id+');closeModal(\'prodModal\');openCart()">Add to Cart — Checkout</button><button class="btn ghost big" style="width:auto" onclick="closeModal(\'prodModal\')">Keep Browsing</button></div>'
-  +'<h3 style="margin-top:22px;font-size:17px">Member reviews</h3>'
+  +'<div style="display:flex;gap:9px;margin-top:16px;flex-wrap:wrap"><button class="btn big" style="width:auto" onclick="addToCart('+p.id+');showView(\'cart\')">Add to Cart — Go to Cart</button><button class="btn ghost big" style="width:auto" onclick="addToCart('+p.id+')">Add to Cart</button><button class="btn ghost big" style="width:auto" onclick="setCat(\'All\')">Keep Browsing</button></div>'
+  +'</div></div>'
+  +'<h3 style="margin-top:26px;font-size:17px">Member reviews</h3>'
   +(revs.length?revs.map(function(r){return '<div class="rev"><div class="stars">'+"★★★★★".slice(0,r.stars)+"☆☆☆☆☆".slice(0,5-r.stars)+'</div><div style="font-size:14px;margin-top:2px">'+esc(r.text)+'</div><div class="who">'+esc(r.member)+' · '+esc(r.when)+'</div></div>';}).join(""):'<p style="color:var(--mut);font-size:14px;margin-top:6px">No reviews yet — be the first member to review it.</p>')
-  +'<div id="revForm"></div>';
+  +'<div id="revForm"></div>'
+  +(related.length?'<div class="secttl"><h2>More in '+esc(p.cat)+'</h2></div><div class="grid">'+related.map(cardHTML).join("")+'</div>':"");
   renderRevForm(p.id);
-  $("prodModal").classList.add("on");$("scrim").classList.add("on");
+  showView("product");
 }
 var revPick=5;
 function renderRevForm(pid){
   var el=$("revForm");if(!el)return;var m=me();
-  if(!m){el.innerHTML='<button class="btn ghost" style="margin-top:14px" onclick="closeModal(\'prodModal\');openAuth(\'join\')">Join Free to Write a Review</button>';return;}
+  if(!m){el.innerHTML='<button class="btn ghost" style="margin-top:14px" onclick="openAuth(\'join\')">Join Free to Write a Review</button>';return;}
   revPick=5;
   el.innerHTML='<label class="fl" style="margin-top:14px">Your review, '+esc(m.name)+'</label><div class="ratepick" id="ratePick">'+[1,2,3,4,5].map(function(n){return '<button type="button" class="'+(n<=5?"on":"")+'" onclick="setRevPick('+n+')" aria-label="'+n+' stars">★</button>';}).join("")+'</div>'
   +'<textarea class="fi" id="rev-text" placeholder="How was it? Other members read these."></textarea>'
@@ -801,7 +861,20 @@ function updateCartN(){var n=state.cart.reduce(function(a,c){return a+c.qty;},0)
 function addToCart(id){var it=state.cart.find(function(c){return c.id===id;});var p=prodById(id);if(!p)return;if(it){if(it.qty>=p.stock){toast("That's everything this seller has.");return;}it.qty++;}else{state.cart.push({id:id,qty:1});}saveSession();updateCartN();renderCart();toast("In your cart — "+p.name);}
 function setQty(id,d){var it=state.cart.find(function(c){return c.id===id;});if(!it)return;var p=prodById(id);it.qty+=d;if(it.qty<1)state.cart=state.cart.filter(function(c){return c.id!==id;});if(p&&it.qty>p.stock)it.qty=p.stock;saveSession();updateCartN();renderCart();}
 function cartTotals(){var sub=state.cart.reduce(function(a,c){var p=prodById(c.id);return a+(p?p.price*c.qty:0);},0);var discount=firstBuyDiscount(sub);return {sub:sub,discount:discount,total:sub-discount,share:sub*SHARE-discount,sellers:sub*SELLER_SHARE,incent:sub*INCENT};}
-function openCart(){renderCart();$("cartDrawer").classList.add("on");$("scrim").classList.add("on");}
+function openCart(){showView("cart");}
+function renderCartView(){
+  var b=$("cartPageBody"),f=$("cartPageFoot");if(!b||!f)return;
+  if(!state.cart.length){b.innerHTML='<div class="empty">Your cart is empty.<br>Everything here is sold by member sellers — the Mall stocks nothing.</div>';f.innerHTML="";return;}
+  b.innerHTML=state.cart.map(function(c){var p=prodById(c.id);if(!p)return "";var st=storeById(p.storeId);
+    return '<div class="citem"><div class="cv" style="'+viz(p,56)+'">'+vizInner(p)+'</div><div style="flex:1"><h4>'+esc(p.name)+'</h4><div class="sm">'+esc(st?st.name:"")+' · '+(p.type==="service"?"member service":"ships via "+esc(p.carrier))+'</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px"><span class="qty"><button onclick="setQty('+p.id+',-1)">−</button><span>'+c.qty+'</span><button onclick="setQty('+p.id+',1)">+</button></span><b>'+fmt(p.price*c.qty)+'</b></div></div></div>';}).join("");
+  var t=cartTotals();
+  f.innerHTML='<div class="trow"><span>Subtotal</span><span>'+fmt(t.sub)+'</span></div>'
+  +(t.discount>0?'<div class="trow"><span>First purchase — 10% off</span><span>\u2212'+fmt(t.discount)+'</span></div>':"")
+  +'<div class="trow"><span>Shipping</span><span>Handled by each seller — US delivery</span></div>'
+  +'<div class="trow tot"><span>Total</span><span>'+fmt(t.total)+'</span></div>'
+  +'<button class="btn big" style="margin-top:10px" onclick="openCheckout()">Checkout — Pay with Bitcoin</button>'
+  +'<div style="font-size:12px;color:var(--dim);margin-top:9px;text-align:center">Pay from your own Bitcoin wallet. Transactions settle on the Bitcoin blockchain — worldwide.</div>';
+}
 function closeAll(){$("cartDrawer").classList.remove("on");["prodModal","coModal","authModal","msgModal"].forEach(function(i){$(i).classList.remove("on");});$("scrim").classList.remove("on");}
 function renderCart(){
   var b=$("cartBody"),f=$("cartFoot");
@@ -815,6 +888,7 @@ function renderCart(){
     +'<div class="trow tot"><span>Total</span><span>'+fmt(t.total)+'</span></div>'
   +'<button class="btn big" style="margin-top:10px" onclick="closeAll();openCheckout()">Checkout — Pay with Bitcoin</button>'
   +'<div style="font-size:12px;color:var(--dim);margin-top:9px;text-align:center">Pay from your own Bitcoin wallet. Transactions settle on the Bitcoin blockchain — worldwide.</div>';
+  if($("cartPageBody")&&state.view==="cart")renderCartView();
 }
 /* ---------- checkout ---------- */
 var coPay="BTC";
@@ -924,7 +998,7 @@ function placeOrder(){
   var order={id:uid('ord'),buyer:m.name,memberId:m.id,addr:addr,items:items,total:t.total,subtotal:t.sub,discount:t.discount,share:t.share,sellerGets:t.sellers,incent:t.incent,payMethod:coPay,payAddr:payAddr,tracking:{},when:new Date().toLocaleString()};
   state.orders.unshift(order);state.cart=[];saveSession();updateCartN();closeAll();renderShop();
   toast("Order #"+order.id+" placed. Your sellers have it — tracking appears in My Orders when they ship.");
-  showView("shop");setTimeout(function(){var el=$("myOrders");if(el)el.scrollIntoView({behavior:"smooth"});},90);
+  showView("account");setTimeout(function(){var el=$("myOrders");if(el)el.scrollIntoView({behavior:"smooth"});},90);
 }
 function itemDone(o,it){return !!o.tracking[it.prodId];}
 function orderDone(o){return o.items.every(function(it){return itemDone(o,it);});}
