@@ -212,7 +212,7 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 .gate .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .gate .row .btn{min-width:210px}
 @media(max-width:900px){.pillars{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.fgrid{grid-template-columns:1fr}nav.tabs button{padding:9px 11px;font-size:13px}.logo b{font-size:17px}th,td{padding:8px 5px;font-size:12.5px}.whochip .wn{display:none}}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.sitemap{flex-direction:column}nav.tabs{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.dh{flex-wrap:wrap}img,video,iframe{max-width:100%}table{display:block;overflow-x:auto}nav.tabs button{padding:9px 11px;font-size:13px}.logo b{font-size:17px}th,td{padding:8px 5px;font-size:12.5px}.whochip .wn{display:none}}
 /* ---------- product detail / category (benchmark rebuild) ---------- */
 .detail{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:22px;margin-top:14px;align-items:start}
 .detail .pviz{height:260px;border-radius:var(--r)}
@@ -263,7 +263,7 @@ li p.uf-in:last-child{margin-bottom:0}
 
 <header class="top">
   <div class="wrap hbar">
-    <a class="logo" href="#" onclick="showView('shop');return false">
+    <a class="logo" href="#/shop" onclick="showView('shop');return false;">
       <div class="mark">CM</div>
       <div><b>Clear Magic Mall</b><span>Omni-Present Solutions</span></div>
     </a>
@@ -377,6 +377,7 @@ li p.uf-in:last-child{margin-bottom:0}
       <article class="pcard"><div class="pviz" style="background:linear-gradient(135deg,#ffdf8a,rgb(185,153,98));height:138px"><span class="glyph">TL</span><span class="cat">Drinks & Beverages</span><span class="ship">Ships via FedEx</span></div><div class="pbody"><h3>Truly Lemonade Variety Pack — 12 Pack</h3><div class="store">Truly Hard Seltzer</div><p class="desc">Truly Lemonade hard seltzer variety pack — Original Lemonade, Black Cherry Lemonade, Strawberry Lemonade and Mango Lemonade. 5% ABV. Twelve 12 oz slim cans.</p><p class="desc">Adult signature on delivery.</p><div class="price"><b>0.000190 BTC</b><span>15 in stock</span></div></div></article>
       <article class="pcard"><div class="pviz" style="background:linear-gradient(135deg,#43e08a,rgb(0,154,98));height:138px"><span class="glyph">TM</span><span class="cat">Drinks & Beverages</span><span class="ship">Ships via FedEx</span></div><div class="pbody"><h3>Truly Margarita Style Variety Pack — 12 Pack</h3><div class="store">Truly Hard Seltzer</div><p class="desc">Truly Margarita Style hard seltzer variety pack — Classic Lime, Watermelon, Strawberry Hibiscus and Mango Chili. 5% ABV. Twelve 12 oz slim cans.</p><p class="desc">Adult signature on delivery.</p><div class="price"><b>0.000190 BTC</b><span>12 in stock</span></div></div></article>
     </div>
+    <div id="prodMore" style="text-align:center;margin:18px 0 6px"></div>
     <div class="empty hidden" id="prodEmpty">Nothing matches that search yet. Member sellers add new listings every day — or open your own storefront under Sell.</div>
 
     <div class="secttl"><h2>More in the Mall</h2><span>one tap each — every door opens its own page</span></div>
@@ -581,7 +582,7 @@ li p.uf-in:last-child{margin-bottom:0}
   <div class="wrap">
     <div>Clear Magic Mall · A platform of Omni-Present Solutions, Inc. — the Mall owns no products; every item is sold, held, and shipped by its member seller. Administrator + Members, one family protocol.</div>
     <div>Created by OPS' Broker</div>
-    <div><a href="#" onclick="showView('shop');return false;">Shop</a> · <a href="#" onclick="showView('sell');return false;">Sell</a> · <a href="#" onclick="showView('cart');return false;">Cart</a> · <a href="#" onclick="showView('account');return false;">Account</a> · <a href="#" onclick="showView('install');return false;">Install the Mall app on your phone</a> · <a href="#" onclick="showView('connections');return false;">Connections</a></div>
+    <div><a href="#/shop" onclick="showView('shop');return false;">Shop</a> · <a href="#/sell" onclick="showView('sell');return false;">Sell</a> · <a href="#/cart" onclick="showView('cart');return false;">Cart</a> · <a href="#/account" onclick="showView('account');return false;">Account</a> · <a href="#/install" onclick="showView('install');return false;">Install the Mall app on your phone</a> · <a href="#/connections" onclick="showView('connections');return false;">Connections</a></div>
   </div>
 </footer>
 
@@ -896,7 +897,7 @@ function doSignIn(){
 }
 /* ---------- navigation / family sidebar ---------- */
 function connRender(){var el=$("connApps");if(!el)return;el.innerHTML=FAMILY.map(function(f){var here=!f.url;return '<a class="fam'+(here?" here":"")+'" '+(here?'onclick="showView(\'shop\');return false" href="#"':'href="'+f.url+'" target="_blank" rel="noopener"')+'><span class="fm" style="background:'+f.c+'">'+f.g+'</span><span><b>'+esc(f.n)+(here?' · you are here':"")+'</b><span>'+esc(f.d)+'</span></span></a>';}).join("");}
-function showView(v){state.view=v;["shop","product","category","stores","cart","account","sell","admin","install","connections","seller-agreement","member-agreement"].forEach(function(x){var el=$("view-"+x);if(el)el.classList.toggle("hidden",x!==v);var tb=$("tab-"+x);if(tb)tb.classList.toggle("on",x===v||(x==="shop"&&(v==="product"||v==="category"||v==="stores")));});if(v==="sell")renderSell();if(v==="admin")renderAdmin();if(v==="connections")connRender();if(v==="cart")renderCartView();if(v==="account")renderMyOrders();window.scrollTo({top:0,behavior:"smooth"});animIn();}
+function showView(v){state.view=v;["shop","product","category","stores","cart","account","sell","admin","install","connections","seller-agreement","member-agreement"].forEach(function(x){var el=$("view-"+x);if(el)el.classList.toggle("hidden",x!==v);var tb=$("tab-"+x);if(tb)tb.classList.toggle("on",x===v||(x==="shop"&&(v==="product"||v==="category"||v==="stores")));});if(v==="sell")renderSell();if(v==="admin")renderAdmin();if(v==="connections")connRender();if(v==="cart")renderCartView();if(v==="account")renderMyOrders();if(!window.__hashLock){var HV={shop:1,cart:1,account:1,sell:1,install:1,connections:1,stores:1,admin:1,"seller-agreement":1,"member-agreement":1};if(HV[v]&&location.hash!=="#/"+v){try{history.replaceState(null,"","#/"+v);}catch(e){}}}window.scrollTo({top:0,behavior:"smooth"});animIn();}
 function setCurrency(c){state.currency=c;renderShop();renderCart();if(state.view==="admin")renderAdmin();if(state.view==="sell")renderSell();}
 /* ---------- shop ---------- */
 var fuse=null;
@@ -946,7 +947,11 @@ function renderShop(){
   });
   $("prodCount").textContent=list.length+" listing"+(list.length===1?"":"s")+" from member sellers";
   $("prodEmpty").classList.toggle("hidden",list.length>0);
-  $("prodGrid").innerHTML=list.map(cardHTML).join("");
+  var shopKey=state.cat+"|"+q+"|"+sf.value;if(shopKey!==window.__shopKey){window.__shopKey=shopKey;window.__shopLimit=8;}
+  var lim=window.__shopLimit||8;
+  $("prodGrid").innerHTML=list.slice(0,lim).map(cardHTML).join("");
+  var left=list.length-lim;
+  $("prodMore").innerHTML=left>0?'<button class="btn ghost big" style="width:auto" onclick="window.__shopLimit=(window.__shopLimit||8)+8;renderShop()">Show '+Math.min(8,left)+' more · '+left+' left</button>':"";
   $("storeStrip").innerHTML=state.stores.filter(function(s){return s.status==="approved";}).map(function(s){
     var n=state.products.filter(function(p){return p.storeId===s.id;}).length;
     return '<div class="scard"><h3>'+esc(s.name)+' <span class="badge ok">Live</span></h3><div class="meta">'+esc(s.cat)+' · member seller: '+esc(s.owner)+'</div><div class="meta" style="margin-top:6px">'+esc(s.blurb)+'</div><div class="meta" style="margin-top:8px">'+n+' listing'+(n===1?"":"s")+' · holds and ships their own stock</div></div>';
@@ -1519,7 +1524,9 @@ function animIn(){
 })();
 /* ---------- boot ---------- */
 fillCats($("ns-cat"));fillCats($("np-cat"));
-renderSession();renderShop();renderSell();renderAdmin();updateCartN();animIn();
+function routeFromHash(){var h=(location.hash||"").replace(/^#\/?/,"");var ok={shop:1,cart:1,account:1,sell:1,install:1,connections:1,stores:1,admin:1,"seller-agreement":1,"member-agreement":1};if(ok[h]){window.__hashLock=1;try{showView(h);}finally{window.__hashLock=0;}}}
+window.addEventListener("hashchange",routeFromHash);
+renderSession();renderShop();renderSell();renderAdmin();updateCartN();animIn();routeFromHash();
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll();});
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
@@ -1545,6 +1552,7 @@ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   }
 })();
 </script>
+<nav class="sitemap" aria-label="Site map" style="padding:18px 20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:18px 28px;font-size:14px"><div><b>Shop</b><br><a href="#/shop">Products &amp; Services</a></div><div><b>Sell</b><br><a href="#/sell">Open your storefront</a><br><a href="#/seller-agreement">Seller Agreement</a></div><div><b>Account</b><br><a href="#/cart">Cart</a><br><a href="#/account">My Account &amp; Orders</a><br><a href="#/member-agreement">Member Agreement</a></div><div><b>App &amp; family</b><br><a href="#/install">Install the Mall app</a><br><a href="#/connections">Family connections</a></div></nav>
 <footer class="seo-about" style="padding:16px 20px;font-size:14px;line-height:1.55;opacity:.85"><p>Clear Magic Mall is an online shopping marketplace built on a simple model: sellers bring the products, buyers bring the traffic, and the platform owns nothing but the connection.</p><p>Shop member stores, check out with Bitcoin and gold-backed currencies, and open your own seller store from the sign-up agreement.</p><p>Created by OPS' Broker — Omni-Present Solutions, Inc., Fort Valley, Georgia.</p></footer>
 <!-- ===== Goddess — on-device assistant seat (planted by Omni-Present Solutions) ===== -->
 <style>
