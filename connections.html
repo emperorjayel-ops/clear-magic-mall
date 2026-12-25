@@ -366,6 +366,22 @@ li p.uf-in:last-child{margin-bottom:0}
       <p style="color:var(--mut);max-width:720px">Clear Magic Mall is one of the Omni-Present Solutions apps. Each app runs in its own lane; these are the connections, kept in one place.</p><p style="color:var(--mut);max-width:720px">Nothing here is needed to shop or sell in the Mall.</p>
       <div class="apps" id="connApps" style="margin-top:14px"></div>
     </div>
+    <div class="card" style="padding:22px;margin-top:16px">
+      <h2 style="margin:0 0 8px">API Connections — Supplier Catalogs</h2>
+      <p style="color:var(--mut);max-width:720px">The Mall's drop-ship supplier shelves — CJ Dropshipping, EPROLO, AliExpress, Printful and Printify, already standing in the Stores list — fill with products from each supplier's own catalog feed when that connection goes live. The Mall holds no inventory: the supplier ships every order. Shelf prices carry the Mall's 11% markup. Kroger and Best Buy feeds are being wired for the AnyBit side of the family. Where each connection stands, in plain words:</p>
+      <table style="margin-top:12px">
+        <tr><th>Source</th><th>Category</th><th>Status</th></tr>
+        <tr><td>CJ Dropshipping</td><td>General merchandise</td><td>Account open — email verified, API key activated</td></tr>
+        <tr><td>EPROLO</td><td>General merchandise</td><td>Account open — API document requested from their support</td></tr>
+        <tr><td>AliExpress</td><td>General merchandise</td><td>Account open — dropship center verification pending</td></tr>
+        <tr><td>Printful</td><td>Print-on-demand</td><td>Account created — sign-in being fixed</td></tr>
+        <tr><td>Printify</td><td>Print-on-demand</td><td>Account open — email verification pending</td></tr>
+        <tr><td>Alibaba</td><td>General merchandise</td><td>Buyer account open — developer profile submitted, under review</td></tr>
+        <tr><td>Kroger</td><td>Groceries</td><td>App registered — Products, Locations and Cart APIs granted</td></tr>
+        <tr><td>Best Buy</td><td>Electronics</td><td>API key issued — access pending Best Buy approval</td></tr>
+      </table>
+      <p style="color:var(--mut);max-width:720px;margin-top:12px">Until a connection goes live, its shelf shows in the Stores list with its products loading note — nothing is listed or priced on that shelf before the feed is real.</p>
+    </div>
   </section>
 
   
@@ -644,6 +660,11 @@ function seed(){
   R(state.products[2].id,"M. Callahan",5,"The pendant is heavier than it looks in the listing — real craft. The certificate was in the box.");
   R(state.products[4].id,"J. Priest",5,"Every plate perfect, packed like glass. This is how selling should work.");
   R(state.products[10].id,"T. Nguyen",5,"Booked the deep-clean on Monday, house was spotless by Friday. Arranged everything in Messages.");
+  state.stores.push(S("CJ Dropshipping","Omni-Present Solutions, Inc.","Drop-Ship","Drop-ship supplier channel. Products load onto this shelf from the CJ Dropshipping catalog feed when the connection goes live. Drop-ship only \u2014 the supplier ships every order; the Mall holds no inventory. Shelf prices carry the Mall's 11% markup."));
+  state.stores.push(S("EPROLO","Omni-Present Solutions, Inc.","Drop-Ship","Drop-ship supplier channel. Products load onto this shelf from the EPROLO catalog feed when the connection goes live. Drop-ship only \u2014 the supplier ships every order; the Mall holds no inventory. Shelf prices carry the Mall's 11% markup."));
+  state.stores.push(S("AliExpress","Omni-Present Solutions, Inc.","Drop-Ship","Marketplace drop-ship channel. Products load onto this shelf from the AliExpress drop-ship catalog feed when the connection goes live. Drop-ship only \u2014 the seller ships every order; the Mall holds no inventory. Shelf prices carry the Mall's 11% markup."));
+  state.stores.push(S("Printful","Omni-Present Solutions, Inc.","Drop-Ship","Print-on-demand drop-ship channel. Products load onto this shelf from the Printful catalog feed when the connection goes live. Drop-ship only \u2014 Printful makes each item when it is ordered and ships it; the Mall holds no inventory. Shelf prices carry the Mall's 11% markup."));
+  state.stores.push(S("Printify","Omni-Present Solutions, Inc.","Drop-Ship","Print-on-demand drop-ship channel. Products load onto this shelf from the Printify catalog feed when the connection goes live. Drop-ship only \u2014 the print provider makes each item when it is ordered and ships it; the Mall holds no inventory. Shelf prices carry the Mall's 11% markup."));
 }
 /* ---------- helpers ---------- */
 function $(id){return document.getElementById(id);}
@@ -745,7 +766,7 @@ function setCat(c){if(c==="All"){state.cat="All";showView("shop");renderShop();}
 function rating(pid){var rs=state.reviews.filter(function(r){return r.prodId===pid;});if(!rs.length)return null;return {avg:rs.reduce(function(a,r){return a+r.stars;},0)/rs.length,n:rs.length};}
 function starsHTML(pid){var r=rating(pid);if(!r)return '<div class="stars">☆☆☆☆☆<span>new — no reviews yet</span></div>';var full=Math.round(r.avg);var s="";for(var i=0;i<5;i++)s+=(i<full?"★":"☆");return '<div class="stars">'+s+'<span>'+r.avg.toFixed(1)+' · '+r.n+' review'+(r.n===1?"":"s")+'</span></div>';}
 function renderShop(){
-  if(!$("prodGrid")){var ss=$("storeStrip");if(ss){ss.innerHTML=state.stores.filter(function(s){return s.status==="approved";}).map(function(s){var n=state.products.filter(function(p){return p.storeId===s.id;}).length;return '<div class="scard"><h3>'+esc(s.name)+' <span class="badge ok">Live</span></h3><div class="meta">'+esc(s.cat)+' \u00b7 member seller: '+esc(s.owner)+'</div><div class="meta" style="margin-top:6px">'+esc(s.blurb)+'</div><div class="meta" style="margin-top:8px">'+n+' listing'+(n===1?"":"s")+' \u00b7 holds and ships their own stock</div></div>';}).join("")||'<div class="empty">No live stores yet.</div>';}return;}
+  if(!$("prodGrid")){var ss=$("storeStrip");if(ss){ss.innerHTML=state.stores.filter(function(s){return s.status==="approved";}).map(function(s){var n=state.products.filter(function(p){return p.storeId===s.id;}).length;return '<div class="scard"><h3>'+esc(s.name)+' <span class="badge ok">Live</span></h3><div class="meta">'+esc(s.cat)+' \u00b7 member seller: '+esc(s.owner)+'</div><div class="meta" style="margin-top:6px">'+esc(s.blurb)+'</div><div class="meta" style="margin-top:8px">'+(s.cat==="Drop-Ship"?n+' listing'+(n===1?"":"s")+' \u00b7 products load from the supplier catalog when the connection goes live \u2014 drop-ship only, the Mall holds no inventory':n+' listing'+(n===1?"":"s")+' \u00b7 holds and ships their own stock')+'</div></div>';}).join("")||'<div class="empty">No live stores yet.</div>';}return;}
   catChips();buildFuse();
   var sf=$("storeFilter");var cur=sf.value;
   sf.innerHTML='<option value="">All stores</option>'+state.stores.filter(function(s){return s.status==="approved";}).map(function(s){return '<option value="'+s.id+'"'+(String(s.id)===cur?" selected":"")+'>'+esc(s.name)+'</option>';}).join("");
@@ -766,9 +787,9 @@ function renderShop(){
   $("prodGrid").innerHTML=list.slice(0,lim).map(cardHTML).join("");
   var left=list.length-lim;
   $("prodMore").innerHTML=left>0?'<button class="btn ghost big" style="width:auto" onclick="window.__shopLimit=(window.__shopLimit||8)+8;renderShop()">Show '+Math.min(8,left)+' more · '+left+' left</button>':"";
-  $("storeStrip").innerHTML=state.stores.filter(function(s){return s.status==="approved";}).map(function(s){
+  $("storeStrip").innerHTML=state.stores.filter(function(s){return s.status==="approved"&&(!q||(s.name+" "+s.cat+" "+s.owner+" "+s.blurb).toLowerCase().indexOf(q)>=0);}).map(function(s){
     var n=state.products.filter(function(p){return p.storeId===s.id;}).length;
-    return '<div class="scard"><h3>'+esc(s.name)+' <span class="badge ok">Live</span></h3><div class="meta">'+esc(s.cat)+' · member seller: '+esc(s.owner)+'</div><div class="meta" style="margin-top:6px">'+esc(s.blurb)+'</div><div class="meta" style="margin-top:8px">'+n+' listing'+(n===1?"":"s")+' · holds and ships their own stock</div></div>';
+    return '<div class="scard"><h3>'+esc(s.name)+' <span class="badge ok">Live</span></h3><div class="meta">'+esc(s.cat)+' · member seller: '+esc(s.owner)+'</div><div class="meta" style="margin-top:6px">'+esc(s.blurb)+'</div><div class="meta" style="margin-top:8px">'+(s.cat==="Drop-Ship"?n+' listing'+(n===1?"":"s")+' · products load from the supplier catalog when the connection goes live — drop-ship only, the Mall holds no inventory':n+' listing'+(n===1?"":"s")+' · holds and ships their own stock')+'</div></div>';
   }).join("")||'<div class="empty">No live stores yet.</div>';
   renderMyOrders();updateCartN();
 }
