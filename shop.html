@@ -357,44 +357,9 @@ li p.uf-in:last-child{margin-bottom:0}
 <div class="scrim" id="scrim" onclick="closeAll()"></div>
 
 <main class="wrap">
-  <!-- ================= INSTALL ================= -->
-  <section id="view-install" class="hidden">
-    <div class="card" style="padding:22px">
-      <h2 style="margin:0 0 8px">Install Clear Magic Mall</h2>
-      <p>Clear Magic Mall installs straight from the web today — no store account needed. Add it to your home screen and it gets its own icon and opens full-screen, like a store app. This installs the Clear Magic Mall web app today; the Apple App Store listing comes later.</p>
-      <div class="ops-install-card" data-platform="ios">
-        <h3>iPhone &amp; iPad — use Safari</h3>
-        <ol>
-          <li>Open this page in <b>Safari</b> (this step only works in Safari).</li>
-          <li>Tap the <b>Share</b> button — the square with an arrow pointing up.</li>
-          <li>Scroll the share sheet and tap <b>“Add to Home Screen.”</b></li>
-          <li>Tap <b>Add</b> in the top-right corner.</li>
-        </ol>
-        <p>Done — the Clear Magic Mall icon now sits on your home screen. Tap it any time and Clear Magic Mall opens full-screen, just like an app from the store.</p>
-      </div>
-      <div class="ops-install-card" data-platform="android">
-        <h3>Android — use Chrome</h3>
-        <p><button type="button" class="ops-install-btn">Install Clear Magic Mall</button></p>
-        <p class="ops-install-hint" hidden>If no install prompt appears, use the Chrome menu steps below — they do the same job.</p>
-        <ol>
-          <li>Open this page in <b>Chrome</b>.</li>
-          <li>Tap the <b>⋮ menu</b> in the top-right corner.</li>
-          <li>Tap <b>“Install app”</b> (or “Add to Home screen”), then confirm <b>Install</b>.</li>
-        </ol>
-        <p>There is no store listing for this app yet — the home-screen install on this page is the way in today.</p>
-      </div>
-      <p class="ops-install-note">Honest note: this installs the Clear Magic Mall web app today. The Apple App Store listing is not live yet — when it is, this page will link to it.</p>
-    </div>
-  </section>
+  
 
-  <!-- ================= CONNECTIONS ================= -->
-  <section id="view-connections" class="hidden">
-    <div class="card" style="padding:22px">
-      <h2 style="margin:0 0 8px">Connections</h2>
-      <p style="color:var(--mut);max-width:720px">Clear Magic Mall is one of the Omni-Present Solutions apps. Each app runs in its own lane; these are the connections, kept in one place.</p><p style="color:var(--mut);max-width:720px">Nothing here is needed to shop or sell in the Mall.</p>
-      <div class="apps" id="connApps" style="margin-top:14px"></div>
-    </div>
-  </section>
+  
 
   <!-- ================= SHOP ================= -->
   <section id="view-shop">
@@ -471,185 +436,27 @@ li p.uf-in:last-child{margin-bottom:0}
     <div class="empty hidden" id="catEmpty">Nothing listed in this category yet.</div>
   </section>
 
-  <!-- ================= STORES ================= -->
-  <section id="view-stores" class="hidden">
-    <div class="secttl"><h2>Stores in the Mall</h2><span>run by member sellers — the Mall owns none of their stock</span></div>
-    <div class="stores" id="storeStrip"></div>
-  </section>
+  
 
-  <!-- ================= CART ================= -->
-  <section id="view-cart" class="hidden">
-    <div class="secttl"><h2>Your Cart</h2><span>everything here is sold by member sellers — the Mall stocks nothing</span></div>
-    <div class="panel" style="margin-top:6px">
-      <div id="cartPageBody"></div>
-      <div id="cartPageFoot" style="margin-top:12px"></div>
-    </div>
-  </section>
+  
 
-  <!-- ================= ACCOUNT ================= -->
-  <section id="view-account" class="hidden">
-    <div class="secttl"><h2>My Account</h2><span>orders, agreements and your line to the Administrator</span></div>
-    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:6px">
-      <button class="btn ghost" onclick="location.href='member-agreement.html'">Member Agreement</button>
-      <button class="btn ghost" onclick="location.href='seller-agreement.html'">Seller Agreement</button>
-      <button class="btn ghost" onclick="location.href='connections.html'">Connections</button>
-      <button class="btn vio" id="talkBtn" onclick="openMessages()">Talk to the Administrator</button>
-    </div>
-    <div class="secttl"><h2>My Orders</h2><span>your purchases this session</span></div>
-    <div id="myOrders"></div>
-  </section>
+  
 
-  <!-- ================= SELL ================= -->
-  <section id="view-sell" class="hidden">
-    <div class="panel gate hidden" id="sellGate">
-      <h2>Selling starts with a free member account</h2>
-      <p>Members bring the products and services. Join once — one press — and your storefront opens right here. Joining is free.</p><p>Sellers keep more of every sale here than on the big marketplaces, and active members earn award bonuses on top of their sales.</p><p>The selling terms live in the Seller Agreement, which you read and accept when you open your storefront.</p>
-      <div class="row"><button class="btn big" style="width:auto" onclick="openAuth('join')">Join as a Member</button><button class="btn ghost big" style="width:auto" onclick="openAuth('signin')">I have an account — Sign In</button></div>
-    </div>
-
-    <div class="panel hidden" id="openStorePanel">
-      <h2><span class="stepn">1</span>Open your storefront</h2>
-      <p class="sub">You bring the products and services. You hold them, you ship them. New storefronts go live as soon as the Administrator approves them.</p><p class="sub">Before your storefront can open, you read and accept the Seller Agreement — that is where the selling terms live.</p>
-      <div class="note" id="storeAgreeNote" style="margin-bottom:14px">Seller Agreement: <b>not accepted yet on this device.</b> <button class="btn ghost sm" type="button" onclick="location.href='seller-agreement.html'">Read &amp; Accept the Seller Agreement</button></div>
-      <form onsubmit="return openStore(event)">
-        <div class="fgrid">
-          <div><label class="fl" for="ns-name">Store name</label><input class="fi" id="ns-name" required maxlength="48" placeholder="e.g. Peachtree Gold &amp; Goods"></div>
-          <div><label class="fl" for="ns-cat">Main category</label><select class="fi" id="ns-cat"></select></div>
-          <div class="full"><label class="fl" for="ns-pay">Your Bitcoin payout address — where your earnings are sent</label><input class="fi" id="ns-pay" required maxlength="90" placeholder="bc1…"></div>
-          <div class="full"><label class="fl" for="ns-blurb">What your store sells</label><textarea class="fi" id="ns-blurb" maxlength="220" placeholder="One or two lines buyers will see on your storefront."></textarea></div>
-        </div>
-        <div style="margin-top:16px"><button class="btn big" type="submit">Open My Storefront</button></div>
-      </form>
-    </div>
-
-    <div id="sellerDash" class="hidden">
-      <div class="panel">
-        <h2 id="sd-title">My Store</h2>
-        <p class="sub" id="sd-sub"></p>
-        <div class="stats" id="sd-stats"></div>
-      </div>
-
-      <div class="panel">
-        <h2><span class="stepn">2</span>List a product or a service</h2>
-        <p class="sub">Priced in Bitcoin terms. Products stay at your place until they sell — then you ship them yourself and enter the tracking here.</p><p class="sub">Services are arranged with the buyer right in the app.</p>
-        <div class="note" style="margin-bottom:14px">List a product or service — <b>99¢ loading fee</b>, charged when the listing is placed. It stays up until you take it down — no further charge. Take it down and put something in its place, and that's a new listing at another 99¢.</div>
-        <form onsubmit="return addProduct(event)">
-          <div class="fgrid">
-            <div><label class="fl" for="np-type">Listing type</label><select class="fi" id="np-type" onchange="npTypeToggle()"><option value="product">Product — I hold it and ship it</option><option value="service">Service — I provide it</option></select></div>
-            <div><label class="fl" for="np-cat">Category</label><select class="fi" id="np-cat"></select></div>
-            <div class="full"><label class="fl" for="np-name">Name</label><input class="fi" id="np-name" required maxlength="60" placeholder="e.g. Hand-cast gold pendant — or — Deep-clean for a 3-bed home"></div>
-            <div><label class="fl" for="np-price">Price (BTC)</label><input class="fi" id="np-price" required type="number" step="0.000001" min="0.000001" placeholder="0.004200"></div>
-            <div id="np-stock-wrap"><label class="fl" for="np-stock">Stock you hold</label><input class="fi" id="np-stock" type="number" step="1" min="1" value="1"></div>
-            <div id="np-ship-wrap"><label class="fl" for="np-ship">You ship via</label><select class="fi" id="np-ship"><option>DHL</option><option>FedEx</option><option>USPS</option></select></div>
-            <div><label class="fl" for="np-hue">Cover color</label><input class="fi" id="np-hue" type="color" value="#8f7bff" style="height:48px;padding:4px"></div>
-            <div class="full"><label class="fl" for="np-photo">Photo (optional — taken from your device, sized for the Mall automatically)</label><input class="fi" id="np-photo" type="file" accept="image/*" onchange="npPhotoLoad(this)"><img id="np-photo-prev" class="hidden" alt="Product photo preview" style="margin-top:9px;width:120px;height:90px;object-fit:cover;border-radius:10px;border:1px solid var(--line2)"></div>
-            <div class="full"><label class="fl" for="np-desc">Description</label><textarea class="fi" id="np-desc" maxlength="300" placeholder="What it is, what the buyer gets, anything they should know."></textarea></div>
-          </div>
-          <div style="margin-top:16px"><button class="btn teal big" type="submit">List It in the Mall</button></div>
-        </form>
-        <div id="myProducts"></div>
-      </div>
-
-      <div class="panel">
-        <h2><span class="stepn">3</span>Orders — ship &amp; track</h2>
-        <p class="sub">When an order lands here: pack it, ship it with your carrier, type the tracking number, press the button. The buyer sees it instantly.</p><p class="sub">For services, press the button when the work is done.</p>
-        <div id="sellerOrders"></div>
-      </div>
-    </div>
-  </section>
+  
 
 
-  <!-- ================= SELLER AGREEMENT ================= -->
-  <section id="view-seller-agreement" class="hidden">
-    <div class="panel">
-      <h2>Seller Agreement — Clear Magic Mall</h2>
-      <p class="sub">This is the agreement a member seller accepts before a storefront opens. The Mall's money terms live here and in the Back Office — not on the public Mall floor.</p>
-      <div class="note" style="text-align:left">
-        <p><b>The three-way split.</b> Every sale splits three ways: the member seller keeps <b>89%</b> of every sale, Clear Magic Mall's platform share is <b>10%</b>, and <b>1%</b> of every sale goes into the Incentives &amp; Awards fund.</p>
-        <p><b>Incentives &amp; Awards fund.</b> The 1% fund pays bonuses and per-diem-style award credits to members. Award credits can be spent inside the family of Omni-Present Solutions apps — goods here in the Mall, a Sleep Over room, an Excalibur Line ticket, a ride on Omni Rides — so the money keeps moving across the family and members see what else they can take advantage of. Your own awards appear only in your own back office, never on the public Mall floor.</p>
-        <p><b>Listing fee.</b> Placing a product or service listing costs a one-time loading fee of <b>$0.99 per listing</b>. A listing, once placed, remains published with no further listing charge. Removing a listing and placing another in its place is a new listing and carries a new $0.99 listing fee. The listing fee is charged when the listing is placed, whether or not the item sells.</p>
-        <p><b>First-purchase promotion.</b> Buyers receive <b>10% off their first purchase, up to $100 off</b>.</p>
-        <p><b>Shipping.</b> Sellers hold and ship their own products via <b>DHL, FedEx, or USPS</b>. Delivery is inside the <b>United States only</b>.</p>
-        <p><b>Payments.</b> Buyers pay from their own wallets in <b>Bitcoin, Bitcoin credits, or gold-backed currencies</b>. The Mall owns no products and holds no seller stock.</p>
-        <p><b>Activation.</b> Seller status activates only after you accept this agreement; your storefront then goes live when the Administrator approves it.</p>
-      </div>
-      <label style="display:flex;gap:9px;align-items:flex-start;margin-top:16px;font-size:14.5px"><input type="checkbox" id="sa-check" style="margin-top:3px"> <span>I have read and I accept the Seller Agreement above.</span></label>
-      <div style="margin-top:12px"><label class="fl" for="sa-name">Type your full name to accept</label><input class="fi" id="sa-name" maxlength="60" placeholder="Your full name" autocomplete="name"></div>
-      <div style="margin-top:16px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn big" style="width:auto" onclick="acceptSellerAgreement()">Accept — Continue to Open My Storefront</button><button class="btn ghost big" style="width:auto" onclick="location.href='sell.html'">Back to Sell</button></div>
-      <p style="color:var(--mut);font-size:12.5px;margin-top:12px">Honest record note: your acceptance is recorded on this device only — in this browser's local storage. It is not sent to a server, and it does not leave this device.</p>
-      <div id="sa-msg" style="font-size:13.5px;color:var(--gold2);margin-top:8px"></div>
-    </div>
-  </section>
+  
 
-  <!-- ================= MEMBER AGREEMENT ================= -->
-  <section id="view-member-agreement" class="hidden">
-    <div class="panel">
-      <h2>Member Agreement — Clear Magic Mall</h2>
-      <p class="sub">This is the agreement a member accepts when joining Clear Magic Mall, before the member account activates.</p>
-      <div class="note" style="text-align:left">
-        <p><b>What buyers pay.</b> Buyers pay the <b>product price plus shipping as shown at checkout</b>. That is the price you see before you place the order.</p>
-        <p><b>Payments.</b> Members pay from their own wallets in <b>Bitcoin, Bitcoin credits, or gold-backed currencies</b> — you hold your keys and sign your own payments.</p>
-        <p><b>Delivery.</b> Member sellers hold and ship their own products via <b>DHL, FedEx, or USPS</b>, delivery inside the <b>United States only</b>. Services are arranged with the member seller in Messages.</p>
-        <p><b>Selling.</b> Members who sell also read and accept the separate Seller Agreement before a storefront opens.</p>
-        <p><b>Incentives &amp; Awards.</b> The Mall keeps an Incentives &amp; Awards fund, funded from sales across the platform. The fund pays bonuses and per-diem-style award credits to members; credits can be spent inside the family — goods here in the Mall, a Sleep Over room, an Excalibur Line ticket, a ride on Omni Rides. Any awards granted to you appear only in your own account view, never on the public Mall floor.</p>
-      </div>
-      <label style="display:flex;gap:9px;align-items:flex-start;margin-top:16px;font-size:14.5px"><input type="checkbox" id="ma-check" style="margin-top:3px"> <span>I have read and I accept the Member Agreement above.</span></label>
-      <div style="margin-top:12px"><label class="fl" for="ma-name">Type your full name to accept</label><input class="fi" id="ma-name" maxlength="60" placeholder="Your full name" autocomplete="name"></div>
-      <div style="margin-top:16px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn big" style="width:auto" onclick="acceptMemberAgreement()">Accept — Continue Joining</button><button class="btn ghost big" style="width:auto" onclick="location.href='shop.html'">Back to Shop</button></div>
-      <p style="color:var(--mut);font-size:12.5px;margin-top:12px">Honest record note: your acceptance is recorded on this device only — in this browser's local storage. It is not sent to a server, and it does not leave this device.</p>
-      <div id="ma-msg" style="font-size:13.5px;color:var(--gold2);margin-top:8px"></div>
-    </div>
-  </section>
+  
 
-  <!-- ================= ADMIN ================= -->
-  <section id="view-admin" class="hidden">
-    <div class="panel gate hidden" id="adminGate">
-      <h2>Back Office — Administrator only</h2>
-      <p>The Back Office runs the whole Mall: every store, every order, the platform share, and member messages.</p><p>It opens for the Administrator — Honorable Jay Ladon Dickey Sr. EL, Omni-Present Solutions, Inc.</p>
-      <div class="row"><button class="btn big" style="width:auto" onclick="adminSignIn()">Sign In as Administrator</button></div>
-    </div>
-    <div id="adminDash" class="hidden">
-      <div class="panel">
-        <h2>Back Office — Administrator</h2>
-        <p class="sub">Omni-Present Solutions, Inc. · Administrator over the whole Mall.</p><p class="sub">The Mall owns no products and holds no seller stock — this office runs the platform: members, storefronts, orders, and the platform share.</p>
-        <div class="stats" id="ad-stats"></div>
-        <div class="note"><b>Three-way split on every sale.</b> The buyer pays the full price from their own wallet; 89% belongs to the member seller, 10% is the Mall's share for bringing the traffic, and 1% goes into the Incentives &amp; Awards fund — the fund that pays member bonuses and award credits spendable across the family. The split is printed on every order below — nothing hidden, and it appears only here in the Back Office and in the agreements.</div>
-      </div>
-      <div class="panel">
-        <h2>Member messages</h2>
-        <p class="sub">Members talk to the Administrator right inside the Mall — the family pattern, member to admin. Pick a member, read, reply.</p>
-        <div id="ad-msgs"></div>
-      </div>
-      <div class="panel">
-        <h2>All stores</h2>
-        <p class="sub">Approve new storefronts to put them live in the Mall, or suspend a store to pull its listings from the floor.</p>
-        <div style="overflow:auto"><table id="ad-stores"></table></div>
-      </div>
-      <div class="panel">
-        <h2>All members</h2>
-        <p class="sub">Every member account — buyers, sellers, and members who do both.</p>
-        <div style="overflow:auto"><table id="ad-members"></table></div>
-      </div>
-      <div class="panel">
-        <h2>All orders</h2>
-        <p class="sub">Every order on the platform this session, with its three-way split: seller 89%, Mall 10%, Incentives &amp; Awards fund 1%.</p>
-        <div style="overflow:auto"><table id="ad-orders"></table></div>
-      </div>
-      <div class="panel">
-        <h2>Incentives &amp; Awards fund</h2>
-        <p class="sub">One percent of every sale lands here.</p><p class="sub">The fund pays bonuses and per-diem-style award credits that members spend inside the family — Mall goods, a Sleep Over room, an Excalibur Line ticket, a ride on Omni Rides — keeping the money moving across the apps.</p><p class="sub">This ledger lives only in the Back Office.</p>
-        <div class="stats" id="ad-fund-stats"></div>
-        <div style="overflow:auto"><table id="ad-fund"></table></div>
-      </div>
-    </div>
-  </section>
+  
 </main>
 
 <footer>
   <div class="wrap">
     <div>Clear Magic Mall · A platform of Omni-Present Solutions, Inc. — the Mall owns no products; every item is sold, held, and shipped by its member seller. Administrator + Members, one family protocol.</div>
     <div>Created by OPS' Broker</div>
-    <div><a href="shop.html">Shop</a> · <a href="sell.html">Sell</a> · <a href="cart.html">Cart</a> · <a href="account.html">Account</a> · <a href="install.html">Install the Mall app on your phone</a> · <a href="connections.html">Connections</a> · <a href="privacy.html">Privacy Policy</a></div>
+    <div><a href="connections.html">Connections</a> · <a href="privacy.html">Privacy Policy</a></div>
     <div style="font-size:12px">© 2026 Honorable Jay Ladon Dickey Senior. All Rights Reserved. No part of this app — its name, design, text, graphics, logos, or content — may be reproduced, distributed, or claimed by any other party without prior written permission. Unauthorized use may result in legal action.</div>
   </div>
 </footer>
@@ -966,11 +773,11 @@ function doSignIn(){
 /* ---------- navigation / family sidebar ---------- */
 function connRender(){var el=$("connApps");if(!el)return;el.innerHTML=FAMILY.map(function(f){var here=!f.url;return '<a class="fam'+(here?" here":"")+'" '+(here?'onclick="showView(\'shop\');return false" href="#"':'href="'+f.url+'" target="_blank" rel="noopener"')+'><span class="fm" style="background:'+f.c+'">'+f.g+'</span><span><b>'+esc(f.n)+(here?' · you are here':"")+'</b><span>'+esc(f.d)+'</span></span></a>';}).join("");}
 function showView(v){state.view=v;["shop","product","category","stores","cart","account","sell","admin","install","connections","seller-agreement","member-agreement"].forEach(function(x){var el=$("view-"+x);if(el)el.classList.toggle("hidden",x!==v);var tb=$("tab-"+x);if(tb)tb.classList.toggle("on",x===v||(x==="shop"&&(v==="product"||v==="category"||v==="stores")));});if(v==="sell")renderSell();if(v==="admin")renderAdmin();if(v==="connections")connRender();if(v==="cart")renderCartView();if(v==="account")renderMyOrders();if(!window.__hashLock){var HV={shop:1,cart:1,account:1,sell:1,install:1,connections:1,stores:1,admin:1,"seller-agreement":1,"member-agreement":1};if(HV[v]&&location.hash!=="#/"+v){try{history.replaceState(null,"","#/"+v);}catch(e){}}}window.scrollTo({top:0,behavior:"smooth"});animIn();}
-function setCurrency(c){state.currency=c;renderShop();renderCart();if(state.view==="admin")renderAdmin();if(state.view==="sell")renderSell();}
+function setCurrency(c){state.currency=c;try{renderShop();}catch(e){}try{renderCart();}catch(e){}if(state.view==="admin"){try{renderAdmin();}catch(e){}}if(state.view==="sell"){try{renderSell();}catch(e){}}}
 /* ---------- shop ---------- */
 var fuse=null;
 function buildFuse(){if(!window.Fuse)return;try{fuse=new Fuse(state.products.map(function(p){var st=storeById(p.storeId);return {id:p.id,name:p.name,desc:p.desc,cat:p.cat,store:st?st.name:""};}),{keys:["name","desc","cat","store"],threshold:0.36,ignoreLocation:true});}catch(e){fuse=null;}}
-function catChips(){var h=["All"].concat(CATS).map(function(c){return '<button class="chip'+(state.cat===c?" on":"")+'" onclick="setCat(\''+c+'\')">'+esc(c)+'</button>';}).join("");$("catChips").innerHTML=h;var c2=$("catChips2");if(c2)c2.innerHTML=h;}
+function catChips(){var h=["All"].concat(CATS).map(function(c){return '<button class="chip'+(state.cat===c?" on":"")+'" onclick="setCat(\''+c+'\')">'+esc(c)+'</button>';}).join("");var c1=$("catChips");if(c1)c1.innerHTML=h;var c2=$("catChips2");if(c2)c2.innerHTML=h;}
 function cardHTML(p){var st=storeById(p.storeId);var svc=p.type==="service";
   return '<article class="pcard"><div class="pviz" style="'+viz(p)+'">'+vizInner(p)+'<span class="cat">'+esc(p.cat)+'</span><span class="ship">'+(svc?"Member service":"Ships via "+esc(p.carrier))+'</span></div>'
   +'<div class="pbody"><h3>'+esc(p.name)+(svc?' <span class="badge svc">Service</span>':"")+'</h3><div class="store">'+esc(st.name)+'</div>'+starsHTML(p.id)+'<p class="desc">'+esc(p.desc)+'</p>'
@@ -1000,6 +807,7 @@ function setCat(c){if(c==="All"){state.cat="All";showView("shop");renderShop();}
 function rating(pid){var rs=state.reviews.filter(function(r){return r.prodId===pid;});if(!rs.length)return null;return {avg:rs.reduce(function(a,r){return a+r.stars;},0)/rs.length,n:rs.length};}
 function starsHTML(pid){var r=rating(pid);if(!r)return '<div class="stars">☆☆☆☆☆<span>new — no reviews yet</span></div>';var full=Math.round(r.avg);var s="";for(var i=0;i<5;i++)s+=(i<full?"★":"☆");return '<div class="stars">'+s+'<span>'+r.avg.toFixed(1)+' · '+r.n+' review'+(r.n===1?"":"s")+'</span></div>';}
 function renderShop(){
+  if(!$("prodGrid")){var ss=$("storeStrip");if(ss){ss.innerHTML=state.stores.filter(function(s){return s.status==="approved";}).map(function(s){var n=state.products.filter(function(p){return p.storeId===s.id;}).length;return '<div class="scard"><h3>'+esc(s.name)+' <span class="badge ok">Live</span></h3><div class="meta">'+esc(s.cat)+' \u00b7 member seller: '+esc(s.owner)+'</div><div class="meta" style="margin-top:6px">'+esc(s.blurb)+'</div><div class="meta" style="margin-top:8px">'+n+' listing'+(n===1?"":"s")+' \u00b7 holds and ships their own stock</div></div>';}).join("")||'<div class="empty">No live stores yet.</div>';}return;}
   catChips();buildFuse();
   var sf=$("storeFilter");var cur=sf.value;
   sf.innerHTML='<option value="">All stores</option>'+state.stores.filter(function(s){return s.status==="approved";}).map(function(s){return '<option value="'+s.id+'"'+(String(s.id)===cur?" selected":"")+'>'+esc(s.name)+'</option>';}).join("");
@@ -1594,7 +1402,7 @@ function animIn(){
 fillCats($("ns-cat"));fillCats($("np-cat"));
 function routeFromHash(){var h=(location.hash||"").replace(/^#\/?/,"");var ok={shop:1,cart:1,account:1,sell:1,install:1,connections:1,stores:1,admin:1,"seller-agreement":1,"member-agreement":1};if(ok[h]){window.__hashLock=1;try{showView(h);}finally{window.__hashLock=0;}}}
 window.addEventListener("hashchange",routeFromHash);
-renderSession();renderShop();renderSell();renderAdmin();updateCartN();animIn();routeFromHash();
+try{renderSession();}catch(e){}try{renderShop();}catch(e){}try{renderSell();}catch(e){}try{renderAdmin();}catch(e){}try{updateCartN();}catch(e){}animIn();routeFromHash();
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll();});
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
