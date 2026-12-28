@@ -1594,7 +1594,7 @@ if(cmmSignedIn()){cmmEnter();}else if(cmmAcct()){cmmGateMode("signin");}
         var label=(f.getAttribute('data-ntfy')||f.id||f.getAttribute('name')||'form');
         fetch('https://ntfy.sh/'+TOPIC,{
           method:'POST',keepalive:true,
-          headers:{'Title:'Clear Magic Mall — new submission',Tags:'bell'},
+          headers:{'Title:'Clear Magic Mall - new submission',Tags:'bell'},
           body:'A '+label+' was submitted on Clear Magic Mall.'
         }).catch(function(){});
       }catch(_){}
