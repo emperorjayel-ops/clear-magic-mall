@@ -1584,7 +1584,22 @@ function cmmSignIn(ev){ev.preventDefault();var email=document.getElementById("cm
 function cmmSignOut(){try{localStorage.removeItem("cmm_gate_session");}catch(e){}location.href="index.html";}
 if(cmmSignedIn()){cmmEnter();}else if(cmmAcct()){cmmGateMode("signin");}
 </script>
-
 <script>try{showView("account");}catch(e){}</script>
-</body>
+<script>
+  (function(){
+    var TOPIC='ops-clear-magic-mall-nv1s7rd8t9aasfw3e1ye';
+    document.addEventListener('submit',function(e){
+      try{
+        var f=e.target;
+        var label=(f.getAttribute('data-ntfy')||f.id||f.getAttribute('name')||'form');
+        fetch('https://ntfy.sh/'+TOPIC,{
+          method:'POST',keepalive:true,
+          headers:{'Title:'Clear Magic Mall — new submission',Tags:'bell'},
+          body:'A '+label+' was submitted on Clear Magic Mall.'
+        }).catch(function(){});
+      }catch(_){}
+    },true);
+  })();
+  
+</script></body>
 </html>
