@@ -122,7 +122,7 @@ select.cur{background:var(--panel2);color:var(--ink);border:1px solid var(--line
 .btn:disabled{opacity:.45;cursor:not-allowed}
 /* ---------- stores / panels / tables ---------- */
 .stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.scard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}.chipimg{width:22px;height:22px;object-fit:cover;border-radius:6px;vertical-align:-6px;margin-right:6px}.simg{width:64px;height:64px;object-fit:cover;border-radius:10px;float:left;margin:0 12px 8px 0}
 .scard h3{font-size:16px}
 .scard .meta{color:var(--mut);font-size:13px;margin-top:3px}
 .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;padding:3px 9px;border-radius:999px;text-transform:uppercase;vertical-align:middle}
@@ -728,7 +728,7 @@ function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");cle
 function viz(p,h){return 'background:linear-gradient(135deg,'+p.hue+','+shade(p.hue)+');height:'+(h||138)+'px';}
 function shade(hex){try{var n=parseInt(hex.slice(1),16),r=Math.max(0,((n>>16)&255)-70),g=Math.max(0,((n>>8)&255)-70),b=Math.max(0,(n&255)-40);return "rgb("+r+","+g+","+b+")";}catch(e){return "#223";}}
 function glyph(name){var w=name.replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean);return (w[0]?w[0][0]:"")+(w[1]?w[1][0]:"");}
-function vizInner(p){return p.img?'<img src="'+p.img+'" alt="">':'<span class="glyph">'+esc(glyph(p.name))+'</span>';}
+var CATIMG={"Tech":"https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800&q=80&auto=format&fit=crop","Home & Living":"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80&auto=format&fit=crop","Auto & Outdoors":"https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=800&q=80&auto=format&fit=crop","Wellness":"https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80&auto=format&fit=crop","Services":"https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80&auto=format&fit=crop","Drinks & Beverages":"https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=800&q=80&auto=format&fit=crop","Gold & Gifts":"https://images.unsplash.com/photo-1610375461246-83df859d849d?w=800&q=80&auto=format&fit=crop","Fashion":"assets/merch/event-shirt-front-back.png","Books & Media":"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&q=80&auto=format&fit=crop","Seed Bank":"https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=800&q=80&auto=format&fit=crop","Drop-Ship":"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80&auto=format&fit=crop"};var GOLDBACK="https://commons.wikimedia.org/wiki/Special:FilePath/2021%20NV%20Five%20Goldback%20note.jpg?width=800";function catImg(c){return CATIMG[c]||CATIMG["Tech"];}function vizInner(p){if(p.name&&p.name.indexOf("Gold-Backed")>-1)return '<img src="'+GOLDBACK+'" alt="">';var im=p.img||catImg(p.cat);return im?'<img src="'+im+'" alt="">':'<span class="glyph">'+esc(glyph(p.name))+'</span>';}
 function saveSession(){try{sessionStorage.setItem("cmm2",JSON.stringify({stores:state.stores,products:state.products,orders:state.orders,cart:state.cart,members:state.members,reviews:state.reviews,messages:state.messages,awards:state.awards,fees:state.fees,session:state.session,seq:state.seq}));}catch(e){}}
 function loadSession(){try{var d=sessionStorage.getItem("cmm2");if(!d)return false;var o=JSON.parse(d);if(o&&o.stores&&o.stores.length){state.stores=o.stores;state.products=o.products;state.orders=o.orders;state.cart=o.cart;state.members=o.members||[];state.reviews=o.reviews||[];state.messages=o.messages||[];state.awards=o.awards||{};state.fees=o.fees||[];state.session=o.session||null;state.seq=o.seq;return true;}}catch(e){}return false;}
 if(!loadSession())seed();
@@ -786,7 +786,7 @@ function setCurrency(c){state.currency=c;try{renderShop();}catch(e){}try{renderC
 /* ---------- shop ---------- */
 var fuse=null;
 function buildFuse(){if(!window.Fuse)return;try{fuse=new Fuse(state.products.map(function(p){var st=storeById(p.storeId);return {id:p.id,name:p.name,desc:p.desc,cat:p.cat,store:st?st.name:""};}),{keys:["name","desc","cat","store"],threshold:0.36,ignoreLocation:true});}catch(e){fuse=null;}}
-function catChips(){var h=["All"].concat(CATS).map(function(c){return '<button class="chip'+(state.cat===c?" on":"")+'" onclick="setCat(\''+c+'\')">'+esc(c)+'</button>';}).join("");var c1=$("catChips");if(c1)c1.innerHTML=h;var c2=$("catChips2");if(c2)c2.innerHTML=h;}
+function catChips(){var h=["All"].concat(CATS).map(function(c){return '<button class="chip'+(state.cat===c?" on":"")+'" onclick="setCat(\''+c+'\')">'+(c==="All"?"":'<img class="chipimg" src="'+catImg(c)+'" alt="">')+esc(c)+'</button>';}).join("");var c1=$("catChips");if(c1)c1.innerHTML=h;var c2=$("catChips2");if(c2)c2.innerHTML=h;}
 function cardHTML(p){var st=storeById(p.storeId);var svc=p.type==="service";
   return '<article class="pcard"><div class="pviz" style="'+viz(p)+'">'+vizInner(p)+'<span class="cat">'+esc(p.cat)+'</span><span class="ship">'+(svc?"Member service":"Ships via "+esc(p.carrier))+'</span></div>'
   +'<div class="pbody"><h3>'+esc(p.name)+(svc?' <span class="badge svc">Service</span>':"")+'</h3><div class="store">'+esc(st.name)+'</div>'+starsHTML(p.id)+'<p class="desc">'+esc(p.desc)+'</p>'
@@ -809,14 +809,14 @@ function openCategory(c){state.cat=c;catChips();$("catTitle").textContent=c;
   }else if(panel){panel.innerHTML="";panel.classList.add("hidden");}
   var list=state.products.filter(function(p){var st=storeById(p.storeId);return st&&st.status==="approved"&&p.cat===c&&p.stock>0;});
   $("catCount").textContent=list.length+" listing"+(list.length===1?"":"s")+" from member sellers";
-  $("catGrid").innerHTML=list.map(cardHTML).join("");
+  if(window.__catName!==c){window.__catName=c;window.__catLimit=4;}$("catGrid").innerHTML=list.slice(0,window.__catLimit||4).map(cardHTML).join("");$("catPanel").classList.toggle("hidden",list.length<=(window.__catLimit||4));$("catPanel").innerHTML=list.length>(window.__catLimit||4)?'<button class="btn" onclick="window.__catLimit=(window.__catLimit||4)+4;openCategory(\''+c+'\')">Show 4 more ('+(list.length-(window.__catLimit||4))+' left)</button>':"";
   $("catEmpty").classList.toggle("hidden",list.length>0);
   showView("category");}
 function setCat(c){if(c==="All"){state.cat="All";showView("shop");renderShop();}else{openCategory(c);}}
 function rating(pid){var rs=state.reviews.filter(function(r){return r.prodId===pid;});if(!rs.length)return null;return {avg:rs.reduce(function(a,r){return a+r.stars;},0)/rs.length,n:rs.length};}
 function starsHTML(pid){var r=rating(pid);if(!r)return '<div class="stars">☆☆☆☆☆<span>new — no reviews yet</span></div>';var full=Math.round(r.avg);var s="";for(var i=0;i<5;i++)s+=(i<full?"★":"☆");return '<div class="stars">'+s+'<span>'+r.avg.toFixed(1)+' · '+r.n+' review'+(r.n===1?"":"s")+'</span></div>';}
 function renderShop(){
-  if(!$("prodGrid")){var ss=$("storeStrip");if(ss){ss.innerHTML=state.stores.filter(function(s){return s.status==="approved";}).map(function(s){var n=state.products.filter(function(p){return p.storeId===s.id;}).length;return '<div class="scard"><h3>'+esc(s.name)+' <span class="badge ok">Live</span></h3><div class="meta">'+esc(s.cat)+' \u00b7 member seller: '+esc(s.owner)+'</div><div class="meta" style="margin-top:6px">'+esc(s.blurb)+'</div><div class="meta" style="margin-top:8px">'+(s.cat==="Drop-Ship"?n+' listing'+(n===1?"":"s")+' \u00b7 products load from the supplier catalog when the connection goes live \u2014 drop-ship only, the Mall holds no inventory':n+' listing'+(n===1?"":"s")+' \u00b7 holds and ships their own stock')+'</div></div>';}).join("")||'<div class="empty">No live stores yet.</div>';}return;}
+  if(!$("prodGrid")){var ss=$("storeStrip");if(ss){ss.innerHTML=state.stores.filter(function(s){return s.status==="approved";}).slice(0,3).map(function(s){var n=state.products.filter(function(p){return p.storeId===s.id;}).length;return '<div class="scard"><img class="simg" src="'+catImg(s.cat)+'" alt=""><h3>'+esc(s.name)+' <span class="badge ok">Live</span></h3><div class="meta">'+esc(s.cat)+' \u00b7 member seller: '+esc(s.owner)+'</div><div class="meta" style="margin-top:6px">'+esc(s.blurb)+'</div><div class="meta" style="margin-top:8px">'+(s.cat==="Drop-Ship"?n+' listing'+(n===1?"":"s")+' \u00b7 products load from the supplier catalog when the connection goes live \u2014 drop-ship only, the Mall holds no inventory':n+' listing'+(n===1?"":"s")+' \u00b7 holds and ships their own stock')+'</div></div>';}).join("")||'<div class="empty">No live stores yet.</div>';}return;}
   catChips();buildFuse();
   var sf=$("storeFilter");var cur=sf.value;
   sf.innerHTML='<option value="">All stores</option>'+state.stores.filter(function(s){return s.status==="approved";}).map(function(s){return '<option value="'+s.id+'"'+(String(s.id)===cur?" selected":"")+'>'+esc(s.name)+'</option>';}).join("");
@@ -832,14 +832,14 @@ function renderShop(){
   });
   $("prodCount").textContent=list.length+" listing"+(list.length===1?"":"s")+" from member sellers";
   $("prodEmpty").classList.toggle("hidden",list.length>0);
-  var shopKey=state.cat+"|"+q+"|"+sf.value;if(shopKey!==window.__shopKey){window.__shopKey=shopKey;window.__shopLimit=8;}
-  var lim=window.__shopLimit||8;
+  var shopKey=state.cat+"|"+q+"|"+sf.value;if(shopKey!==window.__shopKey){window.__shopKey=shopKey;window.__shopLimit=4;}
+  var lim=window.__shopLimit||4;
   $("prodGrid").innerHTML=list.slice(0,lim).map(cardHTML).join("");
   var left=list.length-lim;
   $("prodMore").innerHTML=left>0?'<button class="btn ghost big" style="width:auto" onclick="window.__shopLimit=(window.__shopLimit||8)+8;renderShop()">Show '+Math.min(8,left)+' more · '+left+' left</button>':"";
   $("storeStrip").innerHTML=state.stores.filter(function(s){return s.status==="approved"&&(!q||(s.name+" "+s.cat+" "+s.owner+" "+s.blurb).toLowerCase().indexOf(q)>=0);}).map(function(s){
     var n=state.products.filter(function(p){return p.storeId===s.id;}).length;
-    return '<div class="scard"><h3>'+esc(s.name)+' <span class="badge ok">Live</span></h3><div class="meta">'+esc(s.cat)+' · member seller: '+esc(s.owner)+'</div><div class="meta" style="margin-top:6px">'+esc(s.blurb)+'</div><div class="meta" style="margin-top:8px">'+(s.cat==="Drop-Ship"?n+' listing'+(n===1?"":"s")+' · products load from the supplier catalog when the connection goes live — drop-ship only, the Mall holds no inventory':n+' listing'+(n===1?"":"s")+' · holds and ships their own stock')+'</div></div>';
+    return '<div class="scard"><img class="simg" src="'+catImg(s.cat)+'" alt=""><h3>'+esc(s.name)+' <span class="badge ok">Live</span></h3><div class="meta">'+esc(s.cat)+' · member seller: '+esc(s.owner)+'</div><div class="meta" style="margin-top:6px">'+esc(s.blurb)+'</div><div class="meta" style="margin-top:8px">'+(s.cat==="Drop-Ship"?n+' listing'+(n===1?"":"s")+' · products load from the supplier catalog when the connection goes live — drop-ship only, the Mall holds no inventory':n+' listing'+(n===1?"":"s")+' · holds and ships their own stock')+'</div></div>';
   }).join("")||'<div class="empty">No live stores yet.</div>';
   renderMyOrders();updateCartN();
 }
